@@ -1,0 +1,565 @@
+kata,jenis,confidence,keterangan
+adsense,Pemasukan,0.55,Program monetisasi iklan
+affiliate,Pemasukan,0.35,"Ambigu, bisa merujuk pendapatan afiliasi"
+airdrop,Pemasukan,0.55,Kripto gratis dari sebuah proyek
+angpao,Pemasukan,0.8,"Uang dalam amplop, biasa saat lebaran/imlek"
+angpau,Pemasukan,0.8,Variasi ejaan angpao
+arisan cair,Pemasukan,0.55,Menerima giliran arisan
+bansos,Pemasukan,0.7,Bantuan sosial pemerintah
+bantuan,Pemasukan,0.45,"Ambigu, bisa merujuk dana bantuan"
+bayar utang ke saya,Pemasukan,0.7,Menerima pembayaran utang
+bayaran,Pemasukan,0.55,"Ambigu, uang yang diterima atau dibayarkan"
+beasiswa,Pemasukan,0.8,Dana bantuan pendidikan
+beasiswa cair,Pemasukan,0.75,Pencairan dana beasiswa
+bonus,Pemasukan,0.85,Tambahan pendapatan dari perusahaan
+bunga,Pemasukan,0.55,"Ambigu, bisa merujuk bunga bank"
+bunga bank,Pemasukan,0.8,Pendapatan bunga tabungan
+bunga deposito,Pemasukan,0.85,Pendapatan bunga deposito
+cair bpjs,Pemasukan,0.55,Pencairan dana BPJS
+cair gaji,Pemasukan,0.85,Gaji telah dicairkan
+capital gain,Pemasukan,0.8,Keuntungan dari investasi
+cashback,Pemasukan,0.8,Uang kembali dari transaksi
+cashback gopay,Pemasukan,0.8,Cashback dari GoPay
+cashback shopee,Pemasukan,0.8,Cashback dari Shopee
+closing,Pemasukan,0.55,Istilah penjualan berhasil
+closingan,Pemasukan,0.65,Hasil closing penjualan
+cuan,Pemasukan,0.8,Bahasa gaul untuk keuntungan
+customer transfer,Pemasukan,0.7,Pelanggan melakukan pembayaran
+dagangan laku,Pemasukan,0.8,Barang dagangan terjual
+dana beasiswa,Pemasukan,0.85,Dana bantuan pendidikan
+dana bos,Pemasukan,0.55,Bantuan operasional sekolah
+dana cair,Pemasukan,0.65,Dana yang telah dicairkan
+dana csr,Pemasukan,0.55,Bantuan dana dari program CSR
+dana desa,Pemasukan,0.55,Dana bantuan dari desa
+dana investor,Pemasukan,0.55,Dana yang diberikan investor
+dana kembali,Pemasukan,0.75,Uang yang kembali diterima
+dana kip,Pemasukan,0.55,Dana Kartu Indonesia Pintar
+dana klaim,Pemasukan,0.55,Uang hasil klaim
+dana kompensasi,Pemasukan,0.55,Uang kompensasi yang diterima
+dana lazada cair,Pemasukan,0.7,Pencairan dana dari Lazada
+dana pensiun,Pemasukan,0.65,Pendapatan dari dana pensiun
+dana riset,Pemasukan,0.55,Dana untuk kegiatan riset
+dana talangan,Pemasukan,0.35,"Ambigu, bisa berupa pinjaman sementara"
+dapat arisan,Pemasukan,0.55,Menerima giliran arisan
+dapat bonus,Pemasukan,0.8,Menerima bonus
+dapat cashback,Pemasukan,0.7,Menerima cashback
+dapat fee,Pemasukan,0.55,Menerima bayaran atas jasa
+dapat komisi,Pemasukan,0.75,Menerima komisi
+dapat komisi jualan,Pemasukan,0.75,Menerima komisi dari penjualan
+dapat rejeki,Pemasukan,0.7,Menerima pendapatan tak terduga
+dapat uang saku,Pemasukan,0.7,Menerima uang saku
+dapet cuan,Pemasukan,0.75,Bahasa gaul mendapat keuntungan
+dapet duit,Pemasukan,0.65,Bahasa gaul mendapat uang
+dibayar customer,Pemasukan,0.8,Menerima pembayaran dari pelanggan
+dibayar klien,Pemasukan,0.8,Menerima pembayaran dari klien
+dikirimin,Pemasukan,0.65,Bahasa gaul menerima kiriman uang
+dikirimin ortu,Pemasukan,0.65,Menerima kiriman uang dari orang tua
+ditransfer,Pemasukan,0.55,"Ambigu, menerima transferan"
+dividen,Pemasukan,0.85,Pembagian keuntungan saham
+endorse fee,Pemasukan,0.75,Bayaran endorsement
+endorsement,Pemasukan,0.55,"Ambigu, bayaran kerjasama iklan"
+fee,Pemasukan,0.55,"Ambigu, bayaran atas jasa"
+fee desain,Pemasukan,0.75,Bayaran jasa desain
+fee freelance,Pemasukan,0.8,Bayaran pekerjaan lepas
+fee nulis,Pemasukan,0.75,Bayaran jasa menulis
+gaji,Pemasukan,1.0,Pendapatan rutin dari pekerjaan
+gaji cair,Pemasukan,0.85,Gaji sudah dicairkan
+gaji ke-13,Pemasukan,0.8,Gaji tambahan tahunan bagi PNS
+gaji magang,Pemasukan,0.55,Gaji dari kegiatan magang
+gaji ngajar les,Pemasukan,0.8,Bayaran mengajar les privat
+gaji part time,Pemasukan,0.85,Gaji dari kerja paruh waktu
+gaji parttime,Pemasukan,0.85,Variasi ejaan gaji part time
+gajian,Pemasukan,1.0,Bahasa gaul menerima gaji
+gajian akhir bulan,Pemasukan,0.85,Menerima gaji di akhir bulan
+gajian bulanan,Pemasukan,0.85,Menerima gaji bulanan
+gajian cair,Pemasukan,0.85,Gaji sudah masuk rekening
+ganti rugi,Pemasukan,0.45,Uang pengganti kerugian
+giveaway,Pemasukan,0.35,"Ambigu, bisa merujuk hadiah kuis"
+hadiah,Pemasukan,0.55,"Ambigu, bisa memberi atau menerima"
+hadiah kuis,Pemasukan,0.7,Hadiah dari kuis
+hadiah lomba,Pemasukan,0.75,Hadiah dari kompetisi
+hadiah undian bank,Pemasukan,0.65,Hadiah undian dari bank
+hasil crypto,Pemasukan,0.7,Pendapatan dari aset kripto
+hasil dagang,Pemasukan,0.75,Pendapatan dari berdagang
+hasil endorse,Pemasukan,0.75,Pendapatan dari endorsement
+hasil freelance,Pemasukan,0.75,Pendapatan dari pekerjaan lepas
+hasil investasi,Pemasukan,0.8,Pendapatan dari investasi
+hasil jualan,Pemasukan,0.8,Pendapatan dari berjualan
+hasil karya dijual,Pemasukan,0.65,Pendapatan dari menjual karya
+hasil lomba,Pemasukan,0.7,Hadiah dari perlombaan
+hasil magang,Pemasukan,0.35,"Ambigu, pendapatan dari magang berbayar"
+hasil ngelesin,Pemasukan,0.7,Pendapatan dari mengajar les
+hasil ngonten,Pemasukan,0.65,Pendapatan dari membuat konten
+hasil panen,Pemasukan,0.55,Pendapatan dari hasil pertanian
+hasil part time,Pemasukan,0.7,Pendapatan dari kerja paruh waktu
+hasil penjualan,Pemasukan,0.8,Pendapatan dari penjualan
+hasil saham,Pemasukan,0.75,Keuntungan dari saham
+hasil sewa,Pemasukan,0.7,Pendapatan dari menyewakan barang
+hasil sponsor,Pemasukan,0.75,Pendapatan dari sponsor
+hasil ternak,Pemasukan,0.55,Pendapatan dari hasil peternakan
+hasil trading,Pemasukan,0.75,Pendapatan dari trading
+hasil usaha,Pemasukan,0.8,Pendapatan dari kegiatan usaha
+hibah,Pemasukan,0.75,Pemberian dana tanpa imbalan
+hibah penelitian,Pemasukan,0.65,Dana hibah untuk kegiatan penelitian
+honor,Pemasukan,0.8,Bayaran atas jasa
+honor mengajar,Pemasukan,0.8,Bayaran mengajar
+honor ngajar,Pemasukan,0.8,Bayaran mengajar
+honorarium,Pemasukan,0.8,Bayaran resmi atas jasa
+income,Pemasukan,0.8,Istilah bahasa Inggris untuk pendapatan
+insentif,Pemasukan,0.8,Tambahan pendapatan atas prestasi kerja
+investor masuk,Pemasukan,0.55,Dana investor masuk ke usaha
+invoice dibayar,Pemasukan,0.75,Tagihan yang dibayar klien
+jual saham profit,Pemasukan,0.75,Keuntungan menjual saham
+jualan,Pemasukan,0.45,"Ambigu, bisa merujuk aktivitas atau hasilnya"
+jualan laku,Pemasukan,0.8,Barang dagangan yang terjual
+kado,Pemasukan,0.3,"Ambigu, bisa memberi atau menerima"
+keuntungan,Pemasukan,0.85,Hasil positif dari usaha
+kip cair,Pemasukan,0.55,Pencairan dana Kartu Indonesia Pintar
+kiriman uang,Pemasukan,0.5,"Ambigu, bisa mengirim atau menerima"
+klaim asuransi,Pemasukan,0.55,Menerima klaim asuransi
+klaim reimburse,Pemasukan,0.55,Menerima penggantian biaya
+klien transfer,Pemasukan,0.7,Klien melakukan pembayaran
+komisi,Pemasukan,0.8,Pendapatan dari hasil penjualan
+komisi affiliate,Pemasukan,0.75,Pendapatan dari program afiliasi
+kompensasi,Pemasukan,0.35,"Ambigu, bisa merujuk uang pengganti"
+komplain refund,Pemasukan,0.65,Dana kembali dari komplain
+kredit masuk,Pemasukan,0.55,Istilah rekening koran untuk uang masuk
+laba,Pemasukan,0.85,Keuntungan usaha
+laku,Pemasukan,0.45,"Ambigu, barang terjual"
+laku dagangan,Pemasukan,0.7,Dagangan yang terjual
+lembur,Pemasukan,0.4,"Ambigu, bisa merujuk aktivitas atau bayarannya"
+masuk rekening,Pemasukan,0.75,Uang masuk ke rekening
+menang giveaway,Pemasukan,0.7,Memenangkan hadiah giveaway
+menang undian,Pemasukan,0.7,Memenangkan hadiah undian
+mining,Pemasukan,0.45,"Ambigu, aktivitas menambang kripto"
+modal usaha,Pemasukan,0.35,"Ambigu, bisa merujuk modal masuk usaha"
+monetisasi,Pemasukan,0.45,"Ambigu, proses menghasilkan uang dari konten"
+omset,Pemasukan,0.65,Variasi ejaan omzet
+omzet,Pemasukan,0.65,Total pendapatan usaha
+panen cuan,Pemasukan,0.7,Mendapatkan banyak keuntungan
+panen hasil kebun,Pemasukan,0.45,Pendapatan hasil pertanian
+pembayaran diterima,Pemasukan,0.7,Menerima pembayaran dari pihak lain
+pencairan dana,Pemasukan,0.65,Proses pencairan uang
+pendapatan,Pemasukan,0.85,Uang yang diterima
+pendapatan toko,Pemasukan,0.8,Pendapatan dari toko
+pendapatan usaha,Pemasukan,0.85,Pendapatan dari kegiatan usaha
+pengembalian dana,Pemasukan,0.8,Dana yang dikembalikan
+penggantian biaya,Pemasukan,0.45,"Ambigu, bisa merujuk klaim biaya"
+penghasilan,Pemasukan,0.85,Uang yang dihasilkan
+penjualan,Pemasukan,0.55,"Ambigu, bisa merujuk aktivitas atau hasil"
+pensiun,Pemasukan,0.45,"Ambigu, bisa merujuk dana pensiun"
+persenan,Pemasukan,0.45,Bahasa gaul untuk tips
+pip cair,Pemasukan,0.55,Pencairan dana Program Indonesia Pintar
+poin cair,Pemasukan,0.55,Poin ditukar menjadi saldo
+poin ditukar,Pemasukan,0.45,Poin ditukar hadiah atau saldo
+profit,Pemasukan,0.8,Keuntungan usaha
+profit trading,Pemasukan,0.8,Keuntungan dari trading
+project fee,Pemasukan,0.75,Bayaran atas sebuah proyek kerja
+project selesai dibayar,Pemasukan,0.65,Menerima bayaran setelah proyek selesai
+refund,Pemasukan,0.8,Pengembalian dana
+reimburse,Pemasukan,0.5,"Ambigu, penggantian biaya yang diterima"
+rejeki,Pemasukan,0.55,Bahasa gaul untuk pendapatan tak terduga
+rejeki nomplok,Pemasukan,0.7,Pendapatan tak terduga dalam jumlah besar
+retur,Pemasukan,0.45,"Ambigu, pengembalian barang atau dana"
+reward cair,Pemasukan,0.55,Hadiah dicairkan menjadi uang
+reward gopay,Pemasukan,0.55,Hadiah atau reward dari GoPay
+reward staking,Pemasukan,0.65,Imbalan dari staking kripto
+rezeki,Pemasukan,0.55,Variasi ejaan rejeki
+royalti,Pemasukan,0.8,Pendapatan dari hak cipta
+saldo bertambah,Pemasukan,0.55,Peningkatan saldo rekening
+saldo masuk,Pemasukan,0.75,Penambahan saldo rekening
+saldo shopee cair,Pemasukan,0.7,Pencairan dana dari Shopee
+sewain dapat uang,Pemasukan,0.5,Menerima uang dari menyewakan barang
+shopee affiliate,Pemasukan,0.65,Komisi dari program afiliasi Shopee
+side hustle,Pemasukan,0.45,"Ambigu, istilah pekerjaan sampingan"
+side income,Pemasukan,0.75,Pendapatan sampingan
+sponsor fee,Pemasukan,0.75,Bayaran dari sponsor
+subsidi,Pemasukan,0.55,"Ambigu, bantuan biaya dari pemerintah"
+subsidi pemerintah,Pemasukan,0.7,Bantuan biaya dari pemerintah
+suntikan modal,Pemasukan,0.55,Tambahan modal untuk usaha
+tarik dana,Pemasukan,0.55,Menarik dana dari platform
+tarik saldo,Pemasukan,0.45,"Ambigu, menarik saldo bisa bersifat netral"
+teman bayar utang,Pemasukan,0.65,Menerima pembayaran utang dari teman
+terima bansos,Pemasukan,0.7,Menerima bantuan sosial
+terima dana masuk,Pemasukan,0.65,Menerima dana ke rekening
+terima dp,Pemasukan,0.7,Menerima uang muka dari pelanggan
+terima gadai,Pemasukan,0.5,Menerima uang dari menggadaikan barang
+terima gaji,Pemasukan,0.85,Menerima gaji
+terima ganti rugi,Pemasukan,0.7,Menerima uang pengganti kerugian
+terima gopay,Pemasukan,0.55,Menerima saldo di akun GoPay
+terima hadiah,Pemasukan,0.65,Menerima hadiah
+terima hibah,Pemasukan,0.75,Menerima dana hibah
+terima honor,Pemasukan,0.8,Menerima honor kerja
+terima kiriman,Pemasukan,0.75,Menerima kiriman uang
+terima komisi affiliate,Pemasukan,0.75,Menerima komisi dari program afiliasi
+terima orderan,Pemasukan,0.45,"Ambigu, menerima pesanan yang berujung pendapatan"
+terima pelunasan,Pemasukan,0.65,Menerima pelunasan utang dari orang lain
+terima pembayaran,Pemasukan,0.8,Menerima uang pembayaran
+terima royalti,Pemasukan,0.8,Menerima pendapatan royalti
+terima setoran,Pemasukan,0.45,"Ambigu, menerima uang setoran"
+terima sponsor,Pemasukan,0.7,Menerima dana sponsor
+terima subsidi,Pemasukan,0.65,Menerima dana subsidi
+terima thr,Pemasukan,0.85,Menerima tunjangan hari raya
+terima transfer,Pemasukan,0.8,Menerima kiriman uang
+terima uang,Pemasukan,0.7,Menerima sejumlah uang
+terima upah,Pemasukan,0.8,Menerima upah kerja
+terima warisan,Pemasukan,0.7,Menerima harta warisan
+tf masuk,Pemasukan,0.85,Singkatan transfer masuk
+thr,Pemasukan,0.85,Tunjangan hari raya
+thr keluarga,Pemasukan,0.65,THR dari keluarga
+tiktok affiliate,Pemasukan,0.65,Komisi dari program afiliasi TikTok
+tip,Pemasukan,0.45,Variasi ejaan tips
+tips,Pemasukan,0.45,"Ambigu, uang tambahan dari pelanggan"
+transfer dari ortu,Pemasukan,0.7,Menerima kiriman uang dari orang tua
+transfer masuk,Pemasukan,0.85,Uang masuk ke rekening
+transferan masuk,Pemasukan,0.8,Uang masuk lewat transfer
+tukin,Pemasukan,0.55,Singkatan tunjangan kinerja
+tunjangan,Pemasukan,0.75,Tambahan pendapatan resmi
+tunjangan hari raya,Pemasukan,0.85,Istilah lengkap dari THR
+tunjangan kinerja,Pemasukan,0.7,Tambahan pendapatan berbasis kinerja
+uang lembur,Pemasukan,0.8,Bayaran atas kerja lembur
+uang magang,Pemasukan,0.45,Bayaran dari kegiatan magang
+uang muka diterima,Pemasukan,0.75,Menerima uang muka
+uang saku bulanan,Pemasukan,0.45,Uang saku rutin dari orang tua
+uang transport,Pemasukan,0.35,"Ambigu, bisa merujuk penggantian biaya"
+undian,Pemasukan,0.35,"Ambigu, bisa merujuk hadiah undian"
+untung,Pemasukan,0.55,"Ambigu, bisa merujuk keuntungan"
+upah,Pemasukan,0.85,Pendapatan dari jasa kerja
+upah cair,Pemasukan,0.8,Upah sudah dicairkan
+warisan,Pemasukan,0.7,Harta yang diwariskan
+wd,Pemasukan,0.5,Singkatan withdraw
+withdraw,Pemasukan,0.55,Menarik dana dari platform
+youtube adsense,Pemasukan,0.75,Pendapatan iklan dari YouTube
+amal,Pengeluaran,0.45,"Ambigu, bisa merujuk aktivitas donasi"
+angsuran,Pengeluaran,0.65,Pembayaran bertahap suatu barang
+angsuran motor,Pengeluaran,0.8,Cicilan kendaraan motor
+angsuran rumah,Pengeluaran,0.8,Cicilan rumah
+apotek,Pengeluaran,0.45,Tempat membeli obat
+arisan,Pengeluaran,0.3,"Ambigu, bisa setor atau terima giliran"
+asuransi,Pengeluaran,0.35,"Ambigu, bisa merujuk pembayaran premi"
+bayar,Pengeluaran,0.95,Kata kerja pembayaran
+bayar air,Pengeluaran,1.0,Tagihan air
+bayar arisan,Pengeluaran,0.8,Setoran arisan
+bayar asuransi,Pengeluaran,1.0,Premi asuransi
+bayar bpjs,Pengeluaran,1.0,Iuran BPJS
+bayar denda,Pengeluaran,0.9,Membayar sanksi denda
+bayar dokter,Pengeluaran,0.85,Biaya berobat ke dokter
+bayar internet,Pengeluaran,1.0,Tagihan internet
+bayar kontrakan,Pengeluaran,1.0,Sewa rumah kontrakan
+bayar kos,Pengeluaran,1.0,Sewa tempat tinggal
+bayar listrik,Pengeluaran,1.0,Tagihan listrik
+bayar magang,Pengeluaran,0.3,"Ambigu, dari sisi pemberi kerja magang"
+bayar pajak,Pengeluaran,1.0,Pembayaran pajak
+bayar pbb,Pengeluaran,1.0,Pajak bumi dan bangunan
+bayar pulsa,Pengeluaran,1.0,Pembelian pulsa
+bayar qris,Pengeluaran,0.7,Pembayaran menggunakan QRIS
+bayar sewa,Pengeluaran,1.0,Pembayaran sewa
+bayar spp,Pengeluaran,1.0,Iuran sekolah
+bayar stnk,Pengeluaran,1.0,Pajak kendaraan
+bayar supplier,Pengeluaran,0.9,Pembayaran ke pemasok barang
+bayar utang,Pengeluaran,0.85,Membayar kewajiban utang
+bayar vendor,Pengeluaran,0.9,Pembayaran ke vendor usaha
+bayar wifi,Pengeluaran,1.0,Tagihan internet rumah
+bayarin,Pengeluaran,0.9,Bahasa gaul dari membayarkan
+bayarnya,Pengeluaran,0.8,Variasi kata bayar
+belanja,Pengeluaran,0.9,Aktivitas membeli kebutuhan
+belanja bahan baku,Pengeluaran,0.85,Pembelian bahan produksi UMKM
+belanja bulanan,Pengeluaran,0.8,Belanja kebutuhan bulanan
+belanja mingguan,Pengeluaran,0.8,Belanja kebutuhan mingguan
+belanja online,Pengeluaran,0.8,Aktivitas belanja lewat marketplace
+belanjaan,Pengeluaran,0.75,Barang hasil belanja
+belanjain,Pengeluaran,0.85,Bahasa gaul membelanjakan
+beli,Pengeluaran,1.0,Kata kerja pembelian
+beli akun premium,Pengeluaran,0.65,Pembelian akun berlangganan
+beli alat tulis,Pengeluaran,0.85,Pembelian alat tulis
+beli baju,Pengeluaran,0.85,Pembelian pakaian
+beli beras,Pengeluaran,0.8,Pembelian kebutuhan pokok beras
+beli buku,Pengeluaran,0.85,Pembelian buku
+beli cat,Pengeluaran,0.55,Pembelian cat untuk renovasi
+beli domain,Pengeluaran,0.75,Pembelian domain website
+beli font,Pengeluaran,0.45,Pembelian lisensi font
+beli galon,Pengeluaran,0.75,Pembelian air minum galon
+beli gas,Pengeluaran,0.75,Pembelian gas LPG
+beli hosting,Pengeluaran,0.75,Pembelian layanan hosting
+beli hp,Pengeluaran,0.8,Pembelian handphone
+beli kado,Pengeluaran,0.65,Membeli hadiah untuk orang lain
+beli kuota,Pengeluaran,1.0,Pembelian kuota internet
+beli laptop,Pengeluaran,0.8,Pembelian laptop
+beli mainan,Pengeluaran,0.8,Pembelian mainan
+beli make up,Pengeluaran,0.85,Pembelian kosmetik
+beli obat,Pengeluaran,0.85,Pembelian obat
+beli rumah,Pengeluaran,0.55,Pembelian properti dengan nominal besar
+beli sepatu,Pengeluaran,0.85,Pembelian sepatu
+beli skincare,Pengeluaran,0.85,Pembelian produk perawatan kulit
+beli software,Pengeluaran,0.7,Pembelian lisensi software
+beli stok,Pengeluaran,0.85,Pembelian stok barang dagangan
+beli tas,Pengeluaran,0.8,Pembelian tas
+beli template,Pengeluaran,0.45,Pembelian template desain
+beli tiket,Pengeluaran,0.8,Pembelian tiket acara atau transportasi
+bengkel,Pengeluaran,0.55,Tempat servis kendaraan
+bensin,Pengeluaran,0.65,Bahan bakar kendaraan
+berbelanja,Pengeluaran,0.9,Bentuk baku dari belanja
+berlangganan,Pengeluaran,0.7,Bentuk baku dari langganan
+berobat,Pengeluaran,0.55,Aktivitas periksa kesehatan
+berutang,Pengeluaran,0.5,"Meminjam uang, ambigu"
+biaya admin,Pengeluaran,0.55,Biaya administrasi transaksi
+biaya kuliah,Pengeluaran,0.95,Biaya pendidikan tinggi
+biaya semester,Pengeluaran,0.9,Biaya per semester kuliah
+biaya transfer,Pengeluaran,0.55,Biaya jasa transfer bank
+bimbel,Pengeluaran,0.55,Biaya bimbingan belajar
+bioskop,Pengeluaran,0.45,Tempat nonton film
+blibli,Pengeluaran,0.4,Platform marketplace
+booking,Pengeluaran,0.8,Memesan dengan pembayaran/DP
+bookingan,Pengeluaran,0.55,Hasil booking
+bpjs,Pengeluaran,0.35,"Ambigu, bisa merujuk iuran atau topik umum"
+bukalapak,Pengeluaran,0.4,Platform marketplace
+byr,Pengeluaran,0.85,Singkatan bayar
+cafe,Pengeluaran,0.55,Variasi ejaan kafe
+canva pro,Pengeluaran,0.45,Layanan berlangganan Canva
+cemilan,Pengeluaran,0.45,Barang hasil ngemil
+cgv,Pengeluaran,0.45,Bioskop CGV
+checkout,Pengeluaran,0.9,Istilah marketplace menyelesaikan pembelian
+checkout war,Pengeluaran,0.55,Berebut checkout saat flash sale
+cicilan,Pengeluaran,0.75,Pembayaran bertahap
+cicilan hp,Pengeluaran,0.75,Cicilan pembelian handphone
+cicilan laptop,Pengeluaran,0.75,Cicilan pembelian laptop
+cicilan mobil,Pengeluaran,0.85,Cicilan kendaraan mobil
+cicilan motor,Pengeluaran,0.85,Cicilan kendaraan motor
+cicilan rumah,Pengeluaran,0.75,Cicilan Kredit Pemilikan Rumah
+co,Pengeluaran,0.55,Singkatan checkout
+cod,Pengeluaran,0.55,"Cash on delivery, metode bayar saat barang tiba"
+cuci baju,Pengeluaran,0.45,"Ambigu, bisa merujuk jasa laundry"
+cuci mobil,Pengeluaran,0.55,Biaya cuci kendaraan mobil
+cuci motor,Pengeluaran,0.55,Biaya cuci kendaraan motor
+daftar kursus,Pengeluaran,0.65,Mendaftar dan membayar kursus
+daftar ulang,Pengeluaran,0.55,Registrasi ulang yang biasanya berbayar
+dana keluar,Pengeluaran,0.55,Transaksi keluar dari aplikasi Dana
+delivery,Pengeluaran,0.5,"Ambigu, bisa merujuk pesan antar makanan"
+denda,Pengeluaran,0.65,Sanksi berupa uang
+diamond,Pengeluaran,0.45,Item dalam game yang biasa dibeli
+dibayar,Pengeluaran,0.4,"Ambigu, bisa membayar atau menerima pembayaran"
+dibeli,Pengeluaran,0.9,Bentuk pasif dari beli
+diskon,Pengeluaran,0.25,"Potongan harga, bukan transaksi langsung"
+disney+,Pengeluaran,0.45,Layanan streaming berlangganan
+ditraktir,Pengeluaran,0.15,"Ditraktir orang lain, biasanya tidak keluar uang"
+donasi,Pengeluaran,0.85,Menyumbang untuk kegiatan amal
+dp,Pengeluaran,0.65,Uang muka pembelian
+dp rumah,Pengeluaran,0.65,Uang muka pembelian rumah
+e-toll,Pengeluaran,0.55,Kartu tol elektronik
+emoney,Pengeluaran,0.45,Uang elektronik
+fitness,Pengeluaran,0.35,"Ambigu, bisa merujuk biaya kebugaran"
+flash sale,Pengeluaran,0.55,Promo diskon dengan waktu terbatas
+flazz,Pengeluaran,0.55,Kartu e-money BCA
+fotokopi,Pengeluaran,0.55,Biaya menggandakan dokumen
+gadai,Pengeluaran,0.2,Menggadaikan barang biasanya menghasilkan uang
+gaji karyawan,Pengeluaran,0.55,Pengeluaran gaji dari sisi pemilik usaha
+ganti oli,Pengeluaran,0.65,Biaya ganti oli kendaraan
+gas lpg,Pengeluaran,0.45,"Ambigu, bisa merujuk pembelian gas"
+gocar,Pengeluaran,0.55,Layanan mobil online
+gofood,Pengeluaran,0.85,Layanan pesan antar makanan
+gojek,Pengeluaran,0.45,Layanan transportasi online
+gopay out,Pengeluaran,0.45,Transaksi keluar dari GoPay
+grab,Pengeluaran,0.45,Layanan transportasi online
+grabcar,Pengeluaran,0.55,Layanan mobil online
+grabfood,Pengeluaran,0.85,Layanan pesan antar makanan
+gym,Pengeluaran,0.4,"Ambigu, bisa merujuk biaya keanggotaan gym"
+hangout,Pengeluaran,0.5,Aktivitas kumpul santai
+healing,Pengeluaran,0.35,Istilah gaul aktivitas refreshing berbayar
+her,Pengeluaran,0.35,Singkatan herregistrasi
+herregistrasi,Pengeluaran,0.8,Daftar ulang kuliah
+indihome,Pengeluaran,0.55,"Layanan internet, biasanya terkait tagihan"
+infaq,Pengeluaran,0.8,Sumbangan sukarela
+isi bensin,Pengeluaran,0.95,Pembelian bahan bakar
+isi dana,Pengeluaran,0.45,Top up saldo aplikasi Dana
+isi gopay,Pengeluaran,0.45,Top up saldo GoPay
+isi ovo,Pengeluaran,0.45,Top up saldo OVO
+isi paket data,Pengeluaran,1.0,Pembelian kuota internet
+isi pulsa,Pengeluaran,1.0,Pembelian pulsa
+isi saldo,Pengeluaran,0.45,Mengisi saldo e-wallet
+isi shopeepay,Pengeluaran,0.45,Top up saldo ShopeePay
+isi token listrik,Pengeluaran,0.95,Pembelian token listrik prabayar
+iuran,Pengeluaran,0.45,Pembayaran rutin bersama
+iuran bulanan,Pengeluaran,0.65,Pembayaran rutin tiap bulan
+iuran keamanan,Pengeluaran,0.55,Iuran keamanan lingkungan
+iuran rt,Pengeluaran,0.55,Iuran lingkungan RT
+iuran sampah,Pengeluaran,0.55,Iuran kebersihan lingkungan
+jajan,Pengeluaran,0.85,Membeli makanan/minuman ringan
+jajanan,Pengeluaran,0.6,Barang hasil jajan
+jajanin,Pengeluaran,0.8,Bahasa gaul membelanjakan untuk jajan
+jilid,Pengeluaran,0.45,Biaya penjilidan dokumen
+jilid skripsi,Pengeluaran,0.65,Biaya penjilidan skripsi
+kafe,Pengeluaran,0.55,Tempat nongkrong atau minum kopi
+kena tilang,Pengeluaran,0.55,Terkena sanksi lalu lintas
+kirim duit,Pengeluaran,0.5,Bahasa gaul kirim uang
+kirim uang,Pengeluaran,0.5,"Ambigu, bisa mengirim atau menerima"
+kkn fee,Pengeluaran,0.45,Biaya kegiatan KKN
+kontrakan,Pengeluaran,0.35,"Ambigu, bisa merujuk sewa atau topik umum"
+kopi,Pengeluaran,0.35,"Ambigu, bisa merujuk pembelian kopi"
+kos,Pengeluaran,0.35,"Ambigu, bisa merujuk sewa atau topik umum"
+kpr,Pengeluaran,0.45,Kredit pemilikan rumah
+kredit,Pengeluaran,0.4,"Ambigu, bisa cicilan keluar atau kredit masuk rekening"
+kulakan,Pengeluaran,0.85,Membeli barang dagangan secara grosir
+kumpul,Pengeluaran,0.35,"Ambigu, bisa merujuk acara kumpul berbiaya"
+kuota,Pengeluaran,0.35,"Ambigu, bisa merujuk pembelian data internet"
+kurban,Pengeluaran,0.75,"Ibadah kurban, biasa mengeluarkan biaya"
+kursus,Pengeluaran,0.45,"Ambigu, bisa merujuk biaya kursus"
+langganan,Pengeluaran,0.65,Berlangganan layanan
+langganan aplikasi,Pengeluaran,0.65,Berlangganan aplikasi berbayar
+laundry,Pengeluaran,0.65,Jasa cuci pakaian
+lazada,Pengeluaran,0.4,Platform marketplace
+les privat,Pengeluaran,0.65,Biaya les privat
+lisensi,Pengeluaran,0.35,"Ambigu, bisa merujuk pembelian lisensi"
+listrik,Pengeluaran,0.4,"Ambigu, bisa merujuk tagihan atau topik umum"
+lunasi utang,Pengeluaran,0.85,Melunasi kewajiban utang
+makan,Pengeluaran,0.55,"Ambigu, bisa merujuk pengeluaran makan"
+makanan,Pengeluaran,0.45,"Ambigu, bisa merujuk pembelian makanan"
+massage,Pengeluaran,0.45,Jasa pijat
+materai,Pengeluaran,0.55,Pembelian materai dokumen
+membayar,Pengeluaran,0.95,Bentuk baku dari bayar
+membeli,Pengeluaran,1.0,Bentuk baku dari beli
+member,Pengeluaran,0.35,"Ambigu, keanggotaan berbayar"
+membership,Pengeluaran,0.45,Keanggotaan berbayar
+membership gym,Pengeluaran,0.75,Biaya keanggotaan gym
+memesan,Pengeluaran,0.8,Bentuk baku dari pesan barang
+mencicil,Pengeluaran,0.75,Bentuk baku dari cicilan
+mentraktir,Pengeluaran,0.7,Bentuk baku dari traktir
+menyewa,Pengeluaran,0.8,Bentuk baku dari sewa
+menyumbang,Pengeluaran,0.8,Memberikan sumbangan
+minjem,Pengeluaran,0.3,Bahasa gaul dari pinjam
+minum,Pengeluaran,0.35,"Ambigu, bisa merujuk pembelian minuman"
+minuman,Pengeluaran,0.35,"Ambigu, bisa merujuk pembelian minuman"
+netflix,Pengeluaran,0.45,Layanan streaming berlangganan
+ngejajan,Pengeluaran,0.85,Bahasa gaul dari jajan
+ngemil,Pengeluaran,0.65,Membeli camilan
+ngopi,Pengeluaran,0.75,Membeli atau minum kopi di luar
+ngorder,Pengeluaran,0.8,Bahasa gaul dari order
+ngutang,Pengeluaran,0.5,"Bahasa gaul berutang, ambigu"
+nongki,Pengeluaran,0.6,Bahasa gaul dari nongkrong
+nongkrong,Pengeluaran,0.6,Aktivitas kumpul yang biasa keluar uang
+nonton,Pengeluaran,0.45,"Ambigu, bisa merujuk biaya nonton"
+nyicil,Pengeluaran,0.75,Bahasa gaul dari mencicil
+obat,Pengeluaran,0.45,"Ambigu, bisa merujuk pembelian obat"
+ojek,Pengeluaran,0.45,Transportasi ojek
+ojol,Pengeluaran,0.55,Ojek online
+olshop,Pengeluaran,0.45,Singkatan online shop
+ongkir,Pengeluaran,0.65,Ongkos kirim barang
+ongkos kirim,Pengeluaran,0.65,Biaya pengiriman barang
+online shop,Pengeluaran,0.45,"Ambigu, bisa merujuk aktivitas belanja"
+order,Pengeluaran,0.8,Istilah marketplace untuk memesan
+orderan,Pengeluaran,0.5,Barang/pesanan hasil order
+ovo out,Pengeluaran,0.45,Transaksi keluar dari OVO
+pajak,Pengeluaran,0.45,"Ambigu, bisa merujuk pembayaran atau topik umum"
+pajak mobil,Pengeluaran,0.9,Pajak kendaraan mobil
+pajak motor,Pengeluaran,0.9,Pajak kendaraan motor
+paket data,Pengeluaran,0.4,"Ambigu, bisa merujuk pembelian atau topik umum"
+panggil tukang,Pengeluaran,0.55,Biaya jasa tukang
+parkir,Pengeluaran,0.8,Biaya parkir kendaraan
+patungan,Pengeluaran,0.45,"Iuran bersama, ambigu bisa keluar atau masuk"
+pbb,Pengeluaran,0.45,Singkatan pajak bumi bangunan
+pdam,Pengeluaran,0.65,Tagihan air PDAM
+pembayaran,Pengeluaran,0.85,Kata benda proses bayar
+pembelian,Pengeluaran,1.0,Kata benda proses transaksi beli
+pesan,Pengeluaran,0.5,"Ambigu, bisa memesan barang atau pesan teks"
+pesan makanan,Pengeluaran,0.8,Memesan makanan
+pesanan,Pengeluaran,0.5,Barang yang dipesan
+pesenan,Pengeluaran,0.55,Bahasa gaul dari pesanan
+pijat,Pengeluaran,0.45,Jasa pijat
+pinjam,Pengeluaran,0.3,"Ambigu, bisa meminjam atau dipinjami"
+potong rambut,Pengeluaran,0.65,Jasa potong rambut
+potong saldo,Pengeluaran,0.55,Pengurangan saldo
+potongan gaji,Pengeluaran,0.35,"Pengurangan dari gaji, ambigu konteks"
+preloved,Pengeluaran,0.4,"Barang bekas, bisa dibeli atau dijual"
+premi asuransi,Pengeluaran,0.9,Pembayaran premi asuransi
+print,Pengeluaran,0.45,Biaya mencetak dokumen
+print tugas,Pengeluaran,0.55,Biaya cetak tugas kuliah
+promo,Pengeluaran,0.25,Penawaran khusus
+pulsa,Pengeluaran,0.4,"Ambigu, bisa merujuk pembelian atau topik umum"
+redeem voucher,Pengeluaran,0.35,Menukarkan voucher
+renovasi,Pengeluaran,0.35,"Ambigu, bisa merujuk biaya renovasi"
+rental,Pengeluaran,0.75,Istilah sewa kendaraan/barang
+resto,Pengeluaran,0.55,Restoran
+restock,Pengeluaran,0.55,Mengisi ulang stok barang
+restoran,Pengeluaran,0.55,Tempat makan
+rs,Pengeluaran,0.3,Singkatan rumah sakit
+rumah sakit,Pengeluaran,0.35,"Ambigu, bisa merujuk biaya perawatan"
+saldo terpotong,Pengeluaran,0.55,Pengurangan saldo rekening
+salon,Pengeluaran,0.55,Tempat perawatan rambut atau kecantikan
+scan qris,Pengeluaran,0.6,Pembayaran dengan memindai kode QRIS
+sedekah,Pengeluaran,0.85,Memberi untuk amal
+self reward,Pengeluaran,0.45,Membelanjakan uang untuk diri sendiri
+service kendaraan,Pengeluaran,0.75,Perawatan kendaraan
+servis ac,Pengeluaran,0.65,Biaya perbaikan AC
+servis hp,Pengeluaran,0.75,Biaya perbaikan handphone
+servis kulkas,Pengeluaran,0.65,Biaya perbaikan kulkas
+servis motor,Pengeluaran,0.75,Perawatan kendaraan motor
+setor,Pengeluaran,0.3,"Ambigu, bisa setor tunai atau setor omzet"
+sewa,Pengeluaran,0.8,Menyewa barang atau tempat
+sewa kontrakan,Pengeluaran,0.9,Sewa rumah kontrakan
+sewa lapak,Pengeluaran,0.85,Sewa tempat usaha
+sewa ruko,Pengeluaran,0.85,Sewa tempat usaha
+sewain,Pengeluaran,0.4,"Ambigu, bisa menyewakan atau menyewa"
+shopee,Pengeluaran,0.4,Platform marketplace
+shopeefood,Pengeluaran,0.85,Layanan pesan antar makanan
+sidang fee,Pengeluaran,0.45,Biaya sidang skripsi
+solar,Pengeluaran,0.55,Bahan bakar diesel
+spa,Pengeluaran,0.55,Perawatan tubuh
+spotify,Pengeluaran,0.45,Layanan musik berlangganan
+spp,Pengeluaran,0.45,Singkatan iuran sekolah
+staycation,Pengeluaran,0.55,Liburan singkat menginap di hotel
+stnk,Pengeluaran,0.45,"Dokumen kendaraan, biasa terkait pajak"
+stok barang,Pengeluaran,0.45,"Ambigu, bisa merujuk pembelian stok"
+subscription,Pengeluaran,0.65,Istilah langganan berbayar
+sumbangan,Pengeluaran,0.55,Barang atau uang yang disumbangkan
+taksi,Pengeluaran,0.55,Transportasi taksi
+tambal ban,Pengeluaran,0.55,Biaya tambal ban
+taxi,Pengeluaran,0.55,Variasi ejaan taksi
+tebus gadai,Pengeluaran,0.8,Menebus barang gadai
+tf keluar,Pengeluaran,0.85,Singkatan transfer keluar
+thrifting,Pengeluaran,0.65,Membeli barang bekas branded
+tiket,Pengeluaran,0.35,"Ambigu, bisa merujuk pembelian tiket"
+tiket bioskop,Pengeluaran,0.8,Pembelian tiket bioskop
+tiket bus,Pengeluaran,0.8,Pembelian tiket bus
+tiket kereta,Pengeluaran,0.8,Pembelian tiket kereta
+tiket konser,Pengeluaran,0.8,Pembelian tiket konser
+tiket pesawat,Pengeluaran,0.8,Pembelian tiket pesawat
+tiktok shop,Pengeluaran,0.4,Platform marketplace
+tiktokshop,Pengeluaran,0.4,Platform marketplace
+tilang,Pengeluaran,0.45,Denda pelanggaran lalu lintas
+token listrik,Pengeluaran,0.45,"Ambigu, bisa merujuk pembelian token"
+tokopedia,Pengeluaran,0.4,Platform marketplace
+tol,Pengeluaran,0.65,Biaya jalan tol
+top up,Pengeluaran,0.5,"Ambigu, mengisi saldo tergantung konteks"
+top up canva,Pengeluaran,0.55,Berlangganan Canva Pro
+top up etoll,Pengeluaran,0.65,Isi saldo kartu tol
+top up game,Pengeluaran,0.9,Pembelian item atau saldo game
+top up saldo,Pengeluaran,0.45,"Mengisi saldo e-wallet, transfer antar akun sendiri"
+topup,Pengeluaran,0.5,Variasi ejaan top up
+topup game,Pengeluaran,0.9,Pembelian item atau saldo game
+traktir,Pengeluaran,0.65,"Mentraktir orang lain, biasanya keluar biaya"
+transfer admin,Pengeluaran,0.3,Biaya administrasi transfer
+transfer ke teman,Pengeluaran,0.75,Mengirim uang ke teman
+transfer keluar,Pengeluaran,0.85,Mengirim uang ke rekening lain
+travel,Pengeluaran,0.45,Biaya perjalanan
+treat yourself,Pengeluaran,0.35,Istilah gaul untuk self reward
+uang gedung,Pengeluaran,0.9,Biaya masuk sekolah atau kuliah
+uang kuliah,Pengeluaran,0.9,Biaya kuliah
+uang muka,Pengeluaran,0.65,Pembayaran awal pembelian
+uang saku habis,Pengeluaran,0.35,Ungkapan kehabisan uang saku
+uang sewa,Pengeluaran,0.75,Nominal biaya sewa
+ukt,Pengeluaran,0.6,Uang Kuliah Tunggal
+upah tukang,Pengeluaran,0.55,Bayaran untuk jasa tukang
+utang,Pengeluaran,0.3,"Ambigu, bisa berutang atau memberi utang"
+vaksin,Pengeluaran,0.45,"Ambigu, bisa merujuk biaya vaksinasi"
+vidio,Pengeluaran,0.45,Layanan streaming lokal
+voucher,Pengeluaran,0.25,Bisa dipakai atau didapat
+wakaf,Pengeluaran,0.8,Menyumbangkan aset untuk kebaikan
+war diskon,Pengeluaran,0.45,Berebut membeli saat diskon
+war tiket,Pengeluaran,0.55,Berebut membeli tiket
+warteg,Pengeluaran,0.65,Tempat makan murah
+warung,Pengeluaran,0.45,"Ambigu, bisa merujuk tempat makan/belanja"
+wifi,Pengeluaran,0.35,"Ambigu, bisa merujuk tagihan atau topik umum"
+wisuda fee,Pengeluaran,0.55,Biaya wisuda
+xxi,Pengeluaran,0.45,Bioskop XXI
+yoga class,Pengeluaran,0.55,Biaya kelas yoga
+youtube premium,Pengeluaran,0.55,Layanan langganan YouTube
+zakat,Pengeluaran,0.85,Kewajiban memberi sebagian harta

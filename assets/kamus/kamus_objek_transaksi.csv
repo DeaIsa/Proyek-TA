@@ -1,0 +1,1093 @@
+kata_objek,kategori_default,jenis_transaksi,sinonim,confidence,keterangan
+Arisan,Arisan,Pengeluaran,,1.0,Kegiatan sosial keuangan
+Iuran Kelompok,Arisan,Pengeluaran,,1.0,Kegiatan sosial keuangan
+Iuran Reunian,Arisan,Pengeluaran,dana reuni,1.0,Kegiatan sosial keuangan
+Kas Bersama,Arisan,Pengeluaran,kas kelompok,1.0,Kegiatan sosial keuangan
+Patungan,Arisan,Pengeluaran,urunan,1.0,Kegiatan sosial keuangan
+Setoran Arisan,Arisan,Pengeluaran,bayar arisan,1.0,Kegiatan sosial keuangan
+Split Bill,Arisan,Pengeluaran,bagi rata bayar,1.0,Kegiatan sosial keuangan
+Ace Hardware,Belanja,Pengeluaran,ace,1.0,Perkakas rumah
+Alfamart,Belanja,Pengeluaran,alfa,1.0,Minimarket
+AnterAja,Belanja,Pengeluaran,anteraja,1.0,Jasa ekspedisi
+Bahan Baku Usaha,Belanja,Pengeluaran,bahan baku,0.9,Kebutuhan usaha
+Belanja Bulanan Rumah Tangga,Belanja,Pengeluaran,,1.0,Belanja
+Belanja Online,Belanja,Pengeluaran,,1.0,Belanja
+Berrybenka,Belanja,Pengeluaran,,0.95,Fashion e-commerce
+Best Denki,Belanja,Pengeluaran,,1.0,Toko elektronik
+Biaya Produksi,Belanja,Pengeluaran,,0.9,Biaya usaha
+Blibli,Belanja,Pengeluaran,,1.0,Marketplace
+Bukalapak,Belanja,Pengeluaran,bl,1.0,Marketplace
+Carrefour,Belanja,Pengeluaran,,1.0,Supermarket
+Century,Belanja,Pengeluaran,,1.0,Apotek retail
+Coworking Space,Belanja,Pengeluaran,,0.85,Tempat kerja berbayar
+Depo Bangunan,Belanja,Pengeluaran,,0.95,Toko bangunan
+Digimap,Belanja,Pengeluaran,,1.0,Toko elektronik apple
+Ekspedisi,Belanja,Pengeluaran,ongkir|ongkos kirim,1.0,Biaya pengiriman
+Electronic City,Belanja,Pengeluaran,,1.0,Toko elektronik
+Elektronik,Belanja,Pengeluaran,belanja elektronik,1.0,Belanja elektronik
+Endorse Produk,Belanja,Pengeluaran,biaya endorse,0.9,Biaya usaha
+Erafone,Belanja,Pengeluaran,,1.0,Toko elektronik
+Fotokopi Materi Kuliah,Belanja,Pengeluaran,,0.85,Kebutuhan mahasiswa
+Franchise,Belanja,Pengeluaran,waralaba,0.9,Investasi usaha
+Gaji Freelance,Belanja,Pengeluaran,,0.85,Pendapatan usaha
+Gaji Karyawan,Belanja,Pengeluaran,bayar karyawan,0.9,Biaya usaha
+Giant,Belanja,Pengeluaran,,1.0,Supermarket
+Gramedia,Belanja,Pengeluaran,,1.0,Toko buku
+Guardian,Belanja,Pengeluaran,,1.0,Toko kesehatan kecantikan
+H&M,Belanja,Pengeluaran,hm,1.0,Fashion retail
+Hypermart,Belanja,Pengeluaran,,1.0,Supermarket
+iBox,Belanja,Pengeluaran,,1.0,Toko elektronik apple
+IKEA,Belanja,Pengeluaran,ikea,1.0,Perabotan rumah
+Iklan Usaha,Belanja,Pengeluaran,ads|iklan online,0.9,Biaya usaha
+Indomaret,Belanja,Pengeluaran,indomart,1.0,Minimarket
+Informa,Belanja,Pengeluaran,,1.0,Perabotan rumah
+J&T,Belanja,Pengeluaran,jnt|j&t express,1.0,Jasa ekspedisi
+Jajan Kampus,Belanja,Pengeluaran,,0.85,Jajanan
+JD.ID,Belanja,Pengeluaran,jdid,0.95,Marketplace
+JNE,Belanja,Pengeluaran,,1.0,Jasa ekspedisi
+Kantin Kampus,Belanja,Pengeluaran,,0.85,Tempat makan
+Kerja Sampingan,Belanja,Pengeluaran,side hustle|kerja part time,0.85,Pendapatan tambahan
+Lazada,Belanja,Pengeluaran,,1.0,Marketplace
+Listrik Usaha,Belanja,Pengeluaran,,0.9,Biaya usaha
+Lotte Mart,Belanja,Pengeluaran,lottemart,1.0,Supermarket
+Makan Siang Kantor,Belanja,Pengeluaran,,0.85,Kebutuhan pekerja
+Mall,Belanja,Pengeluaran,mal|pusat perbelanjaan,1.0,Tempat belanja
+Matahari Department Store,Belanja,Pengeluaran,matahari,1.0,Department store
+Meeting di Cafe,Belanja,Pengeluaran,ngopi kerja,0.85,Aktivitas kerja
+Modal Usaha,Belanja,Pengeluaran,modal umkm,0.9,Kebutuhan usaha
+MR DIY,Belanja,Pengeluaran,mr.diy,1.0,Perkakas rumah
+Ngeprint Tugas,Belanja,Pengeluaran,print tugas,0.85,Kebutuhan mahasiswa
+Oleh-oleh,Belanja,Pengeluaran,oleh oleh|buah tangan,1.0,Belanja oleh-oleh
+Outing Kantor,Belanja,Pengeluaran,,0.85,Kegiatan kantor
+Packing Produk,Belanja,Pengeluaran,kemasan produk,0.9,Biaya usaha
+Parkir Kantor,Belanja,Pengeluaran,,0.85,Kebutuhan pekerja
+Pasar Malam,Belanja,Pengeluaran,,1.0,Belanja
+Pos Indonesia,Belanja,Pengeluaran,,1.0,Jasa ekspedisi
+Ralali,Belanja,Pengeluaran,,0.95,Marketplace B2B
+Ramayana,Belanja,Pengeluaran,,1.0,Department store
+Seragam Kerja,Belanja,Pengeluaran,,0.85,Kebutuhan pekerja
+Sewa Kios,Belanja,Pengeluaran,sewa lapak,0.9,Biaya usaha
+Sewa Ruko,Belanja,Pengeluaran,,0.9,Biaya usaha
+Shopee,Belanja,Pengeluaran,,1.0,Marketplace
+SiCepat,Belanja,Pengeluaran,sicepat ekspres,1.0,Jasa ekspedisi
+Sociolla,Belanja,Pengeluaran,,1.0,Toko kecantikan online
+Souvenir,Belanja,Pengeluaran,,1.0,Belanja oleh-oleh
+Stok Barang,Belanja,Pengeluaran,belanja stok,0.9,Biaya usaha
+Study Cafe,Belanja,Pengeluaran,cafe belajar,0.85,Tempat belajar berbayar
+Superindo,Belanja,Pengeluaran,,1.0,Supermarket
+Team Building,Belanja,Pengeluaran,,0.85,Kegiatan kantor
+Thrift Shop,Belanja,Pengeluaran,baju bekas|thrifting,1.0,Belanja fashion bekas
+TikTok Shop,Belanja,Pengeluaran,tiktokshop|tokped tiktok,1.0,Marketplace
+Toko Bangunan,Belanja,Pengeluaran,,0.95,Toko bangunan
+Toko Buku,Belanja,Pengeluaran,,1.0,Toko buku
+Tokopedia,Belanja,Pengeluaran,toped,1.0,Marketplace
+Transmart,Belanja,Pengeluaran,,1.0,Supermarket
+Uang Kos Bulanan,Belanja,Pengeluaran,bayar kos bulanan,0.85,Sewa tempat tinggal
+Uang Magang,Belanja,Pengeluaran,gaji magang,0.85,Pendapatan tambahan
+Uang Makan Kos,Belanja,Pengeluaran,,0.85,Kebutuhan mahasiswa
+Uang Transport Kerja,Belanja,Pengeluaran,,0.85,Kebutuhan pekerja
+Uang Transport Kuliah,Belanja,Pengeluaran,,0.85,Kebutuhan mahasiswa
+Uniqlo,Belanja,Pengeluaran,,1.0,Fashion retail
+Watsons,Belanja,Pengeluaran,,1.0,Toko kesehatan kecantikan
+Zalora,Belanja,Pengeluaran,,0.95,Fashion e-commerce
+Zara,Belanja,Pengeluaran,,1.0,Fashion retail
+Bantuan Bencana,Donasi,Pengeluaran,donasi bencana,1.0,Kegiatan sosial
+Donasi,Donasi,Pengeluaran,sumbangan,1.0,Kegiatan sosial
+Galang Dana,Donasi,Pengeluaran,fundraising,1.0,Kegiatan sosial
+Kitabisa,Donasi,Pengeluaran,,1.0,Platform donasi
+Kondangan,Donasi,Pengeluaran,kado nikahan,1.0,Kegiatan sosial
+Kotak Amal,Donasi,Pengeluaran,,1.0,Kegiatan keagamaan
+Qurban,Donasi,Pengeluaran,kurban,1.0,Kegiatan keagamaan
+Sedekah,Donasi,Pengeluaran,,1.0,Kegiatan keagamaan
+Sumbangan Duka,Donasi,Pengeluaran,kondangan duka,1.0,Kegiatan sosial
+Sumbangan Nikah,Donasi,Pengeluaran,kado nikah|angpao nikah,1.0,Kegiatan sosial
+Wakaf,Donasi,Pengeluaran,,1.0,Kegiatan keagamaan
+Zakat Fitrah,Donasi,Pengeluaran,,1.0,Kewajiban keagamaan
+Zakat Mal,Donasi,Pengeluaran,,1.0,Kewajiban keagamaan
+AC,Elektronik,Pengeluaran,air conditioner|pendingin ruangan,1.0,Elektronik rumah
+Air Fryer,Elektronik,Pengeluaran,,1.0,Elektronik dapur
+Alarm Rumah,Elektronik,Pengeluaran,,0.95,Keamanan rumah
+Blender,Elektronik,Pengeluaran,,1.0,Elektronik dapur
+Casing HP,Elektronik,Pengeluaran,case hp,1.0,Aksesori gadget
+CCTV,Elektronik,Pengeluaran,,0.95,Keamanan rumah
+Charger,Elektronik,Pengeluaran,adaptor charger,1.0,Aksesori elektronik
+Dispenser,Elektronik,Pengeluaran,,1.0,Elektronik rumah
+Drone,Elektronik,Pengeluaran,,1.0,Elektronik fotografi
+Flashdisk,Elektronik,Pengeluaran,flash disk|usb,1.0,Aksesori komputer
+Genset,Elektronik,Pengeluaran,,0.95,Elektronik cadangan listrik
+Hardisk,Elektronik,Pengeluaran,harddisk|hdd|ssd,1.0,Aksesori komputer
+Headset,Elektronik,Pengeluaran,earphone|handsfree,1.0,Aksesori elektronik
+HP,Elektronik,Pengeluaran,handphone|smartphone|ponsel,1.0,Elektronik gadget
+iPhone,Elektronik,Pengeluaran,,1.0,Elektronik gadget
+Kabel Data,Elektronik,Pengeluaran,,1.0,Aksesori elektronik
+Kamera,Elektronik,Pengeluaran,camera digital,1.0,Elektronik fotografi
+Keyboard,Elektronik,Pengeluaran,,1.0,Aksesori komputer
+Kipas Angin,Elektronik,Pengeluaran,,1.0,Elektronik rumah
+Komputer,Elektronik,Pengeluaran,pc|desktop,1.0,Elektronik komputer
+Konsol Game,Elektronik,Pengeluaran,,1.0,Elektronik hiburan
+Kulkas,Elektronik,Pengeluaran,lemari es,1.0,Elektronik rumah
+Laptop,Elektronik,Pengeluaran,notebook,1.0,Elektronik komputer
+Mesin Cuci,Elektronik,Pengeluaran,,1.0,Elektronik rumah
+Microwave,Elektronik,Pengeluaran,,1.0,Elektronik dapur
+Monitor,Elektronik,Pengeluaran,,1.0,Elektronik komputer
+Mouse,Elektronik,Pengeluaran,,1.0,Aksesori komputer
+Panel Surya,Elektronik,Pengeluaran,solar panel,0.95,Elektronik energi
+Powerbank,Elektronik,Pengeluaran,power bank,1.0,Aksesori elektronik
+Printer Rumah,Elektronik,Pengeluaran,,1.0,Elektronik rumah
+Rice Cooker,Elektronik,Pengeluaran,magic com,1.0,Elektronik dapur
+Router,Elektronik,Pengeluaran,modem wifi,1.0,Elektronik jaringan
+Samsung,Elektronik,Pengeluaran,hp samsung,1.0,Elektronik gadget
+Setrika,Elektronik,Pengeluaran,,1.0,Elektronik rumah
+Smartwatch,Elektronik,Pengeluaran,jam tangan pintar,1.0,Elektronik gadget
+Speaker,Elektronik,Pengeluaran,speaker bluetooth,1.0,Elektronik audio
+Tablet,Elektronik,Pengeluaran,ipad,1.0,Elektronik gadget
+Televisi,Elektronik,Pengeluaran,tv|smart tv,1.0,Elektronik rumah
+Tempered Glass,Elektronik,Pengeluaran,anti gores,1.0,Aksesori gadget
+TWS,Elektronik,Pengeluaran,airpods|wireless earbuds,1.0,Aksesori elektronik
+Vacuum Cleaner,Elektronik,Pengeluaran,penyedot debu,1.0,Elektronik rumah
+Water Heater,Elektronik,Pengeluaran,pemanas air,0.95,Elektronik rumah
+Xiaomi,Elektronik,Pengeluaran,,1.0,Elektronik gadget
+Anting,Fashion,Pengeluaran,,1.0,Fashion aksesori
+Baju,Fashion,Pengeluaran,pakaian|kemeja|kaos,1.0,Fashion atasan
+Baju Muslim,Fashion,Pengeluaran,,1.0,Fashion muslim
+Baju Olahraga,Fashion,Pengeluaran,jersey,1.0,Fashion olahraga
+Baju Renang,Fashion,Pengeluaran,,1.0,Fashion olahraga
+Batik,Fashion,Pengeluaran,baju batik,1.0,Fashion nusantara
+Celana,Fashion,Pengeluaran,celana panjang|celana pendek,1.0,Fashion bawahan
+Celana Jeans,Fashion,Pengeluaran,jeans,1.0,Fashion bawahan
+Dompet,Fashion,Pengeluaran,,1.0,Fashion aksesori
+Dress,Fashion,Pengeluaran,gaun,1.0,Fashion wanita
+Gamis,Fashion,Pengeluaran,,1.0,Fashion muslim
+Hijab,Fashion,Pengeluaran,jilbab|kerudung,1.0,Fashion muslim
+Hoodie,Fashion,Pengeluaran,,1.0,Fashion outer
+Ikat Pinggang,Fashion,Pengeluaran,belt,1.0,Fashion aksesori
+Jaket,Fashion,Pengeluaran,,1.0,Fashion outer
+Jam Tangan,Fashion,Pengeluaran,,1.0,Fashion aksesori
+Jas,Fashion,Pengeluaran,jas formal,1.0,Fashion formal
+Kacamata Fashion,Fashion,Pengeluaran,sunglasses|kacamata hitam,1.0,Fashion aksesori
+Kaos,Fashion,Pengeluaran,t-shirt,1.0,Fashion atasan
+Kaos Kaki,Fashion,Pengeluaran,,1.0,Fashion aksesori
+Kemeja,Fashion,Pengeluaran,,1.0,Fashion atasan
+Perhiasan,Fashion,Pengeluaran,kalung|gelang|cincin,1.0,Fashion aksesori
+Rok,Fashion,Pengeluaran,,1.0,Fashion bawahan
+Sandal,Fashion,Pengeluaran,,1.0,Fashion alas kaki
+Sepatu,Fashion,Pengeluaran,,1.0,Fashion alas kaki
+Sepatu Formal,Fashion,Pengeluaran,,1.0,Fashion alas kaki
+Sepatu Lari,Fashion,Pengeluaran,,0.95,Fashion olahraga
+Sepatu Olahraga,Fashion,Pengeluaran,,1.0,Fashion olahraga
+Sepatu Sneakers,Fashion,Pengeluaran,sneakers,1.0,Fashion alas kaki
+Sweater,Fashion,Pengeluaran,,1.0,Fashion outer
+Tas,Fashion,Pengeluaran,tas wanita|tas pria,1.0,Fashion aksesori
+Tas Ransel,Fashion,Pengeluaran,backpack,1.0,Fashion aksesori
+Topi,Fashion,Pengeluaran,,1.0,Fashion aksesori
+Underwear,Fashion,Pengeluaran,pakaian dalam,1.0,Fashion dasar
+Anjing,Hewan Peliharaan,Pengeluaran,adopsi anjing|beli anjing,1.0,Hewan peliharaan
+Aquarium,Hewan Peliharaan,Pengeluaran,akuarium,1.0,Kebutuhan hewan
+Cat Food,Hewan Peliharaan,Pengeluaran,makanan kucing,1.0,Kebutuhan hewan
+Dog Food,Hewan Peliharaan,Pengeluaran,makanan anjing,1.0,Kebutuhan hewan
+Dokter Hewan,Hewan Peliharaan,Pengeluaran,vet|klinik hewan,1.0,Layanan hewan
+Grooming,Hewan Peliharaan,Pengeluaran,grooming kucing|grooming anjing,1.0,Layanan hewan
+Ikan Hias,Hewan Peliharaan,Pengeluaran,,1.0,Hewan peliharaan
+Kandang Hewan,Hewan Peliharaan,Pengeluaran,,1.0,Kebutuhan hewan
+Kucing,Hewan Peliharaan,Pengeluaran,adopsi kucing|beli kucing,1.0,Hewan peliharaan
+Litter Box,Hewan Peliharaan,Pengeluaran,,1.0,Kebutuhan hewan
+Mainan Hewan,Hewan Peliharaan,Pengeluaran,cat toy|dog toy,1.0,Kebutuhan hewan
+Makanan Burung,Hewan Peliharaan,Pengeluaran,pakan burung,1.0,Kebutuhan hewan
+Pasir Kucing,Hewan Peliharaan,Pengeluaran,cat litter,1.0,Kebutuhan hewan
+Penitipan Hewan,Hewan Peliharaan,Pengeluaran,pet hotel,1.0,Layanan hewan
+Pet Shop,Hewan Peliharaan,Pengeluaran,petshop,1.0,Toko hewan
+Sangkar Burung,Hewan Peliharaan,Pengeluaran,,1.0,Kebutuhan hewan
+Snack Anjing,Hewan Peliharaan,Pengeluaran,dog treat,1.0,Kebutuhan hewan
+Snack Kucing,Hewan Peliharaan,Pengeluaran,cat treat,1.0,Kebutuhan hewan
+Steril Hewan,Hewan Peliharaan,Pengeluaran,kebiri hewan|sterilisasi kucing,1.0,Layanan hewan
+Vaksin Hewan,Hewan Peliharaan,Pengeluaran,vaksinasi kucing|vaksinasi anjing,1.0,Layanan hewan
+Vitamin Hewan,Hewan Peliharaan,Pengeluaran,suplemen hewan,1.0,Kebutuhan hewan
+Alat Musik,Hiburan,Pengeluaran,gitar|piano|keyboard musik,1.0,Hobi musik
+Amazon Prime,Hiburan,Pengeluaran,prime video,1.0,Langganan streaming
+Ancol,Hiburan,Pengeluaran,,1.0,Wisata
+Apple Music,Hiburan,Pengeluaran,,1.0,Langganan musik
+ATV,Hiburan,Pengeluaran,naik atv,0.95,Hiburan outdoor
+Billiard,Hiburan,Pengeluaran,biliar,1.0,Hiburan
+Bioskop,Hiburan,Pengeluaran,nonton bioskop,1.0,Hiburan bioskop
+Bowling,Hiburan,Pengeluaran,,1.0,Hiburan
+Buku Novel,Hiburan,Pengeluaran,novel,1.0,Hobi membaca
+Camping,Hiburan,Pengeluaran,berkemah,1.0,Hiburan outdoor
+CGV,Hiburan,Pengeluaran,,1.0,Bioskop
+Cinepolis,Hiburan,Pengeluaran,,1.0,Bioskop
+Diamond,Hiburan,Pengeluaran,top up diamond,1.0,Top up game
+Disney+,Hiburan,Pengeluaran,disney plus|disney hotstar,1.0,Langganan streaming
+Diving,Hiburan,Pengeluaran,menyelam,1.0,Hiburan outdoor
+Dufan,Hiburan,Pengeluaran,dunia fantasi,1.0,Taman hiburan
+Epic Games,Hiburan,Pengeluaran,epic games store,1.0,Platform game digital
+Escape Room,Hiburan,Pengeluaran,,1.0,Hiburan
+Festival Musik,Hiburan,Pengeluaran,,1.0,Hiburan
+Fotografi,Hiburan,Pengeluaran,kamera hobi,1.0,Hobi
+Free Fire,Hiburan,Pengeluaran,ff|top up ff,1.0,Game online
+Game Online,Hiburan,Pengeluaran,top up game|topup game,1.0,Hiburan game
+Genshin Impact,Hiburan,Pengeluaran,genshin,1.0,Game online
+Google Play,Hiburan,Pengeluaran,play store,1.0,Pembelian aplikasi/game
+Happy Puppy,Hiburan,Pengeluaran,,1.0,Hiburan karaoke
+Higgs Domino,Hiburan,Pengeluaran,domino island,1.0,Game online
+Hiking,Hiburan,Pengeluaran,mendaki gunung,1.0,Hiburan outdoor
+Hobi,Hiburan,Pengeluaran,hobby,1.0,Hiburan hobi
+Joox,Hiburan,Pengeluaran,,1.0,Langganan musik
+Karaoke,Hiburan,Pengeluaran,nyanyi karaoke,1.0,Hiburan
+Kebun Binatang,Hiburan,Pengeluaran,zoo,1.0,Wisata
+Koleksi,Hiburan,Pengeluaran,action figure|mainan koleksi,1.0,Hobi koleksi
+Komik,Hiburan,Pengeluaran,manga,1.0,Hobi membaca
+Konser,Hiburan,Pengeluaran,tiket konser,1.0,Hiburan konser
+Konser Musik,Hiburan,Pengeluaran,,1.0,Hiburan
+Liburan,Hiburan,Pengeluaran,vacation,1.0,Hiburan wisata
+Mancing,Hiburan,Pengeluaran,memancing,1.0,Hobi
+Mobile Legends,Hiburan,Pengeluaran,ml|top up ml|diamond ml,1.0,Game online
+Museum,Hiburan,Pengeluaran,tiket museum,1.0,Wisata edukasi
+NAV Karaoke,Hiburan,Pengeluaran,nav,1.0,Hiburan karaoke
+Netflix,Hiburan,Pengeluaran,,1.0,Langganan streaming
+Netflix Sharing,Hiburan,Pengeluaran,,1.0,Langganan streaming patungan
+Nintendo,Hiburan,Pengeluaran,nintendo switch,1.0,Konsol game
+Otomotif,Hiburan,Pengeluaran,modifikasi motor|modif mobil,1.0,Hobi
+Paralayang,Hiburan,Pengeluaran,,0.95,Hiburan outdoor
+Piknik,Hiburan,Pengeluaran,,1.0,Hiburan
+PlayStation,Hiburan,Pengeluaran,ps4|ps5|psn,1.0,Konsol game
+PUBG Mobile,Hiburan,Pengeluaran,pubgm,1.0,Game online
+Rafting,Hiburan,Pengeluaran,arung jeram,0.95,Hiburan outdoor
+Roblox,Hiburan,Pengeluaran,robux,1.0,Game online
+Sepeda,Hiburan,Pengeluaran,gowes|hobi sepeda,1.0,Hobi
+Snorkeling,Hiburan,Pengeluaran,,1.0,Hiburan outdoor
+Spotify,Hiburan,Pengeluaran,,1.0,Langganan musik
+Steam,Hiburan,Pengeluaran,,1.0,Platform game digital
+Taman Bermain,Hiburan,Pengeluaran,playground,1.0,Hiburan
+Tiket Wisata,Hiburan,Pengeluaran,tiket masuk wisata,1.0,Hiburan wisata
+Trans Studio,Hiburan,Pengeluaran,,1.0,Taman hiburan
+Twitch,Hiburan,Pengeluaran,twitch subscription,1.0,Langganan streaming game
+UC PUBG,Hiburan,Pengeluaran,unknown cash,1.0,Top up game
+Valorant,Hiburan,Pengeluaran,,1.0,Game online
+Vidio,Hiburan,Pengeluaran,,1.0,Langganan streaming
+Viu,Hiburan,Pengeluaran,,1.0,Langganan streaming
+Voucher Game,Hiburan,Pengeluaran,,1.0,Top up game
+Waterpark,Hiburan,Pengeluaran,kolam renang wisata,1.0,Hiburan
+WeTV,Hiburan,Pengeluaran,we tv,1.0,Langganan streaming
+Wisata,Hiburan,Pengeluaran,jalan-jalan|liburan|travelling,1.0,Hiburan wisata
+Xbox,Hiburan,Pengeluaran,xbox live,1.0,Konsol game
+XXI,Hiburan,Pengeluaran,cinema xxi,1.0,Bioskop
+Youtube Premium,Hiburan,Pengeluaran,yt premium,1.0,Langganan streaming
+Ajaib,Investasi,Pengeluaran,,1.0,Aplikasi investasi
+Bibit,Investasi,Pengeluaran,,1.0,Aplikasi investasi
+Bitcoin,Investasi,Pengeluaran,btc,1.0,Aset kripto
+Crypto,Investasi,Pengeluaran,cryptocurrency|kripto,1.0,Investasi aset kripto
+Dana Pensiun,Investasi,Pengeluaran,dplk,1.0,Investasi jangka panjang
+Deposito,Investasi,Pengeluaran,,1.0,Investasi perbankan
+Emas,Investasi,Pengeluaran,logam mulia|investasi emas,1.0,Investasi logam mulia
+Ethereum,Investasi,Pengeluaran,eth,1.0,Aset kripto
+Indodax,Investasi,Pengeluaran,,1.0,Aplikasi investasi kripto
+Ipot,Investasi,Pengeluaran,,1.0,Aplikasi investasi saham
+NFT,Investasi,Pengeluaran,,1.0,Investasi aset digital
+Obligasi,Investasi,Pengeluaran,surat utang|sbn,1.0,Investasi surat utang
+ORI,Investasi,Pengeluaran,obligasi ritel indonesia,1.0,Investasi surat utang
+P2P Lending,Investasi,Pengeluaran,peer to peer lending,1.0,Investasi pendanaan
+Pintu,Investasi,Pengeluaran,pintu crypto,1.0,Aplikasi investasi kripto
+Pluang,Investasi,Pengeluaran,,1.0,Aplikasi investasi
+Properti Investasi,Investasi,Pengeluaran,investasi properti,1.0,Investasi properti
+Reksadana,Investasi,Pengeluaran,reksa dana,1.0,Investasi pasar modal
+Saham,Investasi,Pengeluaran,beli saham|investasi saham,1.0,Investasi pasar modal
+Stockbit,Investasi,Pengeluaran,,1.0,Aplikasi investasi saham
+Sukuk,Investasi,Pengeluaran,,1.0,Investasi surat utang syariah
+Tanah,Investasi,Pengeluaran,beli tanah investasi,1.0,Investasi properti
+Unit Link,Investasi,Pengeluaran,,1.0,Investasi asuransi
+Aki,Kendaraan,Pengeluaran,accu,1.0,Perawatan kendaraan
+Aksesoris Mobil,Kendaraan,Pengeluaran,variasi mobil,1.0,Perlengkapan kendaraan
+Aksesoris Motor,Kendaraan,Pengeluaran,variasi motor,1.0,Perlengkapan kendaraan
+Box Motor,Kendaraan,Pengeluaran,,1.0,Perlengkapan motor
+Helm,Kendaraan,Pengeluaran,,1.0,Perlengkapan kendaraan
+Jas Hujan,Kendaraan,Pengeluaran,,1.0,Perlengkapan kendaraan
+Kaca Film,Kendaraan,Pengeluaran,,1.0,Perlengkapan mobil
+Karpet Mobil,Kendaraan,Pengeluaran,,1.0,Perlengkapan mobil
+Mobil,Kendaraan,Pengeluaran,beli mobil,1.0,Pembelian kendaraan
+Mobil Bekas,Kendaraan,Pengeluaran,,1.0,Pembelian kendaraan
+Motor,Kendaraan,Pengeluaran,beli motor|kendaraan roda dua,1.0,Pembelian kendaraan
+Oli Mesin,Kendaraan,Pengeluaran,oli motor|oli mobil,1.0,Perawatan kendaraan
+Sepeda Motor Bekas,Kendaraan,Pengeluaran,motor bekas,1.0,Pembelian kendaraan
+Sparepart,Kendaraan,Pengeluaran,suku cadang,1.0,Sparepart kendaraan
+Spion,Kendaraan,Pengeluaran,,1.0,Sparepart motor
+Akupuntur,Kesehatan,Pengeluaran,,0.95,Layanan kesehatan
+Alat Kesehatan,Kesehatan,Pengeluaran,,1.0,Kebutuhan kesehatan
+Alat Tes Gula Darah,Kesehatan,Pengeluaran,glukometer,0.95,Alat kesehatan
+Alodokter,Kesehatan,Pengeluaran,,1.0,Aplikasi kesehatan
+Apotek,Kesehatan,Pengeluaran,beli obat,1.0,Layanan kesehatan
+Bekam,Kesehatan,Pengeluaran,,0.95,Layanan kesehatan
+Bidan,Kesehatan,Pengeluaran,biaya bersalin,1.0,Layanan kesehatan
+BPJS,Kesehatan,Pengeluaran,,1.0,Asuransi kesehatan
+Dokter,Kesehatan,Pengeluaran,periksa dokter|konsultasi dokter,1.0,Layanan kesehatan
+Dokter Gigi,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan
+Dokter Spesialis,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan
+Dokter Umum,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan
+Donor Darah,Kesehatan,Pengeluaran,,0.95,Kegiatan kesehatan
+Fisioterapi,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan
+Gym,Kesehatan,Pengeluaran,fitness|member gym,0.95,Kebugaran
+Halodoc,Kesehatan,Pengeluaran,,1.0,Aplikasi kesehatan
+Hand Sanitizer,Kesehatan,Pengeluaran,,1.0,Kebutuhan kesehatan
+K24,Kesehatan,Pengeluaran,apotek k24,1.0,Apotek
+Kacamata,Kesehatan,Pengeluaran,optik,1.0,Kebutuhan kesehatan mata
+Kimia Farma,Kesehatan,Pengeluaran,,1.0,Apotek
+Klinik,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan
+Konsultasi Kesehatan Mental,Kesehatan,Pengeluaran,mental health,1.0,Layanan kesehatan mental
+Lab Kesehatan,Kesehatan,Pengeluaran,cek darah|tes darah,1.0,Layanan kesehatan
+Lari,Kesehatan,Pengeluaran,running|race run,0.95,Kebugaran
+Lensa Kontak,Kesehatan,Pengeluaran,softlens,1.0,Kebutuhan kesehatan mata
+Masker Medis,Kesehatan,Pengeluaran,,1.0,Kebutuhan kesehatan
+Masker Wajah Medis,Kesehatan,Pengeluaran,,0.95,Kebutuhan kesehatan
+Medical Check Up,Kesehatan,Pengeluaran,mcu|medical checkup,1.0,Layanan kesehatan
+Member Fitness,Kesehatan,Pengeluaran,,0.95,Kebugaran
+Obat,Kesehatan,Pengeluaran,obat-obatan,1.0,Kebutuhan kesehatan
+Operasi,Kesehatan,Pengeluaran,biaya operasi,1.0,Layanan kesehatan
+Persalinan,Kesehatan,Pengeluaran,melahirkan,1.0,Layanan kesehatan
+Personal Trainer,Kesehatan,Pengeluaran,pt gym,0.95,Kebugaran
+Psikiater,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan mental
+Psikolog,Kesehatan,Pengeluaran,konsultasi psikolog,1.0,Layanan kesehatan mental
+Rawat Inap,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan
+Rawat Jalan,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan
+Renang,Kesehatan,Pengeluaran,kolam renang,0.95,Kebugaran
+Rontgen,Kesehatan,Pengeluaran,x-ray,1.0,Layanan kesehatan
+Rumah Sakit,Kesehatan,Pengeluaran,rs|biaya rumah sakit,1.0,Layanan kesehatan
+SehatQ,Kesehatan,Pengeluaran,,1.0,Aplikasi kesehatan
+Suplemen Diet,Kesehatan,Pengeluaran,,0.95,Kebutuhan kesehatan
+Suplemen Gym,Kesehatan,Pengeluaran,whey protein,0.95,Kebutuhan kesehatan
+Tensimeter,Kesehatan,Pengeluaran,,1.0,Alat kesehatan
+Terapi,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan
+Terapi Fisik,Kesehatan,Pengeluaran,,0.95,Layanan kesehatan
+Termometer,Kesehatan,Pengeluaran,,1.0,Alat kesehatan
+Timbangan Badan,Kesehatan,Pengeluaran,,0.95,Alat kesehatan
+USG,Kesehatan,Pengeluaran,,1.0,Layanan kesehatan
+Vaksin,Kesehatan,Pengeluaran,vaksinasi|imunisasi,1.0,Layanan kesehatan
+Vitamin,Kesehatan,Pengeluaran,suplemen,1.0,Kebutuhan kesehatan
+Yoga,Kesehatan,Pengeluaran,kelas yoga,0.95,Kebugaran
+Zumba,Kesehatan,Pengeluaran,,0.95,Kebugaran
+Adobe Creative Cloud,Langganan Digital,Pengeluaran,adobe,1.0,Langganan aplikasi desain
+Antivirus,Langganan Digital,Pengeluaran,,1.0,Langganan keamanan
+Canva Pro,Langganan Digital,Pengeluaran,canva,1.0,Langganan aplikasi desain
+ChatGPT Plus,Langganan Digital,Pengeluaran,,1.0,Langganan AI
+Claude Pro,Langganan Digital,Pengeluaran,,1.0,Langganan AI
+Domain Website,Langganan Digital,Pengeluaran,,1.0,Langganan hosting
+Google One,Langganan Digital,Pengeluaran,,1.0,Langganan penyimpanan cloud
+Grammarly,Langganan Digital,Pengeluaran,,1.0,Langganan aplikasi bahasa
+Hosting Website,Langganan Digital,Pengeluaran,,1.0,Langganan hosting
+iCloud,Langganan Digital,Pengeluaran,,1.0,Langganan penyimpanan cloud
+LinkedIn Premium,Langganan Digital,Pengeluaran,,1.0,Langganan aplikasi profesional
+Microsoft 365,Langganan Digital,Pengeluaran,office 365,1.0,Langganan aplikasi produktivitas
+Notion,Langganan Digital,Pengeluaran,notion plus,1.0,Langganan aplikasi produktivitas
+VPN,Langganan Digital,Pengeluaran,,1.0,Langganan keamanan
+Zoom,Langganan Digital,Pengeluaran,zoom premium,1.0,Langganan aplikasi meeting
+Acar,Makanan,Pengeluaran,,1.0,Pelengkap makanan
+Aice,Makanan,Pengeluaran,,1.0,Es krim brand
+Angkringan,Makanan,Pengeluaran,,0.95,Jajanan kaki lima
+Arsik,Makanan,Pengeluaran,,1.0,Makanan khas Batak
+Asinan,Makanan,Pengeluaran,,1.0,Makanan segar
+Ayam Bakar,Makanan,Pengeluaran,ayam bakar madu|ayam bakar taliwang,1.0,Makanan nusantara
+Ayam Betutu,Makanan,Pengeluaran,,1.0,Makanan khas Bali
+Ayam Geprek,Makanan,Pengeluaran,geprek|geprek ayam|ayam crispy geprek,1.0,Makanan pedas kekinian
+Ayam Geprek Bensu,Makanan,Pengeluaran,geprek bensu,1.0,Makanan cepat saji brand
+Ayam Goreng,Makanan,Pengeluaran,ayam goreng crispy|fried chicken lokal,1.0,Makanan nusantara
+Ayam Kremes,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Ayam Penyet,Makanan,Pengeluaran,penyet ayam,1.0,Makanan nusantara
+Ayam Rica-rica,Makanan,Pengeluaran,ayam rica rica,1.0,Makanan khas Manado
+Ayam Taliwang,Makanan,Pengeluaran,,1.0,Makanan khas Lombok
+Babi Guling,Makanan,Pengeluaran,,1.0,Makanan khas Bali
+Bakar-bakaran,Makanan,Pengeluaran,bbq,0.95,Acara makan bersama
+Bakmi,Makanan,Pengeluaran,bakmi jawa|bakmi gm,1.0,Makanan nusantara
+Bakpia,Makanan,Pengeluaran,bakpia pathok,1.0,Oleh-oleh Yogyakarta
+Bakso,Makanan,Pengeluaran,baso|bakso urat|bakso malang|bakso beranak,1.0,Makanan nusantara
+Bakwan,Makanan,Pengeluaran,bala-bala|ote-ote,1.0,Gorengan
+Bandros,Makanan,Pengeluaran,,1.0,Jajanan khas Bandung
+Banh Mi,Makanan,Pengeluaran,,1.0,Makanan Vietnam
+Barbeque,Makanan,Pengeluaran,bbqan,0.95,Acara makan bersama
+Baskin Robbins,Makanan,Pengeluaran,,1.0,Es krim brand
+Basreng,Makanan,Pengeluaran,,1.0,Jajanan pedas
+Batagor,Makanan,Pengeluaran,batagor bandung,1.0,Makanan khas Bandung
+Bebek Bakar,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Bebek Goreng,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Bebek Goreng Pak Ndut,Makanan,Pengeluaran,,1.0,Makanan nusantara brand
+Bebek Peking,Makanan,Pengeluaran,,1.0,Makanan Chinese
+Bebek Slamet,Makanan,Pengeluaran,,1.0,Makanan nusantara brand
+Belanja Bulanan,Makanan,Pengeluaran,,1.0,Bahan pokok
+Belanja Dapur,Makanan,Pengeluaran,belanja bahan masak,1.0,Bahan pokok
+Beras,Makanan,Pengeluaran,,1.0,Bahan pokok
+Bibimbap,Makanan,Pengeluaran,,1.0,Makanan Korea
+Bihun Goreng,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Bika Ambon,Makanan,Pengeluaran,,1.0,Oleh-oleh Medan
+Brownies,Makanan,Pengeluaran,brownis,1.0,Kudapan
+Buah Potong,Makanan,Pengeluaran,,1.0,Makanan sehat
+Buah-buahan,Makanan,Pengeluaran,buah segar,1.0,Bahan makanan
+Bubble Waffle,Makanan,Pengeluaran,,1.0,Kudapan kekinian
+Bubur,Makanan,Pengeluaran,bubur ayam|bubur kacang hijau,1.0,Sarapan
+Bulgogi,Makanan,Pengeluaran,,1.0,Makanan Korea
+Bumbu Dapur,Makanan,Pengeluaran,bumbu masak,1.0,Bahan pokok
+Burger,Makanan,Pengeluaran,burger sapi|cheese burger,1.0,Makanan internasional
+Burger King,Makanan,Pengeluaran,bk,1.0,Makanan cepat saji
+Cakalang Fufu,Makanan,Pengeluaran,,1.0,Makanan khas Manado
+Cake,Makanan,Pengeluaran,,1.0,Kudapan
+Capcay,Makanan,Pengeluaran,,1.0,Makanan Chinese
+Catering,Makanan,Pengeluaran,katering,1.0,Jasa makanan
+Cendol Elizabeth,Makanan,Pengeluaran,,1.0,Minuman tradisional brand
+Chatime,Makanan,Pengeluaran,,1.0,Minuman kekinian
+Cheese Tea,Makanan,Pengeluaran,,1.0,Minuman kekinian
+Chicken Katsu,Makanan,Pengeluaran,katsu,1.0,Makanan Jepang
+Chuan,Makanan,Pengeluaran,sate mala,1.0,Jajanan pedas kekinian
+Cilok,Makanan,Pengeluaran,,1.0,Jajanan
+Cilor,Makanan,Pengeluaran,,1.0,Jajanan
+Cimol,Makanan,Pengeluaran,,1.0,Jajanan
+Cireng,Makanan,Pengeluaran,,1.0,Jajanan
+Colenak,Makanan,Pengeluaran,,1.0,Jajanan khas Bandung
+Combro,Makanan,Pengeluaran,,1.0,Gorengan
+Coto Makassar,Makanan,Pengeluaran,,1.0,Makanan khas Makassar
+Crepes,Makanan,Pengeluaran,crepe,1.0,Kudapan kekinian
+Croffle,Makanan,Pengeluaran,,1.0,Kudapan kekinian
+Croissant,Makanan,Pengeluaran,kroisan,1.0,Roti
+Cromboloni,Makanan,Pengeluaran,,1.0,Kudapan kekinian
+Cumi Goreng,Makanan,Pengeluaran,,1.0,Makanan seafood
+Curry Jepang,Makanan,Pengeluaran,kare jepang,1.0,Makanan Jepang
+Daging Ayam,Makanan,Pengeluaran,,1.0,Bahan makanan
+Daging Sapi,Makanan,Pengeluaran,,1.0,Bahan makanan
+Dalgona Coffee,Makanan,Pengeluaran,,1.0,Minuman kekinian
+Dendeng Balado,Makanan,Pengeluaran,,1.0,Makanan khas Padang
+Dessert Box,Makanan,Pengeluaran,,1.0,Makanan pencuci mulut kekinian
+Diet Food,Makanan,Pengeluaran,catering diet,1.0,Makanan sehat
+Dimsum,Makanan,Pengeluaran,dim sum,1.0,Makanan Chinese
+Docang,Makanan,Pengeluaran,,1.0,Makanan khas Cirebon
+Dodol,Makanan,Pengeluaran,,1.0,Oleh-oleh
+Domino's Pizza,Makanan,Pengeluaran,dominos,1.0,Makanan cepat saji
+Donat,Makanan,Pengeluaran,donut,1.0,Jajanan
+Donat J.CO,Makanan,Pengeluaran,jco,1.0,Jajanan kekinian
+Dunkin Donuts,Makanan,Pengeluaran,dunkin,1.0,Jajanan kekinian
+Empal Gentong,Makanan,Pengeluaran,,1.0,Makanan khas Cirebon
+Emping,Makanan,Pengeluaran,,1.0,Pelengkap makanan
+Es Campur,Makanan,Pengeluaran,,1.0,Makanan pencuci mulut
+Es Cendol,Makanan,Pengeluaran,cendol|dawet,1.0,Minuman tradisional
+Es Doger,Makanan,Pengeluaran,,1.0,Minuman tradisional
+Es Kepal Milo,Makanan,Pengeluaran,,1.0,Minuman kekinian
+Es Krim,Makanan,Pengeluaran,ice cream|eskrim,1.0,Makanan pencuci mulut
+Es Pisang Ijo,Makanan,Pengeluaran,,1.0,Makanan khas Makassar
+Falafel,Makanan,Pengeluaran,,1.0,Makanan Timur Tengah
+Frozen Yogurt,Makanan,Pengeluaran,froyo,1.0,Makanan pencuci mulut
+Fruit Tea,Makanan,Pengeluaran,,1.0,Minuman kekinian
+Gado-gado,Makanan,Pengeluaran,gado gado,1.0,Makanan nusantara
+Garam,Makanan,Pengeluaran,,1.0,Bahan pokok
+Gelato,Makanan,Pengeluaran,,1.0,Makanan pencuci mulut
+Geplak,Makanan,Pengeluaran,,1.0,Oleh-oleh Yogyakarta
+Gerobak Makanan,Makanan,Pengeluaran,,0.95,Jajanan kaki lima
+Getuk,Makanan,Pengeluaran,,1.0,Jajanan tradisional
+Gorengan,Makanan,Pengeluaran,jajanan gorengan,1.0,Jajanan
+Grill,Makanan,Pengeluaran,grilled food,0.95,Makanan panggang
+Gudeg,Makanan,Pengeluaran,gudeg jogja,1.0,Makanan khas Yogyakarta
+Gula,Makanan,Pengeluaran,,1.0,Bahan pokok
+Gulai,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Gulai Tikungan,Makanan,Pengeluaran,,1.0,Makanan khas Padang
+Gule,Makanan,Pengeluaran,gulai kambing,1.0,Makanan nusantara
+Gurame,Makanan,Pengeluaran,ikan gurame,1.0,Makanan nusantara
+Hokben,Makanan,Pengeluaran,hoka hoka bento,1.0,Makanan cepat saji Jepang
+Hot Dog,Makanan,Pengeluaran,hotdog,1.0,Makanan internasional
+Hotpot,Makanan,Pengeluaran,shabu-shabu|shabu shabu,0.95,Makanan panas kekinian
+Hummus,Makanan,Pengeluaran,,1.0,Makanan Timur Tengah
+Ikan Bakar,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Ikan Bakar Manokwari,Makanan,Pengeluaran,,1.0,Makanan khas Papua
+Ikan Goreng,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Indomie,Makanan,Pengeluaran,mie instan,1.0,Makanan instan
+Indomie Goreng,Makanan,Pengeluaran,,1.0,Makanan instan
+Jajan,Makanan,Pengeluaran,jajanan,0.95,Makanan ringan
+Jajan Kekinian,Makanan,Pengeluaran,,0.95,Jajanan kekinian
+Jajan Pasar,Makanan,Pengeluaran,,1.0,Jajanan tradisional
+Kafe,Makanan,Pengeluaran,cafe,1.0,Tempat makan
+Kaki Lima,Makanan,Pengeluaran,,0.95,Jajanan kaki lima
+Karedok,Makanan,Pengeluaran,,1.0,Makanan khas Sunda
+Ke Pasar,Makanan,Pengeluaran,,1.0,Belanja bahan makanan
+Kebab,Makanan,Pengeluaran,kebab turki|kebab baba rafi,1.0,Makanan internasional
+Kepiting,Makanan,Pengeluaran,,1.0,Makanan seafood
+Kerak Telor,Makanan,Pengeluaran,,1.0,Makanan khas Betawi
+Kerang,Makanan,Pengeluaran,,1.0,Makanan seafood
+Keripik,Makanan,Pengeluaran,keripik singkong|keripik pisang,1.0,Jajanan
+Keripik Tempe,Makanan,Pengeluaran,,1.0,Jajanan
+Kerupuk,Makanan,Pengeluaran,,1.0,Pelengkap makanan
+Kerupuk Kulit,Makanan,Pengeluaran,,1.0,Pelengkap makanan
+Ketoprak,Makanan,Pengeluaran,,1.0,Makanan Betawi
+KFC,Makanan,Pengeluaran,kfc,1.0,Makanan cepat saji
+Kimchi,Makanan,Pengeluaran,,1.0,Makanan Korea
+Kipo,Makanan,Pengeluaran,,1.0,Jajanan khas Yogyakarta
+Klappertaart,Makanan,Pengeluaran,,1.0,Kudapan khas Manado
+Klepon,Makanan,Pengeluaran,,1.0,Jajanan
+Kolak,Makanan,Pengeluaran,,1.0,Kudapan
+Konro,Makanan,Pengeluaran,sop konro,1.0,Makanan khas Makassar
+Korean Corndog,Makanan,Pengeluaran,corndog,1.0,Jajanan kekinian
+Korean Fried Chicken,Makanan,Pengeluaran,ayam korea,1.0,Makanan Korea
+Kroket,Makanan,Pengeluaran,,1.0,Jajanan
+Kue,Makanan,Pengeluaran,kue basah|kue kering,1.0,Kudapan
+Kue Cubit,Makanan,Pengeluaran,,1.0,Jajanan
+Kue Ulang Tahun,Makanan,Pengeluaran,birthday cake|kue ultah,1.0,Kudapan
+Kupat Tahu,Makanan,Pengeluaran,ketupat tahu,1.0,Makanan nusantara
+Kwetiau,Makanan,Pengeluaran,kwetiau goreng|kwetiau siram,1.0,Makanan Chinese
+Kwietiau Goreng,Makanan,Pengeluaran,,1.0,Makanan Chinese
+Lalapan,Makanan,Pengeluaran,,1.0,Pelengkap makanan
+Lawar,Makanan,Pengeluaran,,1.0,Makanan khas Bali
+Lemper,Makanan,Pengeluaran,,1.0,Jajanan tradisional
+Lontong,Makanan,Pengeluaran,lontong sayur|lontong balap,1.0,Makanan nusantara
+Lumpia,Makanan,Pengeluaran,lunpia semarang,1.0,Jajanan
+Lunpia Semarang,Makanan,Pengeluaran,,1.0,Jajanan khas Semarang
+Mala,Makanan,Pengeluaran,mala tang|mala xiang guo,1.0,Makanan pedas kekinian
+Malatang,Makanan,Pengeluaran,,1.0,Makanan pedas kekinian
+Martabak,Makanan,Pengeluaran,martabak manis|martabak telor|martabak telur|terang bulan,1.0,Jajanan malam
+McDonald's,Makanan,Pengeluaran,mcd|mekdi,1.0,Makanan cepat saji
+Menu Diet,Makanan,Pengeluaran,,1.0,Makanan sehat
+Mie Aceh,Makanan,Pengeluaran,,1.0,Makanan khas Aceh
+Mie Ayam,Makanan,Pengeluaran,mieayam|mie ayam bakso|yamin,1.0,Makanan nusantara
+Mie Gomak,Makanan,Pengeluaran,,1.0,Makanan khas Batak
+Mie Goreng,Makanan,Pengeluaran,migor,1.0,Makanan nusantara
+Mie Kocok,Makanan,Pengeluaran,,1.0,Makanan khas Bandung
+Mie Kocok Bandung,Makanan,Pengeluaran,,1.0,Makanan khas Bandung
+Mie Sedap,Makanan,Pengeluaran,,1.0,Makanan instan
+Mie Titi,Makanan,Pengeluaran,,1.0,Makanan khas Makassar
+Minyak Goreng,Makanan,Pengeluaran,,1.0,Bahan pokok
+Misro,Makanan,Pengeluaran,,1.0,Gorengan
+Mookata,Makanan,Pengeluaran,,0.95,Makanan panas kekinian
+Naniura,Makanan,Pengeluaran,,1.0,Makanan khas Batak
+Nasi Ayam Geprek,Makanan,Pengeluaran,,1.0,Makanan pedas kekinian
+Nasi Bakar,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Nasi Box,Makanan,Pengeluaran,nasi kotak,1.0,Katering
+Nasi Campur,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Nasi Goreng,Makanan,Pengeluaran,nagor|nasgor|nasi goreng spesial|nasi goreng gerobak,1.0,Makanan nusantara
+Nasi Goreng Gila,Makanan,Pengeluaran,,1.0,Jajanan malam
+Nasi Goreng Kambing,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Nasi Goreng Seafood,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Nasi Grombyang,Makanan,Pengeluaran,,1.0,Makanan khas Pemalang
+Nasi Jinggo,Makanan,Pengeluaran,,1.0,Makanan khas Bali
+Nasi Kapau,Makanan,Pengeluaran,,1.0,Makanan khas Padang
+Nasi Kebuli,Makanan,Pengeluaran,,1.0,Makanan Timur Tengah
+Nasi Kucing,Makanan,Pengeluaran,angkringan,1.0,Jajanan malam
+Nasi Kuning,Makanan,Pengeluaran,,1.0,Sarapan
+Nasi Liwet,Makanan,Pengeluaran,,1.0,Makanan khas Solo
+Nasi Mandi,Makanan,Pengeluaran,,1.0,Makanan Timur Tengah
+Nasi Megono,Makanan,Pengeluaran,,1.0,Makanan khas Pekalongan
+Nasi Padang,Makanan,Pengeluaran,masakan padang|rumah makan padang|rm padang,1.0,Makanan nusantara
+Nasi Pecel Madiun,Makanan,Pengeluaran,,1.0,Makanan khas Jawa Timur
+Nasi Rames,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Nasi Tempong,Makanan,Pengeluaran,,1.0,Makanan khas Banyuwangi
+Nasi Timbel,Makanan,Pengeluaran,,1.0,Makanan khas Sunda
+Nasi Uduk,Makanan,Pengeluaran,,1.0,Sarapan
+Nongkrong,Makanan,Pengeluaran,ngopi bareng|hangout,0.95,Aktivitas sosial
+Okonomiyaki,Makanan,Pengeluaran,,1.0,Makanan Jepang
+Ombus-ombus,Makanan,Pengeluaran,,1.0,Jajanan khas Batak
+Onde-onde,Makanan,Pengeluaran,onde onde,1.0,Jajanan
+Onigiri,Makanan,Pengeluaran,,1.0,Makanan Jepang
+Otak-otak,Makanan,Pengeluaran,,1.0,Jajanan
+Pad Thai,Makanan,Pengeluaran,,1.0,Makanan Thailand
+Pallubasa,Makanan,Pengeluaran,,1.0,Makanan khas Makassar
+Pancake,Makanan,Pengeluaran,panekuk,1.0,Kudapan kekinian
+Papeda,Makanan,Pengeluaran,,1.0,Makanan khas Papua
+Pasar,Makanan,Pengeluaran,pasar tradisional,1.0,Tempat belanja bahan makanan
+Pasta,Makanan,Pengeluaran,,1.0,Makanan internasional
+Pastel,Makanan,Pengeluaran,,1.0,Jajanan
+Patungan Makan,Makanan,Pengeluaran,urunan makan,0.95,Aktivitas sosial
+Pecel,Makanan,Pengeluaran,pecel sayur,1.0,Makanan nusantara
+Pecel Lele,Makanan,Pengeluaran,lele goreng,1.0,Makanan nusantara
+Pempek,Makanan,Pengeluaran,empek-empek|empek empek|pempek palembang,1.0,Makanan khas Palembang
+Peuyeum,Makanan,Pengeluaran,,1.0,Jajanan khas Bandung
+Pho,Makanan,Pengeluaran,pho vietnam,1.0,Makanan Vietnam
+Pisang Coklat,Makanan,Pengeluaran,piscok,1.0,Jajanan
+Pisang Goreng,Makanan,Pengeluaran,,1.0,Jajanan
+Pisang Nugget,Makanan,Pengeluaran,nugget pisang,1.0,Jajanan
+Pizza,Makanan,Pengeluaran,piza,1.0,Makanan internasional
+Pizza Hut,Makanan,Pengeluaran,,1.0,Makanan cepat saji
+Plecing Kangkung,Makanan,Pengeluaran,,1.0,Makanan khas Lombok
+Poke Bowl,Makanan,Pengeluaran,,1.0,Makanan sehat
+Pop Mie,Makanan,Pengeluaran,,1.0,Makanan instan
+Prasmanan,Makanan,Pengeluaran,,1.0,Jasa makanan
+Puding,Makanan,Pengeluaran,pudding,1.0,Kudapan
+Pukis,Makanan,Pengeluaran,,1.0,Jajanan
+Ramen,Makanan,Pengeluaran,mie ramen,1.0,Makanan Jepang
+Rawon,Makanan,Pengeluaran,rawon setan,1.0,Makanan khas Jawa Timur
+Rendang,Makanan,Pengeluaran,randang,1.0,Makanan khas Padang
+Restoran,Makanan,Pengeluaran,resto,1.0,Tempat makan
+Richeese Factory,Makanan,Pengeluaran,richeese,1.0,Makanan cepat saji
+Risoles,Makanan,Pengeluaran,risol,1.0,Jajanan
+Roti,Makanan,Pengeluaran,roti tawar|roti isi,1.0,Roti
+Roti Bakar,Makanan,Pengeluaran,,1.0,Jajanan malam
+Roti Bakar Bandung,Makanan,Pengeluaran,,1.0,Jajanan
+Roti Canai,Makanan,Pengeluaran,roti maryam,1.0,Makanan internasional
+Roti John,Makanan,Pengeluaran,,1.0,Jajanan
+Roti Maros,Makanan,Pengeluaran,,1.0,Jajanan daerah
+Rujak,Makanan,Pengeluaran,rujak buah|rujak cingur,1.0,Makanan segar
+Sagu Lempeng,Makanan,Pengeluaran,,1.0,Makanan khas Papua
+Saksang,Makanan,Pengeluaran,,1.0,Makanan khas Batak
+Salad,Makanan,Pengeluaran,,1.0,Makanan sehat
+Salad Buah,Makanan,Pengeluaran,,1.0,Makanan sehat
+Salad Sayur,Makanan,Pengeluaran,,1.0,Makanan sehat
+Sambal,Makanan,Pengeluaran,,1.0,Pelengkap makanan
+Sandwich,Makanan,Pengeluaran,sandwich isi,1.0,Makanan ringan
+Sate,Makanan,Pengeluaran,sate ayam|sate kambing|sate padang|sate maranggi|satai,1.0,Makanan nusantara
+Sate Kere,Makanan,Pengeluaran,,1.0,Makanan khas Solo
+Sate Klathak,Makanan,Pengeluaran,,1.0,Makanan khas Yogyakarta
+Sate Lilit,Makanan,Pengeluaran,,1.0,Makanan khas Bali
+Sate Padang,Makanan,Pengeluaran,,1.0,Makanan khas Padang
+Sate Pentul,Makanan,Pengeluaran,,1.0,Jajanan
+Sate Rembiga,Makanan,Pengeluaran,,1.0,Makanan khas Lombok
+Sate Taichan,Makanan,Pengeluaran,,1.0,Makanan pedas kekinian
+Sayur,Makanan,Pengeluaran,sayuran|sayur mayur,1.0,Bahan makanan
+Seafood,Makanan,Pengeluaran,makanan laut,1.0,Makanan seafood
+Seblak,Makanan,Pengeluaran,seblak ceker|seblak basah,1.0,Makanan pedas kekinian
+Selat Solo,Makanan,Pengeluaran,,1.0,Makanan khas Solo
+Sembako,Makanan,Pengeluaran,,1.0,Bahan pokok
+Serabi,Makanan,Pengeluaran,,1.0,Jajanan
+Serabi Solo,Makanan,Pengeluaran,,1.0,Jajanan khas Solo
+Shawarma,Makanan,Pengeluaran,,1.0,Makanan Timur Tengah
+Siomay,Makanan,Pengeluaran,somay|siomay bandung,1.0,Makanan khas Bandung
+Snack Box,Makanan,Pengeluaran,snack kotak,1.0,Jajanan
+Solaria,Makanan,Pengeluaran,,1.0,Restoran keluarga
+Sop Ayam,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Sop Buah,Makanan,Pengeluaran,,1.0,Makanan pencuci mulut
+Sop Buntut,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Sop Iga,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Sop Saudara,Makanan,Pengeluaran,,1.0,Makanan khas Makassar
+Soto,Makanan,Pengeluaran,soto ayam|soto betawi|soto lamongan|coto makassar,1.0,Makanan nusantara
+Soto Betawi,Makanan,Pengeluaran,,1.0,Makanan khas Betawi
+Spaghetti,Makanan,Pengeluaran,spageti,1.0,Makanan internasional
+Steak,Makanan,Pengeluaran,steik|steak daging,1.0,Makanan internasional
+Street Food,Makanan,Pengeluaran,jajanan kaki lima|makanan kaki lima,0.95,Jajanan kaki lima
+Surabi,Makanan,Pengeluaran,serabi bandung,1.0,Jajanan khas Bandung
+Sushi,Makanan,Pengeluaran,susi,1.0,Makanan Jepang
+Tahu Bulat,Makanan,Pengeluaran,,1.0,Jajanan
+Tahu Gejrot,Makanan,Pengeluaran,,1.0,Jajanan
+Tahu Gimbal,Makanan,Pengeluaran,,1.0,Makanan khas Semarang
+Tahu Petis,Makanan,Pengeluaran,,1.0,Makanan khas Semarang
+Tahu Sumedang,Makanan,Pengeluaran,,1.0,Jajanan
+Takoyaki,Makanan,Pengeluaran,tako,1.0,Makanan Jepang
+Telur,Makanan,Pengeluaran,,1.0,Bahan makanan
+Tempe Mendoan,Makanan,Pengeluaran,mendoan,1.0,Gorengan
+Tempura,Makanan,Pengeluaran,,1.0,Makanan Jepang
+Tepung,Makanan,Pengeluaran,,1.0,Bahan pokok
+Timlo,Makanan,Pengeluaran,,1.0,Makanan khas Solo
+Tinutuan,Makanan,Pengeluaran,bubur manado,1.0,Makanan khas Manado
+Tom Yum,Makanan,Pengeluaran,,1.0,Makanan Thailand
+Tongseng,Makanan,Pengeluaran,,1.0,Makanan nusantara
+Tteokbokki,Makanan,Pengeluaran,,1.0,Makanan Korea
+Udang Goreng,Makanan,Pengeluaran,,1.0,Makanan seafood
+Udon,Makanan,Pengeluaran,mie udon,1.0,Makanan Jepang
+Waffle,Makanan,Pengeluaran,wafel,1.0,Kudapan kekinian
+Wall's,Makanan,Pengeluaran,walls,1.0,Es krim brand
+Warmindo,Makanan,Pengeluaran,warung indomie,1.0,Warung makan
+Warteg,Makanan,Pengeluaran,warung tegal,1.0,Warung makan
+Warung Makan,Makanan,Pengeluaran,warmak,1.0,Tempat makan
+Wingko,Makanan,Pengeluaran,,1.0,Jajanan daerah
+Yakiniku,Makanan,Pengeluaran,,0.95,Makanan Jepang panggang
+Yangko,Makanan,Pengeluaran,,1.0,Oleh-oleh Yogyakarta
+Yoshinoya,Makanan,Pengeluaran,,1.0,Makanan cepat saji Jepang
+Air Kelapa,Minuman,Pengeluaran,,1.0,Minuman segar
+Air Mineral,Minuman,Pengeluaran,aqua|air putih|air minum,1.0,Minuman
+Americano,Minuman,Pengeluaran,,1.0,Minuman kopi
+Bajigur,Minuman,Pengeluaran,,1.0,Minuman tradisional
+Ban Ban Tea,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Bandrek,Minuman,Pengeluaran,,1.0,Minuman tradisional
+Boba,Minuman,Pengeluaran,bubble tea|pearl milk tea,1.0,Minuman kekinian
+Cappuccino,Minuman,Pengeluaran,capucino|kapucino,1.0,Minuman kopi
+Chatime Boba,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Cleo,Minuman,Pengeluaran,,1.0,Minuman kemasan
+Energy Drink,Minuman,Pengeluaran,kratingdaeng|extra joss,1.0,Minuman berenergi
+Es Jeruk,Minuman,Pengeluaran,,1.0,Minuman
+Es Kelapa Muda,Minuman,Pengeluaran,es degan,1.0,Minuman segar
+Es Teh,Minuman,Pengeluaran,es teh manis|esteh,1.0,Minuman
+Espresso,Minuman,Pengeluaran,esspreso,1.0,Minuman kopi
+Excelso,Minuman,Pengeluaran,,1.0,Minuman kopi brand
+Flat White,Minuman,Pengeluaran,,1.0,Minuman kopi
+Fore Coffee,Minuman,Pengeluaran,fore,1.0,Minuman kopi brand
+Frestea,Minuman,Pengeluaran,,1.0,Minuman kemasan
+Gulu Gulu,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Haus,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Infused Water,Minuman,Pengeluaran,,1.0,Minuman sehat
+Jamu,Minuman,Pengeluaran,,1.0,Minuman tradisional
+Jus,Minuman,Pengeluaran,juice|jus buah,1.0,Minuman
+Jus Alpukat,Minuman,Pengeluaran,,1.0,Minuman
+Jus Jeruk,Minuman,Pengeluaran,,1.0,Minuman
+Jus Mangga,Minuman,Pengeluaran,,1.0,Minuman
+Kokumi,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Kombucha,Minuman,Pengeluaran,,1.0,Minuman fermentasi sehat
+Kopi,Minuman,Pengeluaran,kopi hitam|kopi tubruk,1.0,Minuman kopi
+Kopi Janji Jiwa,Minuman,Pengeluaran,janji jiwa,1.0,Minuman kopi brand
+Kopi Kenangan,Minuman,Pengeluaran,,1.0,Minuman kopi brand
+Kopi Literan,Minuman,Pengeluaran,,1.0,Minuman kopi kekinian
+Kopi Soe,Minuman,Pengeluaran,,1.0,Minuman kopi brand
+Kopi Susu,Minuman,Pengeluaran,kopsu|kopi susu gula aren,1.0,Minuman kopi kekinian
+Kopi Tuku,Minuman,Pengeluaran,,1.0,Minuman kopi brand
+Kulo,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Latte,Minuman,Pengeluaran,cafe latte,1.0,Minuman kopi
+Le Minerale,Minuman,Pengeluaran,,1.0,Minuman kemasan
+Lemon Tea,Minuman,Pengeluaran,,1.0,Minuman
+Ling Tea,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Matcha,Minuman,Pengeluaran,matcha latte,1.0,Minuman teh Jepang
+Milkshake,Minuman,Pengeluaran,milk shake,1.0,Minuman kekinian
+Mineral Water,Minuman,Pengeluaran,,1.0,Minuman
+Minuman Kekinian,Minuman,Pengeluaran,,1.0,Minuman kekinian
+Mixue,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Mizone,Minuman,Pengeluaran,,1.0,Minuman isotonik
+Nu Green Tea,Minuman,Pengeluaran,,1.0,Minuman kemasan
+Pocari Sweat,Minuman,Pengeluaran,isotonik,1.0,Minuman isotonik
+Point Coffee,Minuman,Pengeluaran,,1.0,Minuman kopi brand
+Sinom,Minuman,Pengeluaran,,1.0,Minuman tradisional
+Smoothie,Minuman,Pengeluaran,,1.0,Minuman kekinian
+Soft Drink,Minuman,Pengeluaran,minuman soda|coca cola|sprite|fanta,1.0,Minuman bersoda
+Sour Sally,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Squash,Minuman,Pengeluaran,,1.0,Minuman segar
+Starbucks,Minuman,Pengeluaran,sbux,1.0,Minuman kopi brand
+STMJ,Minuman,Pengeluaran,,1.0,Minuman tradisional
+Susu,Minuman,Pengeluaran,susu murni|susu segar,1.0,Minuman
+Susu Kotak,Minuman,Pengeluaran,ultra milk,1.0,Minuman kemasan
+Teh,Minuman,Pengeluaran,teh manis|teh tawar,1.0,Minuman
+Teh Botol,Minuman,Pengeluaran,teh sosro,1.0,Minuman kemasan
+Teh Kotak,Minuman,Pengeluaran,,1.0,Minuman kemasan
+Teh Tarik,Minuman,Pengeluaran,,1.0,Minuman
+Thai Tea,Minuman,Pengeluaran,thai tea kekinian,1.0,Minuman teh kekinian
+Tomoro Coffee,Minuman,Pengeluaran,tomoro,1.0,Minuman kopi brand
+Wedang Jahe,Minuman,Pengeluaran,wedang ronde,1.0,Minuman tradisional
+Xing Fu Tang,Minuman,Pengeluaran,,1.0,Minuman kekinian brand
+Yakult,Minuman,Pengeluaran,,1.0,Minuman probiotik
+Adsense,Pemasukan,Pemasukan,youtube adsense|google adsense,1.0,Pendapatan konten kreator
+Angpao,Pemasukan,Pemasukan,amplop lebaran,1.0,Pendapatan hadiah
+Bagi Hasil Usaha,Pemasukan,Pemasukan,,1.0,Pendapatan usaha
+Beasiswa,Pemasukan,Pemasukan,scholarship,1.0,Pendapatan pendidikan
+Bonus,Pemasukan,Pemasukan,,1.0,Pendapatan tambahan
+Bunga Bank,Pemasukan,Pemasukan,bunga tabungan,1.0,Pendapatan investasi
+Cashback,Pemasukan,Pemasukan,,1.0,Pendapatan pengembalian
+Cuan,Pemasukan,Pemasukan,,1.0,Pendapatan usaha
+Dana Bantuan,Pemasukan,Pemasukan,bansos|subsidi,1.0,Pendapatan bantuan
+Dividen,Pemasukan,Pemasukan,,1.0,Pendapatan investasi
+Donasi Diterima,Pemasukan,Pemasukan,saweran,1.0,Pendapatan donasi
+Endorsement,Pemasukan,Pemasukan,endorse,1.0,Pendapatan konten kreator
+Fee,Pemasukan,Pemasukan,fee proyek,1.0,Pendapatan tambahan
+Gaji,Pemasukan,Pemasukan,gajian|salary,1.0,Pendapatan rutin
+Gaji ke-13,Pemasukan,Pemasukan,gaji ketiga belas,1.0,Pendapatan tahunan PNS
+Ganti Rugi,Pemasukan,Pemasukan,kompensasi,1.0,Pendapatan kompensasi
+Hadiah,Pemasukan,Pemasukan,hadiah uang|gift,1.0,Pendapatan hadiah
+Hasil Freelance,Pemasukan,Pemasukan,freelance|proyek freelance,1.0,Pendapatan usaha
+Hasil Investasi,Pemasukan,Pemasukan,capital gain,1.0,Pendapatan investasi
+Hasil Jualan Online,Pemasukan,Pemasukan,,1.0,Pendapatan usaha
+Hasil Lelang,Pemasukan,Pemasukan,,1.0,Pendapatan penjualan
+Hasil Panen,Pemasukan,Pemasukan,jual hasil panen,1.0,Pendapatan usaha
+Hasil Ternak,Pemasukan,Pemasukan,jual hasil ternak,1.0,Pendapatan usaha
+Honor,Pemasukan,Pemasukan,honorarium,1.0,Pendapatan tambahan
+Insentif,Pemasukan,Pemasukan,,1.0,Pendapatan tambahan
+Jual Barang Bekas,Pemasukan,Pemasukan,jual preloved,1.0,Pendapatan penjualan aset
+Jual HP,Pemasukan,Pemasukan,,1.0,Pendapatan penjualan aset
+Jual Kamera Bekas,Pemasukan,Pemasukan,,1.0,Pendapatan penjualan aset
+Jual Laptop,Pemasukan,Pemasukan,,1.0,Pendapatan penjualan aset
+Jual Mobil,Pemasukan,Pemasukan,,1.0,Pendapatan penjualan aset
+Jual Motor,Pemasukan,Pemasukan,,1.0,Pendapatan penjualan aset
+Jual Preloved,Pemasukan,Pemasukan,,1.0,Pendapatan penjualan aset
+Jual Sepeda,Pemasukan,Pemasukan,,1.0,Pendapatan penjualan aset
+Kiriman Orang Tua,Pemasukan,Pemasukan,transferan ortu,1.0,Pendapatan dari keluarga
+Klaim Asuransi,Pemasukan,Pemasukan,,1.0,Pendapatan klaim
+Komisi,Pemasukan,Pemasukan,,1.0,Pendapatan tambahan
+Omzet,Pemasukan,Pemasukan,,1.0,Pendapatan usaha
+Pendapatan,Pemasukan,Pemasukan,,1.0,Pendapatan umum
+Pengembalian Pajak,Pemasukan,Pemasukan,restitusi pajak,1.0,Pendapatan pengembalian
+Penjualan,Pemasukan,Pemasukan,hasil jualan,1.0,Pendapatan usaha
+Pinjaman Diterima,Pemasukan,Pemasukan,terima pinjaman,1.0,Pendapatan pinjaman
+Profit,Pemasukan,Pemasukan,laba,1.0,Pendapatan usaha
+Refund,Pemasukan,Pemasukan,pengembalian dana|uang kembali,1.0,Pendapatan pengembalian
+Reward Aplikasi,Pemasukan,Pemasukan,poin reward,1.0,Pendapatan tambahan
+Royalti,Pemasukan,Pemasukan,,1.0,Pendapatan hak cipta
+Setoran Modal Kembali,Pemasukan,Pemasukan,,1.0,Pendapatan usaha
+Sewa Diterima,Pemasukan,Pemasukan,uang sewa masuk,1.0,Pendapatan sewa
+THR,Pemasukan,Pemasukan,tunjangan hari raya,1.0,Pendapatan tahunan
+Tunjangan Kinerja,Pemasukan,Pemasukan,tukin,1.0,Pendapatan tambahan PNS
+Uang Duka,Pemasukan,Pemasukan,,1.0,Pendapatan sosial
+Uang Jajan,Pemasukan,Pemasukan,,1.0,Pendapatan tambahan
+Uang Jasa,Pemasukan,Pemasukan,,1.0,Pendapatan tambahan
+Uang Kembalian,Pemasukan,Pemasukan,kembalian belanja,1.0,Pendapatan tambahan
+Uang Lembur,Pemasukan,Pemasukan,lembur,1.0,Pendapatan tambahan
+Uang Pesangon,Pemasukan,Pemasukan,pesangon,1.0,Pendapatan kerja
+Uang Saku,Pemasukan,Pemasukan,,1.0,Pendapatan tambahan
+Uang Tips,Pemasukan,Pemasukan,tip,1.0,Pendapatan tambahan
+Warisan,Pemasukan,Pemasukan,,1.0,Pendapatan warisan
+ATK,Pendidikan,Pengeluaran,alat tulis kantor|alat tulis,1.0,Kebutuhan pendidikan
+Bimbel,Pendidikan,Pengeluaran,bimbingan belajar,1.0,Pendidikan non-formal
+Bootcamp,Pendidikan,Pengeluaran,,1.0,Pendidikan non-formal
+Buku,Pendidikan,Pengeluaran,buku pelajaran|buku kuliah,1.0,Kebutuhan pendidikan
+Buku Tulis,Pendidikan,Pengeluaran,,1.0,Alat tulis
+Camping Sekolah,Pendidikan,Pengeluaran,,1.0,Biaya pendidikan
+Coursera,Pendidikan,Pengeluaran,,1.0,Platform kursus online
+Daftar Ulang Sekolah,Pendidikan,Pengeluaran,daftar ulang,1.0,Biaya pendidikan
+Dicoding,Pendidikan,Pengeluaran,,1.0,Platform kursus online
+Duolingo,Pendidikan,Pengeluaran,,1.0,Platform belajar bahasa
+Fotokopi,Pendidikan,Pengeluaran,fotocopy|fc,1.0,Jasa pendidikan
+Jilid,Pendidikan,Pengeluaran,,1.0,Jasa pendidikan
+Jurnal,Pendidikan,Pengeluaran,akses jurnal,1.0,Kebutuhan pendidikan
+KKN,Pendidikan,Pengeluaran,,1.0,Biaya pendidikan
+Kursus,Pendidikan,Pengeluaran,,1.0,Pendidikan non-formal
+Kursus Bahasa Inggris,Pendidikan,Pengeluaran,les bahasa inggris,1.0,Pendidikan non-formal
+Laptop Kuliah,Pendidikan,Pengeluaran,,1.0,Perlengkapan kuliah
+Les Privat,Pendidikan,Pengeluaran,les,1.0,Pendidikan non-formal
+Modul,Pendidikan,Pengeluaran,,1.0,Kebutuhan pendidikan
+Pensil,Pendidikan,Pengeluaran,,1.0,Alat tulis
+PPDB,Pendidikan,Pengeluaran,,1.0,Biaya pendidikan
+Print,Pendidikan,Pengeluaran,cetak dokumen,1.0,Jasa pendidikan
+Printer,Pendidikan,Pengeluaran,,1.0,Alat pendidikan
+Pulpen,Pendidikan,Pengeluaran,bolpoin|pena,1.0,Alat tulis
+Ruangguru,Pendidikan,Pengeluaran,,1.0,Platform kursus online
+Sepatu Sekolah,Pendidikan,Pengeluaran,,1.0,Perlengkapan sekolah
+Seragam Sekolah,Pendidikan,Pengeluaran,,1.0,Perlengkapan sekolah
+Sertifikasi,Pendidikan,Pengeluaran,,1.0,Pendidikan non-formal
+Skill Academy,Pendidikan,Pengeluaran,,1.0,Platform kursus online
+Skripsi,Pendidikan,Pengeluaran,biaya skripsi,1.0,Biaya pendidikan
+SPP,Pendidikan,Pengeluaran,,1.0,Biaya pendidikan
+Study Tour,Pendidikan,Pengeluaran,,1.0,Biaya pendidikan
+Tas Kuliah,Pendidikan,Pengeluaran,,1.0,Perlengkapan kuliah
+Tas Sekolah,Pendidikan,Pengeluaran,,1.0,Perlengkapan sekolah
+Tinta Printer,Pendidikan,Pengeluaran,cartridge,1.0,Alat pendidikan
+TK,Pendidikan,Pengeluaran,biaya tk|playgroup,1.0,Biaya pendidikan
+Turnitin,Pendidikan,Pengeluaran,,1.0,Kebutuhan pendidikan
+Uang Gedung,Pendidikan,Pengeluaran,,1.0,Biaya pendidikan
+Uang Pangkal,Pendidikan,Pengeluaran,,1.0,Biaya pendidikan
+Udemy,Pendidikan,Pengeluaran,,1.0,Platform kursus online
+UKT,Pendidikan,Pengeluaran,uang kuliah tunggal,1.0,Biaya pendidikan
+Wisuda,Pendidikan,Pengeluaran,biaya wisuda,1.0,Biaya pendidikan
+Wisuda Toga,Pendidikan,Pengeluaran,,1.0,Biaya pendidikan
+Zenius,Pendidikan,Pengeluaran,,1.0,Platform kursus online
+Barbershop,Perawatan,Pengeluaran,potong rambut pria,1.0,Perawatan rambut
+Bedak,Perawatan,Pengeluaran,compact powder,1.0,Kosmetik
+Body Lotion,Perawatan,Pengeluaran,lotion,1.0,Perawatan tubuh
+Body Scrub,Perawatan,Pengeluaran,lulur,1.0,Perawatan tubuh
+Botox,Perawatan,Pengeluaran,,1.0,Perawatan kecantikan
+Catok,Perawatan,Pengeluaran,,1.0,Alat rambut
+Creambath,Perawatan,Pengeluaran,,1.0,Perawatan rambut
+Deodorant,Perawatan,Pengeluaran,deodoran,1.0,Perawatan tubuh
+Essence,Perawatan,Pengeluaran,,1.0,Perawatan wajah
+Eyeliner,Perawatan,Pengeluaran,,1.0,Kosmetik
+Facial Treatment,Perawatan,Pengeluaran,facial di klinik,1.0,Perawatan wajah
+Facial Wash,Perawatan,Pengeluaran,sabun muka|facial foam,1.0,Perawatan wajah
+Filler,Perawatan,Pengeluaran,,1.0,Perawatan kecantikan
+Foundation,Perawatan,Pengeluaran,,1.0,Kosmetik
+Hair Dryer,Perawatan,Pengeluaran,pengering rambut,1.0,Alat rambut
+Hair Spa,Perawatan,Pengeluaran,,1.0,Perawatan rambut
+Klinik Kecantikan,Perawatan,Pengeluaran,,0.95,Perawatan kecantikan
+Kondisioner,Perawatan,Pengeluaran,conditioner,1.0,Perawatan rambut
+Krim Wajah,Perawatan,Pengeluaran,,1.0,Perawatan wajah
+Laser Wajah,Perawatan,Pengeluaran,,1.0,Perawatan kecantikan
+Lip Balm,Perawatan,Pengeluaran,lipbalm,1.0,Perawatan bibir
+Lipstik,Perawatan,Pengeluaran,lip cream|lip matte,1.0,Kosmetik
+Makeup,Perawatan,Pengeluaran,make up|kosmetik,1.0,Perawatan wajah
+Manicure,Perawatan,Pengeluaran,manicure pedicure|mani pedi,1.0,Perawatan kuku
+Maskara,Perawatan,Pengeluaran,mascara,1.0,Kosmetik
+Masker Wajah,Perawatan,Pengeluaran,sheet mask,1.0,Perawatan wajah
+Massage,Perawatan,Pengeluaran,pijat,1.0,Perawatan tubuh
+Micellar Water,Perawatan,Pengeluaran,,1.0,Perawatan wajah
+Moisturizer,Perawatan,Pengeluaran,pelembab,1.0,Perawatan wajah
+Nail Art,Perawatan,Pengeluaran,,1.0,Perawatan kuku
+Parfum,Perawatan,Pengeluaran,parfum badan,1.0,Perawatan tubuh
+Pedicure,Perawatan,Pengeluaran,,1.0,Perawatan kuku
+Perawatan Klinik Kecantikan,Perawatan,Pengeluaran,klinik kecantikan,1.0,Perawatan wajah
+Potong Rambut,Perawatan,Pengeluaran,cukur rambut,1.0,Perawatan rambut
+Sabun Cuci Muka,Perawatan,Pengeluaran,,1.0,Perawatan wajah
+Sabun Mandi,Perawatan,Pengeluaran,,1.0,Perawatan tubuh
+Salon,Perawatan,Pengeluaran,,1.0,Perawatan kecantikan
+Serum,Perawatan,Pengeluaran,,1.0,Perawatan wajah
+Shampo,Perawatan,Pengeluaran,sampo,1.0,Perawatan rambut
+Skincare,Perawatan,Pengeluaran,perawatan kulit,1.0,Perawatan wajah
+Smoothing Rambut,Perawatan,Pengeluaran,rebonding|smoothing,1.0,Perawatan rambut
+Spa,Perawatan,Pengeluaran,,1.0,Perawatan tubuh
+Sunscreen,Perawatan,Pengeluaran,tabir surya|sunblock,1.0,Perawatan wajah
+Tato,Perawatan,Pengeluaran,tattoo,0.95,Perawatan tubuh
+Threading Alis,Perawatan,Pengeluaran,sulam alis,1.0,Perawatan wajah
+Tindik,Perawatan,Pengeluaran,piercing,0.95,Perawatan tubuh
+Toner,Perawatan,Pengeluaran,,1.0,Perawatan wajah
+Waxing,Perawatan,Pengeluaran,,1.0,Perawatan tubuh
+Alat Kebersihan,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah tangga
+ART,Rumah Tangga,Pengeluaran,asisten rumah tangga|pembantu,1.0,Jasa rumah tangga
+Bantal,Rumah Tangga,Pengeluaran,,1.0,Perabotan rumah
+Bata,Rumah Tangga,Pengeluaran,batu bata,0.95,Bahan bangunan
+Baterai,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah tangga
+Cat Tembok,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah
+Deterjen,Rumah Tangga,Pengeluaran,sabun cuci baju,1.0,Kebutuhan rumah tangga
+Galon,Rumah Tangga,Pengeluaran,air galon|isi ulang galon,1.0,Kebutuhan rumah tangga
+Galon Isi Ulang,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah tangga
+Gas Elpiji,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah tangga
+Gelas,Rumah Tangga,Pengeluaran,,1.0,Perabotan dapur
+Gorden,Rumah Tangga,Pengeluaran,korden,1.0,Perabotan rumah
+Jasa Kebersihan,Rumah Tangga,Pengeluaran,cleaning service|panggil tukang bersih,1.0,Jasa rumah tangga
+Kantong Sampah,Rumah Tangga,Pengeluaran,plastik sampah,1.0,Kebutuhan rumah tangga
+Karpet,Rumah Tangga,Pengeluaran,,1.0,Perabotan rumah
+Kasur,Rumah Tangga,Pengeluaran,springbed,1.0,Perabotan rumah
+Kloset,Rumah Tangga,Pengeluaran,,0.95,Perabotan kamar mandi
+Korek Api,Rumah Tangga,Pengeluaran,mancis,1.0,Kebutuhan rumah tangga
+Kursi,Rumah Tangga,Pengeluaran,,1.0,Perabotan rumah
+Lampu,Rumah Tangga,Pengeluaran,bohlam,1.0,Kebutuhan rumah tangga
+Laundry,Rumah Tangga,Pengeluaran,cuci baju laundry,1.0,Jasa rumah tangga
+Lemari,Rumah Tangga,Pengeluaran,lemari baju,1.0,Perabotan rumah
+Meja,Rumah Tangga,Pengeluaran,,1.0,Perabotan rumah
+Obat Nyamuk,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah tangga
+Pasir Bangunan,Rumah Tangga,Pengeluaran,,0.95,Bahan bangunan
+Pel,Rumah Tangga,Pengeluaran,kain pel,1.0,Alat kebersihan
+Pengharum Ruangan,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah tangga
+Peralatan Dapur,Rumah Tangga,Pengeluaran,panci|wajan|alat masak,1.0,Perabotan dapur
+Perbaikan Rumah,Rumah Tangga,Pengeluaran,reparasi rumah,1.0,Jasa perbaikan rumah
+Pewangi Pakaian,Rumah Tangga,Pengeluaran,pelembut pakaian,1.0,Kebutuhan rumah tangga
+Piring,Rumah Tangga,Pengeluaran,,1.0,Perabotan dapur
+Rak,Rumah Tangga,Pengeluaran,rak buku|rak sepatu,1.0,Perabotan rumah
+Renovasi Rumah,Rumah Tangga,Pengeluaran,renov rumah,1.0,Jasa perbaikan rumah
+Sabun Cuci Piring,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah tangga
+Sapu,Rumah Tangga,Pengeluaran,,1.0,Alat kebersihan
+Selimut,Rumah Tangga,Pengeluaran,,1.0,Perabotan rumah
+Semen,Rumah Tangga,Pengeluaran,,0.95,Bahan bangunan
+Sendok Garpu,Rumah Tangga,Pengeluaran,sendok|garpu,1.0,Perabotan dapur
+Shower,Rumah Tangga,Pengeluaran,pancuran mandi,0.95,Perabotan kamar mandi
+Sofa,Rumah Tangga,Pengeluaran,,1.0,Perabotan rumah
+Sprei,Rumah Tangga,Pengeluaran,seprai,1.0,Perabotan rumah
+Tisu,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah tangga
+Tisu Basah,Rumah Tangga,Pengeluaran,,1.0,Kebutuhan rumah tangga
+Tukang,Rumah Tangga,Pengeluaran,jasa tukang,1.0,Jasa perbaikan rumah
+Air,Tagihan,Pengeluaran,bayar air,1.0,Tagihan utilitas
+Asuransi,Tagihan,Pengeluaran,premi asuransi,1.0,Tagihan asuransi
+Asuransi Jiwa,Tagihan,Pengeluaran,,1.0,Tagihan asuransi
+Asuransi Kendaraan,Tagihan,Pengeluaran,,1.0,Tagihan asuransi
+Asuransi Kesehatan,Tagihan,Pengeluaran,,1.0,Tagihan asuransi
+Bank Jago,Tagihan,Pengeluaran,jago,0.9,Bank digital
+Bank Jenius,Tagihan,Pengeluaran,jenius,0.9,Bank digital
+Bayar Utang,Tagihan,Pengeluaran,cicil utang|bayar hutang,0.85,Kewajiban finansial
+BCA,Tagihan,Pengeluaran,bank bca,0.9,Bank
+Biaya Admin Bank,Tagihan,Pengeluaran,biaya admin,0.9,Biaya administrasi bank
+Biaya Transfer,Tagihan,Pengeluaran,biaya transfer antar bank,0.9,Biaya administrasi bank
+Biznet,Tagihan,Pengeluaran,,1.0,Tagihan internet
+Blu BCA Digital,Tagihan,Pengeluaran,blu,0.9,Bank digital
+BNI,Tagihan,Pengeluaran,bank bni,0.9,Bank
+BPJS Kesehatan,Tagihan,Pengeluaran,bpjs kes,1.0,Tagihan asuransi
+BPJS Ketenagakerjaan,Tagihan,Pengeluaran,bpjs tk|bpjs naker,1.0,Tagihan asuransi
+BRI,Tagihan,Pengeluaran,bank bri,0.9,Bank
+By.U,Tagihan,Pengeluaran,byu,1.0,Provider seluler
+Cicilan,Tagihan,Pengeluaran,angsuran,1.0,Tagihan cicilan
+Cicilan HP,Tagihan,Pengeluaran,kredit hp,1.0,Tagihan cicilan
+Cicilan Mobil,Tagihan,Pengeluaran,kredit mobil,1.0,Tagihan cicilan
+Cicilan Motor,Tagihan,Pengeluaran,kredit motor,1.0,Tagihan cicilan
+CIMB Niaga,Tagihan,Pengeluaran,cimb,0.9,Bank
+Dana Darurat,Tagihan,Pengeluaran,emergency fund,0.85,Kegiatan menabung
+First Media,Tagihan,Pengeluaran,,1.0,Tagihan internet
+Gas LPG,Tagihan,Pengeluaran,gas elpiji|tabung gas,1.0,Tagihan gas
+Indihome,Tagihan,Pengeluaran,,1.0,Tagihan internet
+Indosat,Tagihan,Pengeluaran,indosat ooredoo|im3,1.0,Provider seluler
+Infaq,Tagihan,Pengeluaran,infak,1.0,Kewajiban keagamaan
+IPL,Tagihan,Pengeluaran,iuran pengelolaan lingkungan,1.0,Iuran lingkungan
+Iuran RT,Tagihan,Pengeluaran,iuran rt/rw|kas rt,1.0,Iuran lingkungan
+Iuran Sekolah,Tagihan,Pengeluaran,,1.0,Tagihan pendidikan
+Kartu Kredit,Tagihan,Pengeluaran,cc|tagihan kartu kredit,1.0,Tagihan kartu kredit
+Kontrakan,Tagihan,Pengeluaran,sewa rumah,1.0,Sewa tempat tinggal
+Kos,Tagihan,Pengeluaran,kost|bayar kos,1.0,Sewa tempat tinggal
+KPR,Tagihan,Pengeluaran,kredit rumah,1.0,Tagihan cicilan rumah
+Kredit,Tagihan,Pengeluaran,cicilan kredit,1.0,Tagihan cicilan
+Listrik,Tagihan,Pengeluaran,token listrik|bayar listrik|pln,1.0,Tagihan utilitas
+Mandiri,Tagihan,Pengeluaran,bank mandiri,0.9,Bank
+MyRepublic,Tagihan,Pengeluaran,my republic,1.0,Tagihan internet
+Nabung,Tagihan,Pengeluaran,menabung|setor tabungan,0.85,Kegiatan menabung
+Pajak,Tagihan,Pengeluaran,bayar pajak,1.0,Tagihan pajak
+Pajak Mobil,Tagihan,Pengeluaran,,1.0,Tagihan pajak
+Pajak Motor,Tagihan,Pengeluaran,,1.0,Tagihan pajak
+Paket Data,Tagihan,Pengeluaran,kuota internet|kuota,1.0,Tagihan komunikasi
+Paylater,Tagihan,Pengeluaran,pay later|shopee paylater|gopaylater|kredivo|akulaku,1.0,Tagihan cicilan digital
+PBB,Tagihan,Pengeluaran,pajak bumi bangunan,1.0,Tagihan pajak
+PDAM,Tagihan,Pengeluaran,tagihan air|air pdam,1.0,Tagihan utilitas
+PGN,Tagihan,Pengeluaran,gas negara,1.0,Tagihan gas
+Pinjam Uang,Tagihan,Pengeluaran,kasih pinjam,0.85,Transaksi pinjaman
+PLN,Tagihan,Pengeluaran,,1.0,Tagihan listrik
+Pulsa,Tagihan,Pengeluaran,isi pulsa,1.0,Tagihan komunikasi
+SeaBank,Tagihan,Pengeluaran,sea bank,0.9,Bank digital
+Sewa,Tagihan,Pengeluaran,biaya sewa,1.0,Sewa
+Smartfren,Tagihan,Pengeluaran,,1.0,Provider seluler
+Tabungan,Tagihan,Pengeluaran,,0.85,Kegiatan menabung
+Tarik Tunai,Tagihan,Pengeluaran,ambil uang atm,0.9,Transaksi bank
+Telkomsel,Tagihan,Pengeluaran,,1.0,Provider seluler
+Token Listrik,Tagihan,Pengeluaran,pulsa listrik,1.0,Tagihan listrik prabayar
+Top Up Dana,Tagihan,Pengeluaran,isi dana|dana,0.9,Top up e-wallet
+Top Up GoPay,Tagihan,Pengeluaran,isi gopay|gopay,0.9,Top up e-wallet
+Top Up LinkAja,Tagihan,Pengeluaran,linkaja,0.9,Top up e-wallet
+Top Up OVO,Tagihan,Pengeluaran,isi ovo|ovo,0.9,Top up e-wallet
+Top Up ShopeePay,Tagihan,Pengeluaran,isi shopeepay|shopeepay,0.9,Top up e-wallet
+Transfer Bank,Tagihan,Pengeluaran,transfer antar bank,0.9,Biaya administrasi bank
+Tri,Tagihan,Pengeluaran,3 indonesia|tri indonesia,1.0,Provider seluler
+Wifi,Tagihan,Pengeluaran,internet rumah|bayar wifi,1.0,Tagihan internet
+XL,Tagihan,Pengeluaran,xl axiata,1.0,Provider seluler
+Zakat,Tagihan,Pengeluaran,,1.0,Kewajiban keagamaan
+Airasia,Transportasi,Pengeluaran,air asia,1.0,Maskapai penerbangan
+Angkot,Transportasi,Pengeluaran,angkutan kota,1.0,Transportasi umum
+Bajaj,Transportasi,Pengeluaran,,1.0,Transportasi tradisional
+Ban Motor,Transportasi,Pengeluaran,ganti ban,1.0,Perawatan kendaraan
+BBM,Transportasi,Pengeluaran,bahan bakar minyak,1.0,Bahan bakar kendaraan
+Becak,Transportasi,Pengeluaran,,1.0,Transportasi tradisional
+Bengkel,Transportasi,Pengeluaran,,1.0,Perawatan kendaraan
+Bensin,Transportasi,Pengeluaran,isi bensin|beli bensin,1.0,Bahan bakar kendaraan
+Bluebird,Transportasi,Pengeluaran,blue bird|taksi biru,1.0,Taksi
+Bus,Transportasi,Pengeluaran,bis,1.0,Transportasi umum
+Citilink,Transportasi,Pengeluaran,,1.0,Maskapai penerbangan
+Cuci Mobil,Transportasi,Pengeluaran,,1.0,Perawatan kendaraan
+Cuci Motor,Transportasi,Pengeluaran,,1.0,Perawatan kendaraan
+Damri,Transportasi,Pengeluaran,,1.0,Transportasi umum
+Derek,Transportasi,Pengeluaran,towing,1.0,Jasa transportasi
+Dexlite,Transportasi,Pengeluaran,,1.0,Bahan bakar kendaraan
+E-Toll,Transportasi,Pengeluaran,e toll|kartu tol|flazz|brizzi|emoney,1.0,Kartu tol elektronik
+Ferry,Transportasi,Pengeluaran,feri,1.0,Transportasi laut
+Ganti Oli,Transportasi,Pengeluaran,,1.0,Perawatan kendaraan
+Garuda Indonesia,Transportasi,Pengeluaran,garuda,1.0,Maskapai penerbangan
+GoCar,Transportasi,Pengeluaran,go car,1.0,Transportasi online
+Gojek,Transportasi,Pengeluaran,,1.0,Transportasi online
+GoRide,Transportasi,Pengeluaran,go ride,1.0,Transportasi online
+GoSend,Transportasi,Pengeluaran,,0.95,Jasa antar barang
+Grab,Transportasi,Pengeluaran,grabcar|grabbike,1.0,Transportasi online
+GrabExpress,Transportasi,Pengeluaran,grab express,0.95,Jasa antar barang
+InDrive,Transportasi,Pengeluaran,in drive,1.0,Transportasi online
+Kereta,Transportasi,Pengeluaran,krl|kereta api,1.0,Transportasi umum
+KRL Commuter Line,Transportasi,Pengeluaran,commuter line,1.0,Transportasi umum
+Kurir Instan,Transportasi,Pengeluaran,,0.95,Jasa antar barang
+Lion Air,Transportasi,Pengeluaran,,1.0,Maskapai penerbangan
+LRT,Transportasi,Pengeluaran,,1.0,Transportasi umum
+Maxim,Transportasi,Pengeluaran,,1.0,Transportasi online
+MRT,Transportasi,Pengeluaran,,1.0,Transportasi umum
+Ojek Barang,Transportasi,Pengeluaran,gosend|instan kurir,0.95,Jasa antar barang
+Ojek Online,Transportasi,Pengeluaran,ojol,1.0,Transportasi online
+Ojek Pangkalan,Transportasi,Pengeluaran,ojek konvensional,1.0,Transportasi umum
+Pajak Kendaraan,Transportasi,Pengeluaran,,1.0,Administrasi kendaraan
+Parkir,Transportasi,Pengeluaran,biaya parkir,1.0,Biaya parkir
+Pertalite,Transportasi,Pengeluaran,,1.0,Bahan bakar kendaraan
+Pertamax,Transportasi,Pengeluaran,pertamax turbo,1.0,Bahan bakar kendaraan
+Pesawat,Transportasi,Pengeluaran,penerbangan,1.0,Transportasi udara
+Servis Mobil,Transportasi,Pengeluaran,service mobil,1.0,Perawatan kendaraan
+Servis Motor,Transportasi,Pengeluaran,service motor,1.0,Perawatan kendaraan
+Sewa Mobil,Transportasi,Pengeluaran,rental mobil,1.0,Sewa kendaraan
+Sewa Motor,Transportasi,Pengeluaran,rental motor,1.0,Sewa kendaraan
+SIM,Transportasi,Pengeluaran,perpanjang sim,1.0,Administrasi kendaraan
+Solar,Transportasi,Pengeluaran,bio solar,1.0,Bahan bakar kendaraan
+STNK,Transportasi,Pengeluaran,pajak stnk|perpanjang stnk,1.0,Administrasi kendaraan
+Super Air Jet,Transportasi,Pengeluaran,,1.0,Maskapai penerbangan
+Taksi,Transportasi,Pengeluaran,taxi,1.0,Transportasi umum
+Tambal Ban,Transportasi,Pengeluaran,,1.0,Perawatan kendaraan
+Tiket Bus,Transportasi,Pengeluaran,,1.0,Transportasi umum
+Tiket Kapal,Transportasi,Pengeluaran,ferry|kapal laut,1.0,Transportasi laut
+Tiket Kereta,Transportasi,Pengeluaran,,1.0,Transportasi umum
+Tiket Pesawat,Transportasi,Pengeluaran,tiket flight|airplane ticket,1.0,Transportasi udara
+Tiket.com,Transportasi,Pengeluaran,tiketcom,1.0,Aplikasi booking transportasi
+Tol,Transportasi,Pengeluaran,jalan tol|bayar tol,1.0,Biaya jalan
+Transjakarta,Transportasi,Pengeluaran,tije|busway,1.0,Transportasi umum
+Traveloka,Transportasi,Pengeluaran,,1.0,Aplikasi booking transportasi
+Whoosh,Transportasi,Pengeluaran,kereta cepat,1.0,Transportasi umum
+Airbnb,Wisata,Pengeluaran,,1.0,Biaya wisata
+Backpacking,Wisata,Pengeluaran,,1.0,Biaya wisata
+Guest House,Wisata,Pengeluaran,guesthouse,1.0,Biaya wisata
+Haji,Wisata,Pengeluaran,biaya haji,0.95,Wisata religi
+Homestay,Wisata,Pengeluaran,,1.0,Biaya wisata
+Hotel,Wisata,Pengeluaran,penginapan|akomodasi,1.0,Biaya wisata
+Money Changer,Wisata,Pengeluaran,tukar uang asing|valas,1.0,Biaya perjalanan
+Open Trip,Wisata,Pengeluaran,,1.0,Biaya wisata
+OYO,Wisata,Pengeluaran,,1.0,Biaya wisata
+Paket Wisata,Wisata,Pengeluaran,tour package,1.0,Biaya wisata
+Paspor,Wisata,Pengeluaran,,1.0,Biaya perjalanan
+RedDoorz,Wisata,Pengeluaran,,1.0,Biaya wisata
+Rental Alat Camping,Wisata,Pengeluaran,,1.0,Biaya wisata
+Sewa Bus Pariwisata,Wisata,Pengeluaran,,0.95,Biaya wisata
+Tiket Masuk Wisata,Wisata,Pengeluaran,,1.0,Biaya wisata
+Tour Guide,Wisata,Pengeluaran,pemandu wisata,1.0,Biaya wisata
+Traveling Luar Negeri,Wisata,Pengeluaran,liburan ke luar negeri,1.0,Biaya wisata
+Traveloka Hotel,Wisata,Pengeluaran,,1.0,Biaya wisata
+Umroh,Wisata,Pengeluaran,,0.95,Wisata religi
+Villa,Wisata,Pengeluaran,,1.0,Biaya wisata
+Visa,Wisata,Pengeluaran,pengurusan visa,1.0,Biaya perjalanan
+Ziarah,Wisata,Pengeluaran,,0.95,Wisata religi
