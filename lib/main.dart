@@ -1,78 +1,49 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:genzfin/transaksi/providers/transaksi_provider.dart';
-import 'package:genzfin/anggaran/providers/anggaran_provider.dart';
-import 'package:genzfin/anggaran/providers/detail_anggaran_provider.dart';
-import 'package:genzfin/tabungan/providers/tabungan_provider.dart';
-import 'package:genzfin/halaman_pendukung/login_page.dart';
-import 'package:genzfin/halaman_pendukung/regist_page.dart';
-import 'package:genzfin/halaman_pendukung/dashboard.dart';
-import 'package:genzfin/transaksi/transaksi_page.dart';
-import 'package:genzfin/transaksi/nlp/slang_normalizer.dart';
-import 'package:genzfin/transaksi/services/stopwords_service.dart';
-import 'package:genzfin/transaksi/nlp/ekstrak_kategori.dart';
-import 'package:genzfin/investasi/admin_investasi/admin_dashoard_page.dart';
-import 'package:genzfin/halaman_pendukung/admin_login_page.dart';
+import 'halaman_pendukung/login_page.dart';
+import 'halaman_pendukung/regist_page.dart';
+import 'halaman_pendukung/admin_login_page.dart';
+import 'package:finance_manager_ta/investasi/admin_investasi/admin_dashboard_page.dart';
+import 'package:finance_manager_ta/halaman_pendukung/dashboard.dart';
+import 'package:finance_manager_ta/halaman_pendukung/theme_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
-    url: 'https://wzqdcvuwkcsiuwvwflkd.supabase.co',
-    anonKey:
-        'sb_publishable_z3ugeG7IcYzoBv8StYrpLQ_OJQGR-aJ',
+    url: 'https://zsdztnzlfhgnltrsuwji.supabase.co',
+    anonKey: 'sb_publishable_1EkxvVVVeHbpIJNplIvMLQ_S7Vp8NTJ',
   );
-  // Load kamus
-  await SlangNormalizer.loadKamus();
-  await StopwordService.loadStopwords();
-  await EkstrakKategori.load();
+
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({
-    super.key,
-  });
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (_) => TransaksiProvider(),
-        ),
-
-        ChangeNotifierProvider(create: (_) => AnggaranProvider(),
-        ),
-
-        ChangeNotifierProvider(create: (_) => DetailAnggaranProvider(),
-        ),
-        ChangeNotifierProvider(create: (_) => TabunganProvider(),),
-      ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-
-        title: 'GenZFin',
-
-        theme: ThemeData(
-          useMaterial3: true,
-          scaffoldBackgroundColor:
-              const Color(0xFFF6FDF9),
-        ),
-
-        home: const LoginPage(),
-
-        routes: {
-          '/login': (_) => const LoginPage(),
-          '/registrasi': (_) => const RegistrasiPage(),
-          '/admin-login': (context) => const AdminLoginPage(),
-          '/admin-dashboard': (context) => const AdminDashboardPage(),
-          '/dashboard': (_) => const DashboardPage(),
-          '/transaksi': (_) => const TransaksiPage(),
-          '/profile': (_) => const Placeholder(),
-        },
-      ),
+    // ValueListenableBuilder ini yang bikin ganti tema (dark/light) di halaman
+    // profil langsung ke-apply ke seluruh aplikasi.
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeController.instance.themeMode,
+      builder: (context, mode, _) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          themeMode: mode,
+          theme: ThemeController.lightTheme,
+          darkTheme: ThemeController.darkTheme,
+          initialRoute: '/',
+          routes: {
+            '/': (context) => const LoginPage(),
+            '/login': (context) => const LoginPage(),
+            '/registrasi': (context) => const RegistrasiPage(),
+            '/admin-login': (context) => const AdminLoginPage(),
+            '/admin-dashboard': (context) => const AdminDashboardPage(),
+            '/dashboard': (context) => const DashboardPage(),
+          },
+        );
+      },
     );
   }
 }

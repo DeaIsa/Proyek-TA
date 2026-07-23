@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class TransaksiModel {
+class TransactionModel {
   final String id;
   final String type; // "income" or "expense"
   final String category;
@@ -8,7 +8,7 @@ class TransaksiModel {
   final DateTime date;
   final String description;
 
-  TransaksiModel({
+  TransactionModel({
     required this.id,
     required this.type,
     required this.category,
@@ -19,7 +19,7 @@ class TransaksiModel {
 }
 
 class TransactionProvider with ChangeNotifier {
-  final List<TransaksiModel> _transactions = [];
+  final List<TransactionModel> _transactions = [];
 
   // FILTER STATE
   String? filterType; // income / expense / null
@@ -29,13 +29,13 @@ class TransactionProvider with ChangeNotifier {
   String? filterQuery;
 
   // untuk hasil filter
-  List<TransaksiModel> filteredList = [];
+  List<TransactionModel> filteredList = [];
 
   TransactionProvider() {
     _seedMockData();
   }
 
-  List<TransaksiModel> get transactions =>
+  List<TransactionModel> get transactions =>
       List.unmodifiable(_transactions.reversed);
 
   double get totalIncome => _transactions
@@ -48,7 +48,7 @@ class TransactionProvider with ChangeNotifier {
 
   double get balance => totalIncome - totalExpense;
 
-  void addTransaction(TransaksiModel trx) {
+  void addTransaction(TransactionModel trx) {
     _transactions.add(trx);
     notifyListeners();
   }
@@ -86,7 +86,7 @@ class TransactionProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  List<TransaksiModel> filterTransactions({
+  List<TransactionModel> filterTransactions({
     String? type,
     String? category,
     DateTime? from,
@@ -151,7 +151,7 @@ class TransactionProvider with ChangeNotifier {
   }
 
   // FILTER khsusus untuk pencarian realtime (opsional)
-  List<TransaksiModel> search(String q) {
+  List<TransactionModel> search(String q) {
     return _transactions
         .where((t) =>
             t.category.toLowerCase().contains(q.toLowerCase()) ||
@@ -190,7 +190,7 @@ class TransactionProvider with ChangeNotifier {
   }
 
   // MOCK DATA
-  TransaksiModel? getById(String id) {
+  TransactionModel? getById(String id) {
     try {
       return _transactions.firstWhere((t) => t.id == id);
     } catch (e) {
@@ -202,7 +202,7 @@ class TransactionProvider with ChangeNotifier {
     if (_transactions.isNotEmpty) return;
 
     final now = DateTime.now();
-    addTransaction(TransaksiModel(
+    addTransaction(TransactionModel(
       id: "1",
       type: "income",
       category: "Gaji",
@@ -210,7 +210,7 @@ class TransactionProvider with ChangeNotifier {
       date: now.subtract(Duration(days: 2)),
       description: "Gaji bulan ini",
     ));
-    addTransaction(TransaksiModel(
+    addTransaction(TransactionModel(
       id: "2",
       type: "expense",
       category: "Makanan",
@@ -218,7 +218,7 @@ class TransactionProvider with ChangeNotifier {
       date: now.subtract(Duration(days: 1)),
       description: "Makan siang",
     ));
-    addTransaction(TransaksiModel(
+    addTransaction(TransactionModel(
       id: "3",
       type: "expense",
       category: "Transport",
@@ -226,7 +226,7 @@ class TransactionProvider with ChangeNotifier {
       date: now.subtract(Duration(days: 3)),
       description: "Ojek",
     ));
-    addTransaction(TransaksiModel(
+    addTransaction(TransactionModel(
       id: "4",
       type: "expense",
       category: "QR Bayar",
@@ -234,7 +234,7 @@ class TransactionProvider with ChangeNotifier {
       date: now.subtract(Duration(days: 7)),
       description: "QR payment",
     ));
-    addTransaction(TransaksiModel(
+    addTransaction(TransactionModel(
       id: "5",
       type: "income",
       category: "Transfer",

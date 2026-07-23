@@ -463,10 +463,10 @@ class HasilSimulasiPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      rightTitles: AxisTitles(
+                      rightTitles: const AxisTitles(
                         sideTitles: SideTitles(showTitles: false),
                       ),
-                      topTitles: AxisTitles(
+                      topTitles: const AxisTitles(
                         sideTitles: SideTitles(showTitles: false),
                       ),
                       bottomTitles: AxisTitles(
@@ -511,7 +511,7 @@ class HasilSimulasiPage extends StatelessWidget {
                         }).toList();
                       },
                       touchTooltipData: LineTouchTooltipData(
-                        getTooltipColor: (touchedSpot) => Colors.white,
+                        tooltipBgColor: Colors.white,
                         tooltipRoundedRadius: 12,
                         tooltipBorder: BorderSide(
                             color: garisBiru.withOpacity(0.4), width: 1),
@@ -547,7 +547,7 @@ class HasilSimulasiPage extends StatelessWidget {
                         color: garisBiru,
                         barWidth: 2.5,
                         isStrokeCapRound: true,
-                        dotData: FlDotData(show: false),
+                        dotData: const FlDotData(show: false),
                         belowBarData: BarAreaData(
                           show: true,
                           gradient: LinearGradient(

@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:genzfin/investasi/model_service/news_models.dart';
+import 'news_models.dart';
 
 class NewsService {
   final String _apiKey = "9cfc1a1bc3d44561b098d1f85566cdec";

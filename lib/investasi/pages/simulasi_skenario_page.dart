@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:genzfin/investasi/models/risk_profile_theme.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:finance_manager_ta/investasi/models/risk_profile_theme.dart';
 
 /// Simulasi Investasi — kalkulator potensi pertumbuhan investasi.
 /// Input: modal awal & lama investasi (tahun).
@@ -93,6 +94,42 @@ class _SimulasiSkenarioPageState extends State<SimulasiSkenarioPage> {
       _lamaTahun = tahun;
       _sudahHitung = true;
     });
+
+    final rate = _returnRate(widget.riskProfile);
+    final hasilAkhir = _hitungPertumbuhan(modal, rate, tahun);
+    _simpanRiwayatSimulasi(
+      modal: modal,
+      tahun: tahun,
+      ratePersen: rate * 100,
+      hasilAkhir: hasilAkhir,
+    );
+  }
+
+  /// Simpan riwayat simulasi ke tabel investment_simulations.
+  /// Tidak memblokir UI -- kalau gagal, hasil tetap tampil di layar,
+  /// cuma nggak tersimpan sebagai riwayat.
+  Future<void> _simpanRiwayatSimulasi({
+    required double modal,
+    required int tahun,
+    required double ratePersen,
+    required double hasilAkhir,
+  }) async {
+    try {
+      final supabase = Supabase.instance.client;
+      final user = supabase.auth.currentUser;
+      if (user == null) return;
+
+      await supabase.from('investment_simulations').insert({
+        'user_id': user.id,
+        'risk_profile': widget.riskProfile.toLowerCase(),
+        'initial_amount': modal,
+        'duration_months': tahun * 12,
+        'expected_return_percent': ratePersen,
+        'estimated_final_value': hasilAkhir,
+      });
+    } catch (e) {
+      debugPrint('Error menyimpan riwayat investment_simulations: $e');
+    }
   }
 
   @override
@@ -499,10 +536,10 @@ class _SimulasiSkenarioPageState extends State<SimulasiSkenarioPage> {
                       ),
                     ),
                   ),
-                  rightTitles: AxisTitles(
+                  rightTitles: const AxisTitles(
                     sideTitles: SideTitles(showTitles: false),
                   ),
-                  topTitles: AxisTitles(
+                  topTitles: const AxisTitles(
                     sideTitles: SideTitles(showTitles: false),
                   ),
                   bottomTitles: AxisTitles(
@@ -553,7 +590,7 @@ class _SimulasiSkenarioPageState extends State<SimulasiSkenarioPage> {
                     }).toList();
                   },
                   touchTooltipData: LineTouchTooltipData(
-                    getTooltipColor: (touchedSpot) => Colors.white,
+                    tooltipBgColor: Colors.white,
                     tooltipRoundedRadius: 12,
                     tooltipBorder: BorderSide(
                         color: garisBiru.withOpacity(0.4), width: 1),
@@ -591,7 +628,7 @@ class _SimulasiSkenarioPageState extends State<SimulasiSkenarioPage> {
                     color: garisBiru,
                     barWidth: 2.5,
                     isStrokeCapRound: true,
-                    dotData: FlDotData(show: false),
+                    dotData: const FlDotData(show: false),
                     belowBarData: BarAreaData(
                       show: true,
                       gradient: LinearGradient(

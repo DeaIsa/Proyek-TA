@@ -116,7 +116,7 @@ class LandingInvestasiPage extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => const AchievementPage(),
+                            builder: (_) => const AssessmentRisikoPage(),
                           ),
                         );
                       },

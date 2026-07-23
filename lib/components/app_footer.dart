@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:genzfin/alokasi/input_page.dart'; 
+import 'package:finance_manager_ta/alokasi/input_page.dart'; // Import halaman input alokasi
+
 class AppFooter extends StatelessWidget {
   final int currentIndex;
   final Function(int) onTap;

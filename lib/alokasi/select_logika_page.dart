@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:genzfin/transaksi/transaksi_page.dart';
-import 'package:genzfin/halaman_pendukung/dashboard.dart';
 import 'package:intl/intl.dart';
-import 'package:genzfin/alokasi/alokasi_custom.dart';
+import 'package:finance_manager_ta/halaman_pendukung/dashboard.dart';
+import 'package:finance_manager_ta/alokasi/alokasi_custom_page.dart';
 
 const Color kPrimaryGreen = Color(0xFF0A6847);
 
@@ -16,12 +15,10 @@ class SelectLogikaPage extends StatefulWidget {
   });
 
   @override
-  State<SelectLogikaPage> createState() =>
-      _SelectLogikaPageState();
+  State<SelectLogikaPage> createState() => _SelectLogikaPageState();
 }
 
-class _SelectLogikaPageState
-    extends State<SelectLogikaPage> {
+class _SelectLogikaPageState extends State<SelectLogikaPage> {
   bool _isLoading = false;
 
   String _formatRupiah(int value) {
@@ -30,327 +27,191 @@ class _SelectLogikaPageState
       symbol: 'Rp ',
       decimalDigits: 0,
     );
-
     return formatter.format(value);
   }
 
   Future<void> _simpanDanLanjut(
-    int kebutuhan,
-    int keinginan,
-    int investasi,
-  ) async {
-    setState(() {
-      _isLoading = true;
-    });
+      int kebutuhan, int keinginan, int investasi) async {
+    setState(() => _isLoading = true);
 
     try {
-      final supabase =
-          Supabase.instance.client;
+      final supabase = Supabase.instance.client;
+      final String userId = supabase.auth.currentUser!.id;
 
-      final String userId =
-          supabase.auth.currentUser!.id;
-
-      // =========================
-      // SIMPAN KE ALOKASI_KEUANGAN
-      // =========================
-      debugPrint("=== INSERT ALOKASI ===");
-      debugPrint(userId);     
-      final alokasi = 
-      await supabase
-          .from('alokasi_keuangan')
-          .insert({
+      // 1. Simpan riwayat alokasi
+      await supabase.from('alokasi').insert({
         'userid': userId,
-        'metode': '5-3-2',
-        'total_pendapatan':
-            widget.totalIncome,
-      })
-      .select()
-      .single();
+        'totalpemasukan': widget.totalIncome,
+        'anggaranprimer': kebutuhan,
+        'anggaransekunder': keinginan,
+        'porsitabunganwajib': investasi,
+        'metode': '50-30-20',
+        'persenkebutuhan': 50,
+        'persenkeinginan': 30,
+        'persentabungan': 20,
+      });
 
-      debugPrint("INSERT BERHASIL");
+      // 2. Akumulasi saldo anggaran Primer
+      final anggaranPrimer = await supabase
+          .from('anggaran')
+          .select('id, saldo')
+          .eq('userid', userId)
+          .eq('jenisanggaran', 'Primer')
+          .maybeSingle();
 
-      final alokasiId = alokasi['id'];
+      final anggaranSekunder = await supabase
+          .from('anggaran')
+          .select('id, saldo')
+          .eq('userid', userId)
+          .eq('jenisanggaran', 'Sekunder')
+          .maybeSingle();
 
-      final List<Map<String, dynamic>> detailAlokasiList = [
-        {
-          'alokasiid': alokasiId,
-          'kategori': 'anggaran_primer',
-          'nominal': kebutuhan,
-        },
-        {
-          'alokasiid': alokasiId,
-          'kategori': 'anggaran_sekunder',
-          'nominal': keinginan,
-        },
-      ];
-
-      if (investasi > 0) {
-        detailAlokasiList.add({
-          'alokasiid': alokasiId,
-          'kategori': 'tabungan',
-          'nominal': investasi,
+      if (anggaranPrimer != null) {
+        await supabase.from('anggaran').update({
+          'saldo': (anggaranPrimer['saldo'] as int) + kebutuhan,
+          'terakhirupdate': DateTime.now().toIso8601String(),
+        }).eq('id', anggaranPrimer['id']);
+      } else {
+        await supabase.from('anggaran').insert({
+          'userid': userId,
+          'jenisanggaran': 'Primer',
+          'saldo': kebutuhan,
         });
       }
 
-      await supabase.from('detail_alokasi').insert(detailAlokasiList);
-
-      // =========================
-      // ANGGARAN 
-      // =========================
-       final now = DateTime.now();
-       final periodeAwal = DateTime(now.year, now.month, 1).toIso8601String();
-       final periodeAkhir = DateTime(now.year, now.month + 1, 0, 23, 59, 59).toIso8601String();
-
-       final primer = await supabase
-          .from('anggaran')
-          .insert({
-        'user_id': userId,
-        'alokasi_id': alokasiId,
-        'nama_anggaran': 'Primer',
-        'periode_awal': periodeAwal,
-        'periode_akhir': periodeAkhir,
-        'total_anggaran': kebutuhan,
-        'sisa_total_anggaran': kebutuhan,
-      })
-      .select()
-      .single();
-
-      final sekunder = await supabase
-          .from('anggaran')
-          .insert({
-        'user_id': userId,
-        'alokasi_id': alokasiId,
-        'nama_anggaran': 'Sekunder',
-        'periode_awal': periodeAwal,
-        'periode_akhir': periodeAkhir,
-        'total_anggaran': keinginan,
-        'sisa_total_anggaran': keinginan,
-      })
-      .select()
-      .single();
-
-      // Detail anggaran
-      await supabase
-          .from('detail_anggaran')
-          .insert([
-        {
-          'anggaran_id': primer['id'],
-          'jenis_kategori': 'primer',
-          'nama_kategori': 'Primer',
-          'nominal_dialokasikan': kebutuhan,
-          'nominal_terpakai': 0,
-        },
-        {
-          'anggaran_id': sekunder['id'],
-          'jenis_kategori': 'sekunder',
-          'nama_kategori': 'Sekunder',
-          'nominal_dialokasikan': keinginan,
-          'nominal_terpakai': 0,
-        }
-      ]);
-
-      // =========================
-      // UPDATE TABUNGAN WAJIB
-      // =========================
-      // =========================
-      // UPDATE TABUNGAN WAJIB
-      // =========================
-      if (investasi > 0) {
-        final cekTabungan = await supabase
-            .from('tabungan')
-            .select()
-            .eq('user_id', userId)
-            .eq('jenis_tabungan', 'investasi')
-            .maybeSingle();
-
-        if (cekTabungan != null) {
-          await supabase
-              .from('tabungan')
-              .update({
-                'saldo': (cekTabungan['saldo'] as int) + investasi,
-              })
-              .eq('id', cekTabungan['id']);
-        } else {
-          await supabase
-              .from('tabungan')
-              .insert({
-                'user_id': userId,
-                'jenis_tabungan': 'investasi',
-                'nama_tabungan': 'Tabungan Investasi',
-                'saldo': investasi,
-                'target_nominal': investasi,
-                'status': 'aktif',
-              });
-        }
+      if (anggaranSekunder != null) {
+        await supabase.from('anggaran').update({
+          'saldo': (anggaranSekunder['saldo'] as int) + keinginan,
+          'terakhirupdate': DateTime.now().toIso8601String(),
+        }).eq('id', anggaranSekunder['id']);
+      } else {
+        await supabase.from('anggaran').insert({
+          'userid': userId,
+          'jenisanggaran': 'Sekunder',
+          'saldo': keinginan,
+        });
       }
 
-      // =========================
-      // UPDATE PROFILE
-      // =========================
-      await supabase
-          .from('profiles')
-          .update({
+      // 3. Akumulasi tabungan wajib
+      final dataTabungan = await supabase
+          .from('targettabungan')
+          .select('id, saldosaatini')
+          .eq('userid', userId)
+          .eq('apakahwajib', true)
+          .maybeSingle();
+
+      if (dataTabungan != null) {
+        await supabase.from('targettabungan').update({
+          'saldosaatini':
+          (dataTabungan['saldosaatini'] as int) + investasi,
+        }).eq('id', dataTabungan['id']);
+      } else {
+        await supabase.from('targettabungan').insert({
+          'userid': userId,
+          'namatabungan': 'Tabungan Wajib (20%)',
+          'namatampil': 'Tabungan Wajib',
+          'saldosaatini': investasi,
+          'apakahwajib': true,
+        });
+      }
+
+      // 4. Tandai sudahalokasi = true
+      await supabase.from('profiles').update({
         'sudahalokasi': true,
-        // 'updatedat': DateTime.now()
-        //     .toIso8601String(),
-      }).eq(
-        'id',
-        userId,
-      );
+        'updatedat': DateTime.now().toIso8601String(),
+      }).eq('id', userId);
 
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              "Alokasi berhasil disimpan!",
-            ),
-            backgroundColor:
-                Colors.green,
+            content: Text("Alokasi Berhasil Disimpan & Saldo Diperbarui!"),
+            backgroundColor: Colors.green,
+            behavior: SnackBarBehavior.floating,
           ),
         );
 
+        // ✅ Kembali ke dashboard utama
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(
-            builder: (_) =>
-                const DashboardPage(),
-          ),
-          (route) => false,
+          MaterialPageRoute(builder: (_) => const DashboardPage()),
+              (route) => false,
         );
       }
     } catch (e) {
-      debugPrint(
-        "Error simpan alokasi: $e",
-      );
-
+      debugPrint("Error detail: $e");
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              "Gagal menyimpan: $e",
-            ),
-            backgroundColor:
-                Colors.red,
+            content: Text("Gagal menyimpan: $e"),
+            backgroundColor: Colors.red,
+            behavior: SnackBarBehavior.floating,
           ),
         );
       }
     } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final int kebutuhan =
-        widget.totalIncome * 50 ~/ 100;
-
-    final int keinginan =
-        widget.totalIncome * 30 ~/ 100;
-
-    final int investasi =
-        widget.totalIncome * 20 ~/ 100;
+    final int kebutuhan = widget.totalIncome * 50 ~/ 100;
+    final int keinginan = widget.totalIncome * 30 ~/ 100;
+    final int investasi = widget.totalIncome * 20 ~/ 100;
 
     return Scaffold(
       backgroundColor: Colors.white,
-
       appBar: AppBar(
         title: const Text(
           "Aturan Alokasi",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold),
         ),
-
         backgroundColor: Colors.white,
-
         foregroundColor: Colors.black,
-
         elevation: 0,
-
         centerTitle: true,
       ),
-
       body: ListView(
         padding: const EdgeInsets.all(24),
-
         children: [
-          // =========================
-          // TOTAL PEMASUKAN
-          // =========================
+          // BOX TOTAL PEMASUKAN
           Container(
-            padding:
-                const EdgeInsets.all(20),
-
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: kPrimaryGreen,
-
-              borderRadius:
-                  BorderRadius.circular(16),
-
+              borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: kPrimaryGreen
-                      .withOpacity(0.3),
-
+                  color: kPrimaryGreen.withOpacity(0.3),
                   blurRadius: 10,
-
-                  offset: const Offset(
-                    0,
-                    4,
-                  ),
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
-
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
-
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
                   "Total Pemasukan Anda",
-
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 14,
-                  ),
+                  style: TextStyle(color: Colors.white70, fontSize: 14),
                 ),
-
                 const SizedBox(height: 8),
-
                 Text(
-                  _formatRupiah(
-                    widget.totalIncome,
-                  ),
-
+                  _formatRupiah(widget.totalIncome),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 26,
-                    fontWeight:
-                        FontWeight.bold,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ],
             ),
           ),
-
           const SizedBox(height: 32),
-
           const Text(
             "Rekomendasi Aturan 50/30/20",
-
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
-
           const SizedBox(height: 24),
 
           _readonlyField(
@@ -358,13 +219,11 @@ class _SelectLogikaPageState
             _formatRupiah(kebutuhan),
             Icons.fastfood_outlined,
           ),
-
           _readonlyField(
             "Keinginan & Hiburan (30%)",
             _formatRupiah(keinginan),
             Icons.shopping_bag_outlined,
           ),
-
           _readonlyField(
             "Tabungan & Investasi (20%)",
             _formatRupiah(investasi),
@@ -375,108 +234,81 @@ class _SelectLogikaPageState
 
           SizedBox(
             width: double.infinity,
-
             child: ElevatedButton(
-              style:
-                  ElevatedButton.styleFrom(
-                backgroundColor:
-                    kPrimaryGreen,
-
-                padding:
-                    const EdgeInsets.symmetric(
-                  vertical: 16,
-                ),
-
-                shape:
-                    RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(
-                    12,
-                  ),
-                ),
-              ),
-
-              onPressed: _isLoading
-                  ? null
-                  : () =>
-                      _simpanDanLanjut(
-                        kebutuhan,
-                        keinginan,
-                        investasi,
-                      ),
-
-              child: _isLoading
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child:
-                          CircularProgressIndicator(
-                        color:
-                            Colors.white,
-                        strokeWidth: 2,
-                      ),
-                    )
-                  : const Text(
-                      "Gunakan Aturan Ini",
-
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight:
-                            FontWeight.bold,
-                        color:
-                            Colors.white,
-                      ),
-                    ),
-            ),
-          ),
-          
-          const SizedBox(height: 16),
-
-          Row(
-            children: [
-              const Expanded(child: Divider()),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  "atau",
-                  style: TextStyle(color: Colors.grey.shade500),
-                ),
-              ),
-              const Expanded(child: Divider()),
-            ],
-          ),
-
-          const SizedBox(height: 16),
-
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: kPrimaryGreen,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                side: const BorderSide(color: kPrimaryGreen, width: 1.5),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
               onPressed: _isLoading
                   ? null
-                  : () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => AlokasiCustomPage(
-                            totalIncome: widget.totalIncome,
-                          ),
-                        ),
-                      );
-                    },
-              child: const Text(
-                "Atur Alokasi Sendiri (Custom)",
+                  : () =>
+                  _simpanDanLanjut(kebutuhan, keinginan, investasi),
+              child: _isLoading
+                  ? const SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2,
+                ),
+              )
+                  : const Text(
+                "Gunakan Aturan Ini",
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: kPrimaryGreen,
+                  color: Colors.white,
                 ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          // ── Opsi lain: atur persentase sendiri ──
+          Row(
+            children: const [
+              Expanded(child: Divider()),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                child: Text(
+                  'atau',
+                  style: TextStyle(color: Colors.grey, fontSize: 13),
+                ),
+              ),
+              Expanded(child: Divider()),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: _isLoading
+                  ? null
+                  : () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => AlokasiCustomPage(
+                        totalIncome: widget.totalIncome),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.tune_rounded, size: 20),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: kPrimaryGreen,
+                side: const BorderSide(color: kPrimaryGreen, width: 1.4),
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              label: const Text(
+                "Atur Alokasi Sendiri (Custom)",
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
               ),
             ),
           ),
@@ -485,76 +317,39 @@ class _SelectLogikaPageState
     );
   }
 
-  Widget _readonlyField(
-    String label,
-    String value,
-    IconData icon,
-  ) {
+  Widget _readonlyField(String label, String value, IconData icon) {
     return Padding(
-      padding:
-          const EdgeInsets.only(
-        bottom: 20,
-      ),
-
+      padding: const EdgeInsets.only(bottom: 20),
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
-
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(
-                icon,
-                size: 18,
-                color: kPrimaryGreen,
-              ),
-
+              Icon(icon, size: 18, color: kPrimaryGreen),
               const SizedBox(width: 8),
-
               Text(
                 label,
-
                 style: const TextStyle(
-                  fontWeight:
-                      FontWeight.w600,
+                  fontWeight: FontWeight.w600,
                   fontSize: 14,
                 ),
               ),
             ],
           ),
-
           const SizedBox(height: 10),
-
           Container(
             width: double.infinity,
-
-            padding:
-                const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 16,
-            ),
-
+            padding: const EdgeInsets.symmetric(
+                horizontal: 16, vertical: 16),
             decoration: BoxDecoration(
               color: Colors.grey[50],
-
-              borderRadius:
-                  BorderRadius.circular(
-                12,
-              ),
-
-              border: Border.all(
-                color: Colors.grey[200]!,
-              ),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.grey[200]!),
             ),
-
             child: Text(
               value,
-
               style: const TextStyle(
-                fontSize: 17,
-                fontWeight:
-                    FontWeight.bold,
-              ),
+                  fontSize: 17, fontWeight: FontWeight.bold),
             ),
           ),
         ],

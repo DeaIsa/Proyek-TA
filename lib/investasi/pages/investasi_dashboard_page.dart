@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:genzfin/components/app_header2.dart';
-import 'package:genzfin/components/app_drawer.dart';
-import 'package:genzfin/components/app_footer2.dart';
-import 'package:genzfin/investasi/model_service/stock_service.dart';
-import 'package:genzfin/investasi/model_service/stock_model.dart';
+import 'package:finance_manager_ta/components/app_header2.dart';
+import 'package:finance_manager_ta/components/app_drawer.dart';
+import 'package:finance_manager_ta/components/app_footer2.dart';
+import 'package:finance_manager_ta/investasi/model_service/stock_service.dart';
+import 'package:finance_manager_ta/investasi/model_service/stock_model.dart';
 import '../models/risk_profile_theme.dart';
 import '../models/modul_edukasi.dart';
 import '../models/produk_rekomendasi.dart';
@@ -33,6 +33,7 @@ class _InvestasiDashboardPageState extends State<InvestasiDashboardPage> {
   final StockService _stockService = StockService();
   late Future<List<Stock>> _stockFuture;
   late Future<List<Map<String, dynamic>>> _kontenFuture;
+  late Future<List<ProdukRekomendasi>> _rekomendasiFuture;
 
   Set<String> _completedModuleIds = {};
 
@@ -98,6 +99,8 @@ class _InvestasiDashboardPageState extends State<InvestasiDashboardPage> {
   void _loadData() {
     _stockFuture = _stockService.fetchStockData();
     _kontenFuture = _fetchKontenSupabase();
+    _rekomendasiFuture =
+        ProdukRekomendasi.fetchForProfile(_resolvedProfile ?? 'Moderat');
   }
 
   void _loadModulProgress() {
@@ -156,7 +159,6 @@ class _InvestasiDashboardPageState extends State<InvestasiDashboardPage> {
 
     final theme = RiskProfileTheme.fromLabel(_resolvedProfile!);
     final modulList = ModulEdukasi.daftarModulUntukProfil(_resolvedProfile!);
-    final rekomendasiList = ProdukRekomendasi.forProfile(_resolvedProfile!);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
@@ -179,7 +181,20 @@ class _InvestasiDashboardPageState extends State<InvestasiDashboardPage> {
             const SizedBox(height: 24),
             _buildBeritaArtikelSection(theme),
             const SizedBox(height: 24),
-            _buildRekomendasiSection(theme, rekomendasiList),
+            FutureBuilder<List<ProdukRekomendasi>>(
+              future: _rekomendasiFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 24),
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+                final rekomendasiList = snapshot.data ?? [];
+                if (rekomendasiList.isEmpty) return const SizedBox.shrink();
+                return _buildRekomendasiSection(theme, rekomendasiList);
+              },
+            ),
             const SizedBox(height: 24),
             _buildSimulasiCard(theme),
             const SizedBox(height: 24),
@@ -201,7 +216,7 @@ class _InvestasiDashboardPageState extends State<InvestasiDashboardPage> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => const AchievementPage(),
+            builder: (_) => const AssessmentRisikoPage(),
           ),
         );
       },

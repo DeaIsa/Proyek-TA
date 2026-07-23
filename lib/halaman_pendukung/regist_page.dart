@@ -8,21 +8,14 @@ const Color kHintColor = Color(0xFFBDBDBD);
 const Color kFieldFill = Color(0xFFF4F6F5);
 const Color kBackgroundSoft = Color(0xFFF7F9F8);
 
-class RegistrasiPage
-    extends StatefulWidget {
-
-  const RegistrasiPage({
-    super.key,
-  });
+class RegistrasiPage extends StatefulWidget {
+  const RegistrasiPage({super.key});
 
   @override
-  State<RegistrasiPage> createState() =>
-      _RegistrasiPageState();
+  State<RegistrasiPage> createState() => _RegistrasiPageState();
 }
 
-class _RegistrasiPageState
-    extends State<RegistrasiPage> {
-
+class _RegistrasiPageState extends State<RegistrasiPage> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -33,175 +26,92 @@ class _RegistrasiPageState
   bool _obscureConfirmPassword = true;
 
   Future<void> _handleSignUp() async {
-
     if (_nameController.text.isEmpty ||
         _emailController.text.isEmpty ||
-        _passwordController.text.isEmpty ||
-        _confirmPasswordController
-            .text
-            .isEmpty) {
-
-      _showSnackBar(
-        "Mohon lengkapi semua data.",
-        isError: true,
-      );
-
+        _passwordController.text.isEmpty) {
+      _showSnackBar("Mohon lengkapi semua data.", isError: true);
       return;
     }
 
-    if (_passwordController.text !=
-        _confirmPasswordController
-            .text) {
-
-      _showSnackBar(
-        "Password tidak cocok.",
-        isError: true,
-      );
-
+    if (_passwordController.text != _confirmPasswordController.text) {
+      _showSnackBar("Kata sandi tidak cocok!", isError: true);
       return;
     }
 
-    setState(() {
-      _isLoading = true;
-    });
+    setState(() => _isLoading = true);
 
     try {
+      final supabase = Supabase.instance.client;
 
-      final supabase =
-          Supabase.instance.client;
-
-      // REGISTER AUTH
-      final AuthResponse res =
-          await supabase.auth.signUp(
-
-        email:
-            _emailController.text.trim(),
-
-        password:
-            _passwordController.text
-                .trim(),
-
-        data: {
-          'fullname':
-              _nameController.text.trim(),
-        },
+      // 1. Daftarkan akun ke Auth Supabase
+      final AuthResponse res = await supabase.auth.signUp(
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
+        data: {'fullname': _nameController.text.trim()},
       );
 
       if (res.user != null) {
+        final String userId = res.user!.id;
 
-        // final userId =
-        //     res.user!.id;
+        // 2. Inisialisasi profiles & targettabungan secara paralel
+        await Future.wait([
+          // profiles
+          supabase.from('profiles').upsert({
+            'id': userId,
+            'fullname': _nameController.text.trim(),
+            'email': _emailController.text.trim(),
+            'sudahalokasi': false,
+          }),
 
-        // // INSERT PROFILE
-        // await supabase
-        //     .from('profiles')
-        //     .insert({
+          // targettabungan — tabungan wajib 20%
+          supabase.from('targettabungan').upsert({
+            'userid': userId,
+            'namatabungan': 'Tabungan Wajib (20%)',
+            'namatampil': 'Tabungan Wajib',
+            'saldosaatini': 0,
+            'targetnominal': 0,
+            'apakahwajib': true,
+          }),
+        ]);
 
-        //   'id': userId,
-
-        //   'fullname':
-        //       _nameController.text
-        //           .trim(),
-
-        //   'email':
-        //       _emailController.text
-        //           .trim(),
-
-        //   'sudahalokasi': false,
-        // });
-
-        // // INSERT ANGGARAN
-        // await supabase
-        //     .from('anggaran')
-        //     .insert({
-
-        //   'userid': userId,
-
-        //   'saldoprimer': 0,
-
-        //   'saldosekunder': 0,
-        // });
-
-        // // INSERT TABUNGAN AWAL (skema baru)
-        // await supabase
-        //     .from('tabungan')
-        //     .insert({
-
-        //   'user_id': userId,
-
-        //   'jenis_tabungan': 'investasi',
-
-        //   'nama_tabungan':
-        //       'Tabungan Investasi (20%)',
-
-        //   'saldo': 0,
-
-        //   'target_nominal': 0,
-
-        //   'status': 'aktif',
-        // });
+        // anggaran — struktur baru: 2 baris terpisah (Primer & Sekunder)
+        // Tidak bisa pakai Future.wait karena insert 2 baris berbeda
+        await supabase.from('anggaran').insert([
+          {
+            'userid': userId,
+            'jenisanggaran': 'Primer',
+            'saldo': 0,
+          },
+          {
+            'userid': userId,
+            'jenisanggaran': 'Sekunder',
+            'saldo': 0,
+          },
+        ]);
 
         if (mounted) {
-
-          _showSnackBar(
-            "Registrasi berhasil.",
-            isError: false,
-          );
-
+          _showSnackBar("Pendaftaran Berhasil! Silakan Login.",
+              isError: false);
           Navigator.pop(context);
         }
       }
-
     } on AuthException catch (e) {
-
-      debugPrint(
-        "AUTH ERROR: ${e.message}",
-      );
-
-      _showSnackBar(
-        e.message,
-        isError: true,
-      );
-
+      _showSnackBar(e.message, isError: true);
     } catch (e) {
-
-      debugPrint(
-        "REGISTER ERROR: $e",
-      );
-
-      _showSnackBar(
-        e.toString(),
-        isError: true,
-      );
-    }
-
-    finally {
-
-      if (mounted) {
-
-        setState(() {
-          _isLoading = false;
-        });
-      }
+      debugPrint("Error Detail: $e");
+      _showSnackBar("Terjadi kesalahan teknis saat menyiapkan database.",
+          isError: true);
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
-  void _showSnackBar(
-    String message, {
-    bool isError = true,
-  }) {
-
-    ScaffoldMessenger.of(context)
-        .showSnackBar(
-
+  void _showSnackBar(String message, {bool isError = true}) {
+    ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-
         content: Text(message),
-
-        backgroundColor:
-            isError
-                ? Colors.red
-                : Colors.green,
+        backgroundColor: isError ? Colors.red : Colors.green,
+        behavior: SnackBarBehavior.floating,
       ),
     );
   }

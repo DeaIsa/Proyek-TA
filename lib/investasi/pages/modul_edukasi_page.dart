@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:genzfin/investasi/models/risk_profile_theme.dart';
-import 'package:genzfin/investasi/models/modul_edukasi.dart';
+import 'package:finance_manager_ta/investasi/models/risk_profile_theme.dart';
+import 'package:finance_manager_ta/investasi/models/modul_edukasi.dart';
 
 /// Halaman Modul Edukasi — jalur belajar berurutan.
 /// Kontennya STATIS (lihat models/modul_edukasi.dart), bukan dari Supabase
@@ -614,17 +614,17 @@ class _BungaMajemukChart extends StatelessWidget {
         BarChartData(
           maxY: maxY,
           alignment: BarChartAlignment.spaceAround,
-          gridData: FlGridData(show: false),
+          gridData: const FlGridData(show: false),
           borderData: FlBorderData(show: false),
           barTouchData: BarTouchData(enabled: false),
           titlesData: FlTitlesData(
-            leftTitles: AxisTitles(
+            leftTitles: const AxisTitles(
               sideTitles: SideTitles(showTitles: false),
             ),
-            rightTitles: AxisTitles(
+            rightTitles: const AxisTitles(
               sideTitles: SideTitles(showTitles: false),
             ),
-            topTitles: AxisTitles(
+            topTitles: const AxisTitles(
               sideTitles: SideTitles(showTitles: false),
             ),
             bottomTitles: AxisTitles(
@@ -787,17 +787,17 @@ class _RisikoReturnChart extends StatelessWidget {
         BarChartData(
           maxY: 4.5,
           alignment: BarChartAlignment.spaceAround,
-          gridData: FlGridData(show: false),
+          gridData: const FlGridData(show: false),
           borderData: FlBorderData(show: false),
           barTouchData: BarTouchData(enabled: false),
           titlesData: FlTitlesData(
-            leftTitles: AxisTitles(
+            leftTitles: const AxisTitles(
               sideTitles: SideTitles(showTitles: false),
             ),
-            rightTitles: AxisTitles(
+            rightTitles: const AxisTitles(
               sideTitles: SideTitles(showTitles: false),
             ),
-            topTitles: AxisTitles(
+            topTitles: const AxisTitles(
               sideTitles: SideTitles(showTitles: false),
             ),
             bottomTitles: AxisTitles(

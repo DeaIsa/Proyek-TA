@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:genzfin/halaman_pendukung/dashboard.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:genzfin/alokasi/input_page.dart';
-import 'package:genzfin/halaman_pendukung/dashboard.dart';
+import 'package:finance_manager_ta/alokasi/input_page.dart';
+import 'package:finance_manager_ta/halaman_pendukung/dashboard.dart';
 
 const Color kPrimaryGreen = Color(0xFF0A6847);
 const Color kPrimaryGreenLight = Color(0xFF12A66E);
@@ -12,166 +11,272 @@ const Color kFieldFill = Color(0xFFF4F6F5);
 const Color kBackgroundSoft = Color(0xFFF7F9F8);
 
 class LoginPage extends StatefulWidget {
-
   const LoginPage({super.key});
 
   @override
-  State<LoginPage> createState() =>
-      _LoginPageState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
-class _LoginPageState
-    extends State<LoginPage> {
-
+class _LoginPageState extends State<LoginPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _isLoading = false;
   bool _obscurePassword = true;
 
-  @override
-  void dispose() {
-
-    _emailController.dispose();
-
-    _passwordController.dispose();
-
-    super.dispose();
-  }
-
   Future<void> _handleLogin() async {
-
-    if (_emailController.text.isEmpty ||
-        _passwordController.text.isEmpty) {
-
-      _showSnackBar(
-        "Email dan password tidak boleh kosong",
-      );
-
+    if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
+      _showSnackBar("Email dan password tidak boleh kosong");
       return;
     }
 
-    setState(() {
-
-      _isLoading = true;
-    });
+    setState(() => _isLoading = true);
 
     try {
+      final supabase = Supabase.instance.client;
 
-      final supabase =
-          Supabase.instance.client;
-
-      final AuthResponse res =
-          await supabase.auth
-              .signInWithPassword(
-
-        email:
-            _emailController.text
-                .trim(),
-
-        password:
-            _passwordController.text
-                .trim(),
+      final AuthResponse res = await supabase.auth.signInWithPassword(
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
       );
 
-      if (res.user != null &&
-          mounted) {
+      if (res.user != null && mounted) {
+        final dataProfile = await supabase
+            .from('profiles')
+            .select('sudahalokasi')
+            .eq('id', res.user!.id)
+            .maybeSingle();
 
-        final dataProfile =
-            await supabase
-                .from('profiles')
-                .select(
-                  'sudahalokasi',
-                )
-                .eq(
-                  'id',
-                  res.user!.id,
-                )
-                .maybeSingle();
+        if (mounted) {
+          final bool sudahAlokasi = dataProfile?['sudahalokasi'] ?? false;
 
-        final bool sudahAlokasi =
-            dataProfile?[
-                    'sudahalokasi'] ??
-                false;
-
-        if (sudahAlokasi) {
-
- if (sudahAlokasi) {
-
-  Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(
-      builder: (_) =>
-          const DashboardPage(),
-    ),
-  );
-
-} else {
-
-  Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(
-      builder: (_) =>
-          const InputPemasukanPage(),
-    ),
-  );
-}
-
-} else {
-
-  Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(
-      builder: (_) =>
-          const InputPemasukanPage(),
-    ),
-  );
-}
+          if (sudahAlokasi) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const DashboardPage()),
+            );
+          } else {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const InputPemasukanPage()),
+            );
+          }
+        }
       }
-
     } on AuthException catch (e) {
-
-      _showSnackBar(
-        e.message,
-      );
-
+      _showSnackBar(e.message);
     } catch (e) {
-
-      debugPrint(
-        "Login Error: $e",
-      );
-
-      _showSnackBar(
-        "Terjadi kesalahan koneksi",
-      );
-
+      debugPrint("Login Error: $e");
+      _showSnackBar("Terjadi kesalahan koneksi, silakan coba lagi.");
     } finally {
-
-      if (mounted) {
-
-        setState(() {
-
-          _isLoading = false;
-        });
-      }
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
-  void _showSnackBar(
-    String message,
-  ) {
-
-    ScaffoldMessenger.of(context)
-        .showSnackBar(
-
+  void _showSnackBar(String message, {bool isSuccess = false}) {
+    ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-
         content: Text(message),
-
-        backgroundColor: Colors.red,
-
-        behavior:
-            SnackBarBehavior.floating,
+        backgroundColor: isSuccess ? kPrimaryGreen : Colors.red,
+        behavior: SnackBarBehavior.floating,
       ),
+    );
+  }
+
+  // KONFIRMASI LUPA KATA SANDI — pop-up Iya/Tidak sebelum lanjut
+  void _showKonfirmasiLupaKataSandi() {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: kPrimaryGreen.withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.help_outline_rounded,
+                    color: kPrimaryGreen, size: 22),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Text(
+                  'Anda lupa kata sandi?',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+                ),
+              ),
+            ],
+          ),
+          content: Text(
+            'Kami akan bantu Anda mengatur ulang kata sandi lewat email yang terdaftar.',
+            style: TextStyle(fontSize: 13.5, color: Colors.grey.shade600, height: 1.4),
+          ),
+          actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          // FIX: Expanded tidak boleh langsung jadi item actions (parent-nya
+          // OverflowBar, bukan Flex). Bungkus dulu dalam satu Row supaya
+          // Expanded punya parent Flex yang valid.
+          actions: [
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(dialogContext),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.grey.shade700,
+                      side: BorderSide(color: Colors.grey.shade300),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
+                    ),
+                    child: const Text('Tidak',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(dialogContext);
+                      _showLupaKataSandiDialog();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kPrimaryGreen,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
+                    ),
+                    child: const Text('Iya',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // LUPA KATA SANDI — dialog input email + kirim link reset via Supabase
+  // ═══════════════════════════════════════════════════════════
+  void _showLupaKataSandiDialog() {
+    final emailController = TextEditingController(text: _emailController.text);
+    bool isSending = false;
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (dialogContext, setDialogState) {
+            return AlertDialog(
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
+              title: const Text(
+                'Lupa Kata Sandi?',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Masukkan email akun Anda. Kami akan kirim link buat reset kata sandi.',
+                    style: TextStyle(fontSize: 13.5, color: Colors.grey.shade600),
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    autofocus: true,
+                    decoration: InputDecoration(
+                      hintText: 'email@example.com',
+                      hintStyle: const TextStyle(color: kHintColor),
+                      contentPadding: const EdgeInsets.symmetric(
+                          vertical: 12, horizontal: 14),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: const BorderSide(color: kBorderColor),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: const BorderSide(color: kBorderColor),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide:
+                        const BorderSide(color: kPrimaryGreen, width: 2),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: isSending
+                      ? null
+                      : () => Navigator.pop(dialogContext),
+                  child: const Text('Batal',
+                      style: TextStyle(color: Colors.grey)),
+                ),
+                ElevatedButton(
+                  onPressed: isSending
+                      ? null
+                      : () async {
+                    final email = emailController.text.trim();
+                    if (email.isEmpty || !email.contains('@')) {
+                      _showSnackBar('Masukkan email yang valid');
+                      return;
+                    }
+
+                    setDialogState(() => isSending = true);
+
+                    try {
+                      await Supabase.instance.client.auth
+                          .resetPasswordForEmail(email);
+                      if (dialogContext.mounted) {
+                        Navigator.pop(dialogContext);
+                      }
+                      if (mounted) {
+                        _showSnackBar(
+                          'Link reset kata sandi sudah dikirim ke $email. Cek inbox/folder spam Anda.',
+                          isSuccess: true,
+                        );
+                      }
+                    } on AuthException catch (e) {
+                      setDialogState(() => isSending = false);
+                      _showSnackBar(e.message);
+                    } catch (e) {
+                      setDialogState(() => isSending = false);
+                      _showSnackBar(
+                          'Gagal mengirim link reset. Coba lagi.');
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: kPrimaryGreen,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
+                  ),
+                  child: isSending
+                      ? const SizedBox(
+                    height: 16,
+                    width: 16,
+                    child: CircularProgressIndicator(
+                        color: Colors.white, strokeWidth: 2),
+                  )
+                      : const Text('Kirim'),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 
@@ -315,7 +420,7 @@ class _LoginPageState
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
-                            onPressed: () {}, // Dipertahankan existing (kosong)
+                            onPressed: _showKonfirmasiLupaKataSandi,
                             style: TextButton.styleFrom(
                               padding: EdgeInsets.zero,
                               minimumSize: const Size(0, 32),
@@ -397,6 +502,38 @@ class _LoginPageState
                             ),
                           ),
                         ],
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 28),
+                  Center(
+                    child: GestureDetector(
+                      onTap: () => Navigator.pushNamed(context, '/admin-login'),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade100,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: Colors.grey.shade300),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.admin_panel_settings_outlined,
+                                size: 14, color: Colors.grey),
+                            SizedBox(width: 6),
+                            Text(
+                              'Masuk sebagai Admin',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

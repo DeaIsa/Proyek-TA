@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:intl/intl.dart';
-import 'package:genzfin/tabungan/pages/home_page_tabungan.dart';
-import 'package:genzfin/anggaran/anggaran_page.dart';
+
+import '../tabungan/home_page_tabungan.dart';
+import '../anggaran/home_page.dart';
 import '../transaksi/transaksi_page.dart';
 import '../investasi/pages/investasi_dashboard_page.dart';
 import '../alokasi/input_page.dart';
-import 'package:genzfin/components/app_footer.dart';
-import 'package:genzfin/halaman_pendukung/theme_controller.dart';
+import '../components/app_footer.dart';
+import '../halaman_pendukung/profile_page.dart';
+import '../halaman_pendukung/theme_controller.dart';
+
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
@@ -16,11 +19,6 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  final Color primaryBrand = const Color(0xFF0A6847);
-  final Color bgCanvas = const Color(0xFFF8FAFC);
-  final Color textDark = const Color(0xFF1E293B);
-  final Color textLight = const Color(0xFF64748B);
-
   bool _isLoading = true;
 
   int _totalSaldo = 0;
@@ -45,74 +43,55 @@ class _DashboardPageState extends State<DashboardPage> {
       final user = supabase.auth.currentUser;
       if (user == null) return;
 
-      // ✅ Paralel fetch semua data sekaligus agar lebih cepat
-      final results = await Future.wait<dynamic>([
-        // 1. Pemasukan terakhir dari tabel alokasi
+      final anggaranList = await supabase
+          .from('anggaran')
+          .select('jenisanggaran, saldo')
+          .eq('userid', user.id);
+
+      final results = await Future.wait([
         supabase
-            .from('alokasi_keuangan')
-            .select('total_pendapatan')
+            .from('alokasi')
+            .select('totalpemasukan')
             .eq('userid', user.id)
-            .order('createdat', ascending: false)
+            .order('tanggal', ascending: false)
             .limit(1)
             .maybeSingle(),
-
-        // 2. Saldo anggaran (mengambil row Primer/Sekunder untuk dijumlahkan)
         supabase
-            .from('anggaran')
-            .select('sisa_total_anggaran, nama_anggaran')
-            .eq('user_id', user.id)
-            .gte('periode_awal', DateTime(DateTime.now().year, DateTime.now().month, 1).toIso8601String())
-            .lte('periode_akhir', DateTime(DateTime.now().year, DateTime.now().month + 1, 0, 23, 59, 59).toIso8601String()),
-
-        // 3. Tabungan wajib
-        supabase
-            .from('tabungan')
-            .select('saldo')
-            .eq('user_id', user.id)
-            .eq('jenis_tabungan', 'investasi')
-            .limit(1)
+            .from('targettabungan')
+            .select('saldosaatini')
+            .eq('userid', user.id)
+            .eq('apakahwajib', true)
             .maybeSingle(),
-
-        // 4. Transaksi terbaru ✅ nama tabel & kolom sesuai database baru
         supabase
             .from('transaksi')
             .select()
-            .eq('user_id', user.id)
-            .order('tanggal_transaksi', ascending: false)
-            .order('created_at', ascending: false)
+            .eq('userid', user.id)
+            .order('tanggaltransaksi', ascending: false)
             .limit(3),
-
-        // 5. Nama user dari profiles
-        supabase
-            .from('profiles')
-            .select('fullname')
-            .eq('id', user.id)
-            .maybeSingle(),
+        supabase.from('profiles').select('fullname').eq('id', user.id).maybeSingle(),
       ]);
 
       final alokasiData = results[0] as Map<String, dynamic>?;
-      final anggaranData = results[1] as List<dynamic>;
-      final tabunganData = results[2] as Map<String, dynamic>?;
-      final txData = results[3] as List<dynamic>;
-      final profileData = results[4] as Map<String, dynamic>?;
+      final tabunganData = results[1] as Map<String, dynamic>?;
+      final txData = results[2] as List<dynamic>;
+      final profileData = results[3] as Map<String, dynamic>?;
+
+      int saldoPrimer = 0;
+      int saldoSekunder = 0;
+      for (final item in anggaranList) {
+        if (item['jenisanggaran'] == 'Primer') {
+          saldoPrimer = item['saldo'] ?? 0;
+        } else if (item['jenisanggaran'] == 'Sekunder') {
+          saldoSekunder = item['saldo'] ?? 0;
+        }
+      }
 
       if (mounted) {
         setState(() {
-          _totalSaldo = alokasiData?['total_pendapatan'] ?? 0;
-          int tempSaldoPrimer = 0;
-          int tempSaldoSekunder = 0;
-          
-          for (var item in anggaranData) {
-            if (item['nama_anggaran']?.toString().toLowerCase() == 'primer') {
-              tempSaldoPrimer += (item['sisa_total_anggaran'] as num?)?.toInt() ?? 0;
-            } else if (item['nama_anggaran']?.toString().toLowerCase() == 'sekunder') {
-              tempSaldoSekunder += (item['sisa_total_anggaran'] as num?)?.toInt() ?? 0;
-            }
-          }
-          
-          _saldoPrimer = tempSaldoPrimer;
-          _saldoSekunder = tempSaldoSekunder;
-          _totalTabungan = tabunganData?['saldo'] ?? 0;
+          _totalSaldo = alokasiData?['totalpemasukan'] ?? 0;
+          _saldoPrimer = saldoPrimer;
+          _saldoSekunder = saldoSekunder;
+          _totalTabungan = tabunganData?['saldosaatini'] ?? 0;
           _namaUser = profileData?['fullname'] ?? user.email ?? 'Pengguna';
           _recentTransactions = List<Map<String, dynamic>>.from(txData);
           _isLoading = false;
@@ -124,16 +103,10 @@ class _DashboardPageState extends State<DashboardPage> {
     }
   }
 
-  // ✅ Format pakai intl agar konsisten
   String _formatRupiah(int value) {
-    return NumberFormat.currency(
-      locale: 'id_ID',
-      symbol: 'Rp ',
-      decimalDigits: 0,
-    ).format(value);
+    return NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0).format(value);
   }
 
-  // Format tanggal transaksi
   String _formatTanggal(String? raw) {
     if (raw == null) return '';
     try {
@@ -152,11 +125,16 @@ class _DashboardPageState extends State<DashboardPage> {
     final textLight = isDark ? Colors.grey[400]! : const Color(0xFF64748B);
 
     return Scaffold(
+      // Tidak diberi backgroundColor manual -> otomatis ikut
+      // theme.scaffoldBackgroundColor (terang/gelap sesuai ThemeController).
       bottomNavigationBar: AppFooter(
         currentIndex: 0,
         onTap: (index) {
-          if (index == 0) {
-            _fetchDashboardData();
+          if (index == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const InputPemasukanPage()),
+            ).then((_) => _fetchDashboardData());
           }
         },
       ),
@@ -212,9 +190,10 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
         GestureDetector(
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Fitur profil sedang dinonaktifkan sementara.')),
-            );
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ProfilePage()),
+            ).then((_) => _fetchDashboardData());
           },
           child: CircleAvatar(
             backgroundColor: ThemeController.primaryBrand.withOpacity(0.1),
@@ -293,7 +272,7 @@ class _DashboardPageState extends State<DashboardPage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _featureItem(Icons.savings_outlined, "Tabungan", Colors.blue, const SavingsHomePage()),
-        _featureItem(Icons.pie_chart_outline, "Anggaran", Colors.orange, AnggaranPage()),
+        _featureItem(Icons.pie_chart_outline, "Anggaran", Colors.orange, const BudgetHomePage()),
         _featureItem(Icons.receipt_long_outlined, "Transaksi", Colors.purple, const TransaksiPage()),
         _featureItem(Icons.trending_up, "Investasi", Colors.teal, const InvestasiDashboardPage()),
       ],
@@ -388,12 +367,11 @@ class _DashboardPageState extends State<DashboardPage> {
       isDark,
       child: Column(
         children: _recentTransactions.map((tx) {
-          // Menggunakan data mapping orisinal GenZFin
-          final String judul = tx['judul_transaksi'] ?? 'Tanpa Judul';
+          final String judul = tx['judultransaksi'] ?? 'Tanpa Judul';
           final String kategori = tx['kategoridetail'] ?? 'Umum';
           final int nominal = tx['nominal'] ?? 0;
           final String jenis = tx['jenisanggaran'] ?? '';
-          final String tanggal = _formatTanggal(tx['tanggal_transaksi']);
+          final String tanggal = _formatTanggal(tx['tanggaltransaksi']);
           final bool isPrimer = jenis == 'Primer';
 
           return Padding(

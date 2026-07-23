@@ -1,203 +1,387 @@
 import 'package:flutter/material.dart';
-import '../models/badge_achievement.dart';
+import 'hasil_profil_risiko_page.dart';
 
-const Color _mainColor = Color(0xFF0A6847);
+class _PertanyaanAssessment {
+  final String title;
+  final List<_OpsiAssessment> opsi;
 
-/// Achievement / Badge — sesuai mockup "10. Achievement".
-/// Data statis dulu; ganti ke Supabase setelah tabel progress siap.
-class AchievementPage extends StatelessWidget {
-  final bool assessmentDone;
-  final bool moduleStarted;
-  final bool simulationDone;
+  const _PertanyaanAssessment({required this.title, required this.opsi});
+}
 
-  const AchievementPage({
-    super.key,
-    this.assessmentDone = true,
-    this.moduleStarted = true,
-    this.simulationDone = true,
-  });
+class _OpsiAssessment {
+  final String label;
+  final IconData icon;
+  final int skor;
+
+  const _OpsiAssessment(
+      {required this.label, required this.icon, required this.skor});
+}
+
+/// Assessment Risiko — step-by-step, 1 pertanyaan per halaman.
+/// 10 pertanyaan untuk menentukan profil risiko: Konservatif, Moderat, Agresif.
+class AssessmentRisikoPage extends StatefulWidget {
+  const AssessmentRisikoPage({super.key});
+
+  @override
+  State<AssessmentRisikoPage> createState() => _AssessmentRisikoPageState();
+}
+
+class _AssessmentRisikoPageState extends State<AssessmentRisikoPage> {
+  static const Color mainColor = Color(0xFF0A6847);
+
+  int _currentIndex = 0;
+  int? _selectedOpsi;
+  final List<int> _scores = [];
+
+  static final List<_PertanyaanAssessment> _pertanyaanList = [
+    _PertanyaanAssessment(
+      title: 'Berapa dana awal yang ingin Anda investasikan?',
+      opsi: [
+        _OpsiAssessment(
+            label: '< Rp1.000.000',
+            icon: Icons.savings_outlined,
+            skor: 1),
+        _OpsiAssessment(
+            label: 'Rp1jt – Rp10jt',
+            icon: Icons.account_balance_wallet_outlined,
+            skor: 3),
+        _OpsiAssessment(
+            label: '> Rp10.000.000', icon: Icons.payments_outlined, skor: 5),
+      ],
+    ),
+    _PertanyaanAssessment(
+      title: 'Bagaimana kondisi penghasilan Anda?',
+      opsi: [
+        _OpsiAssessment(
+            label: 'Tidak tetap', icon: Icons.help_outline_rounded, skor: 1),
+        _OpsiAssessment(
+            label: 'Cukup stabil', icon: Icons.trending_flat_rounded, skor: 3),
+        _OpsiAssessment(
+            label: 'Sangat stabil & rutin',
+            icon: Icons.verified_outlined,
+            skor: 5),
+      ],
+    ),
+    _PertanyaanAssessment(
+      title: 'Berapa lama Anda berencana untuk berinvestasi?',
+      opsi: [
+        _OpsiAssessment(
+            label: '< 1 tahun', icon: Icons.schedule_rounded, skor: 1),
+        _OpsiAssessment(
+            label: '1 – 5 tahun', icon: Icons.calendar_month_rounded, skor: 3),
+        _OpsiAssessment(
+            label: '> 5 tahun', icon: Icons.hourglass_bottom_rounded, skor: 5),
+      ],
+    ),
+    _PertanyaanAssessment(
+      title: 'Apa tujuan utama Anda berinvestasi?',
+      opsi: [
+        _OpsiAssessment(
+            label: 'Menjaga nilai uang', icon: Icons.shield_outlined, skor: 1),
+        _OpsiAssessment(
+            label: 'Pertumbuhan bertahap',
+            icon: Icons.trending_up_rounded,
+            skor: 3),
+        _OpsiAssessment(
+            label: 'Pertumbuhan maksimal',
+            icon: Icons.rocket_launch_outlined,
+            skor: 5),
+      ],
+    ),
+    _PertanyaanAssessment(
+      title: 'Jika nilai investasi turun 15%, apa reaksi Anda?',
+      opsi: [
+        _OpsiAssessment(
+            label: 'Tarik semua dana',
+            icon: Icons.cancel_outlined,
+            skor: 1),
+        _OpsiAssessment(
+            label: 'Pantau dulu', icon: Icons.visibility_outlined, skor: 3),
+        _OpsiAssessment(
+            label: 'Tetap tenang', icon: Icons.self_improvement_rounded, skor: 5),
+      ],
+    ),
+    _PertanyaanAssessment(
+      title: 'Seberapa penting dana ini bisa dicairkan kapan saja?',
+      opsi: [
+        _OpsiAssessment(
+            label: 'Sangat penting', icon: Icons.bolt_rounded, skor: 1),
+        _OpsiAssessment(
+            label: 'Cukup penting', icon: Icons.timelapse_rounded, skor: 3),
+        _OpsiAssessment(
+            label: 'Tidak terlalu penting',
+            icon: Icons.lock_clock_outlined,
+            skor: 5),
+      ],
+    ),
+    _PertanyaanAssessment(
+      title: 'Jika belum untung selama 2 tahun, Anda akan?',
+      opsi: [
+        _OpsiAssessment(
+            label: 'Berhenti', icon: Icons.stop_circle_outlined, skor: 1),
+        _OpsiAssessment(
+            label: 'Evaluasi strategi', icon: Icons.search_rounded, skor: 3),
+        _OpsiAssessment(
+            label: 'Lanjut terus', icon: Icons.repeat_rounded, skor: 5),
+      ],
+    ),
+    _PertanyaanAssessment(
+      title: 'Sikap terhadap investasi High Risk High Return?',
+      opsi: [
+        _OpsiAssessment(
+            label: 'Menghindari', icon: Icons.block_rounded, skor: 1),
+        _OpsiAssessment(
+            label: 'Coba sedikit', icon: Icons.adjust_rounded, skor: 3),
+        _OpsiAssessment(
+            label: 'Sangat tertarik',
+            icon: Icons.local_fire_department_outlined,
+            skor: 5),
+      ],
+    ),
+    _PertanyaanAssessment(
+      title: 'Seberapa sering Anda memantau investasi?',
+      opsi: [
+        _OpsiAssessment(
+            label: 'Setiap saat (panikan)',
+            icon: Icons.notifications_active_outlined,
+            skor: 1),
+        _OpsiAssessment(
+            label: 'Sesekali saja',
+            icon: Icons.remove_red_eye_outlined,
+            skor: 3),
+        _OpsiAssessment(
+            label: 'Jarang (fokus jangka panjang)',
+            icon: Icons.self_improvement_outlined,
+            skor: 5),
+      ],
+    ),
+    _PertanyaanAssessment(
+      title: 'Pernyataan mana yang menggambarkan Anda?',
+      opsi: [
+        _OpsiAssessment(
+            label: 'Takut Rugi', icon: Icons.health_and_safety_outlined, skor: 1),
+        _OpsiAssessment(
+            label: 'Seimbang', icon: Icons.balance_rounded, skor: 3),
+        _OpsiAssessment(
+            label: 'Berani Rugi demi Untung',
+            icon: Icons.whatshot_outlined,
+            skor: 5),
+      ],
+    ),
+  ];
+
+  void _pilihOpsi(int skor) {
+    setState(() => _selectedOpsi = skor);
+  }
+
+  void _lanjut() {
+    if (_selectedOpsi == null) return;
+
+    _scores.add(_selectedOpsi!);
+
+    if (_currentIndex < _pertanyaanList.length - 1) {
+      setState(() {
+        _currentIndex++;
+        _selectedOpsi = null;
+      });
+    } else {
+      final totalSkor = _scores.reduce((a, b) => a + b);
+      final maxSkor = _pertanyaanList.length * 5;
+      final skorPersen = ((totalSkor / maxSkor) * 100).round();
+
+      String profil;
+      if (skorPersen <= 40) {
+        profil = 'Konservatif';
+      } else if (skorPersen <= 70) {
+        profil = 'Moderat';
+      } else {
+        profil = 'Agresif';
+      }
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => HasilProfilRisikoPage(
+            riskProfile: profil,
+            skor: skorPersen,
+            totalSkor: totalSkor,
+          ),
+        ),
+      );
+    }
+  }
+
+  void _kembali() {
+    if (_currentIndex == 0) {
+      Navigator.pop(context);
+      return;
+    }
+    setState(() {
+      _currentIndex--;
+      _selectedOpsi = _scores.isNotEmpty ? _scores.removeLast() : null;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final badgeList = BadgeAchievement.daftarBadge(
-      assessmentDone: assessmentDone,
-      moduleStarted: moduleStarted,
-      simulationDone: simulationDone,
-    );
-    final totalUnlocked = badgeList.where((b) => b.unlocked).length;
-
-    final unlockedBadges = badgeList.where((b) => b.unlocked).toList();
-    final lockedBadges = badgeList.where((b) => !b.unlocked).toList();
+    final pertanyaan = _pertanyaanList[_currentIndex];
+    final totalStep = _pertanyaanList.length;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8F9FA),
+        backgroundColor: Colors.white,
         elevation: 0,
         foregroundColor: Colors.black87,
-        title: const Text('Achievement',
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          onPressed: _kembali,
+        ),
+        title: const Text('Assessment Risiko',
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        centerTitle: false,
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          // --- CARD TOTAL BADGE ---
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.grey.shade200),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Total Badge',
-                        style: TextStyle(
-                            fontSize: 12.5, color: Colors.grey.shade600),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '$totalUnlocked / ${badgeList.length}',
-                        style: const TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w900,
-                          color: Color(0xFF1E293B),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: Colors.amber.withOpacity(0.15),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.emoji_events_rounded,
-                      color: Colors.amber, size: 32),
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 24),
-
-          if (unlockedBadges.isNotEmpty) ...[
-            const Text(
-              'Badge yang Didapat',
-              style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 12),
-            ...unlockedBadges.map((b) => _buildBadgeTile(b)),
-            const SizedBox(height: 16),
-          ],
-
-          if (lockedBadges.isNotEmpty) ...[
-            const Text(
-              'Badge Terkunci',
-              style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: lockedBadges.take(3).map((b) {
-                return Expanded(
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    padding: const EdgeInsets.symmetric(vertical: 18),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.grey.shade200),
-                    ),
-                    child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade100,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(Icons.lock_outline_rounded,
-                            color: Colors.grey.shade400, size: 22),
-                      ),
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ],
-
-          const SizedBox(height: 20),
-
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: Colors.grey.shade200),
-            ),
-            child: TextButton(
-              onPressed: () {},
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                foregroundColor: _mainColor,
-              ),
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // --- PROGRESS BAR + STEP COUNTER ---
+              Row(
                 children: [
-                  Text('Lihat Semua Badge',
-                      style: TextStyle(fontWeight: FontWeight.w700)),
-                  SizedBox(width: 6),
-                  Icon(Icons.arrow_forward_ios_rounded, size: 12),
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: (_currentIndex + 1) / totalStep,
+                        minHeight: 6,
+                        backgroundColor: Colors.grey.shade200,
+                        valueColor:
+                        const AlwaysStoppedAnimation<Color>(mainColor),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    '${_currentIndex + 1} dari $totalStep',
+                    style: TextStyle(
+                        fontSize: 12.5,
+                        color: Colors.grey.shade600,
+                        fontWeight: FontWeight.w600),
+                  ),
                 ],
               ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+              const SizedBox(height: 28),
 
-  Widget _buildBadgeTile(BadgeAchievement badge) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: badge.color.withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(badge.icon, color: badge.color, size: 22),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(badge.judul,
-                    style: const TextStyle(
-                        fontSize: 13.5, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 2),
-                Text(
-                  badge.deskripsi,
-                  style: TextStyle(fontSize: 11.5, color: Colors.grey.shade600),
+              // --- PERTANYAAN ---
+              Text(
+                pertanyaan.title,
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w800,
+                  height: 1.35,
+                  color: Color(0xFF1E293B),
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 24),
+
+              // --- OPSI JAWABAN ---
+              Expanded(
+                child: ListView.separated(
+                  itemCount: pertanyaan.opsi.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (context, i) {
+                    final opsi = pertanyaan.opsi[i];
+                    final isSelected = _selectedOpsi == opsi.skor;
+                    return GestureDetector(
+                      onTap: () => _pilihOpsi(opsi.skor),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 150),
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? mainColor.withOpacity(0.06)
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: isSelected
+                                ? mainColor
+                                : Colors.grey.shade300,
+                            width: isSelected ? 1.6 : 1,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? mainColor.withOpacity(0.12)
+                                    : Colors.grey.shade100,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                opsi.icon,
+                                size: 18,
+                                color: isSelected
+                                    ? mainColor
+                                    : Colors.grey.shade600,
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Text(
+                                opsi.label,
+                                style: TextStyle(
+                                  fontSize: 13.8,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  color: isSelected
+                                      ? const Color(0xFF1E293B)
+                                      : Colors.black87,
+                                  height: 1.3,
+                                ),
+                              ),
+                            ),
+                            if (isSelected)
+                              const Icon(Icons.check_circle_rounded,
+                                  color: mainColor, size: 22),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+
+              // --- BUTTON LANJUT ---
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: _selectedOpsi == null ? null : _lanjut,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: mainColor,
+                    disabledBackgroundColor: Colors.grey.shade300,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                  ),
+                  child: Text(
+                    _currentIndex == totalStep - 1
+                        ? 'Lihat Hasil'
+                        : 'Selanjutnya',
+                    style: const TextStyle(
+                        fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

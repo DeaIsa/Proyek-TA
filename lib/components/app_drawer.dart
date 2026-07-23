@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:genzfin/tabungan/pages/home_page_tabungan.dart';
-import 'package:genzfin/anggaran/anggaran_page.dart';
-import 'package:genzfin/transaksi/transaksi_page.dart';
-import 'package:genzfin/investasi/pages/investasi_dashboard_page.dart';
+import 'package:finance_manager_ta/tabungan/home_page_tabungan.dart';
+import 'package:finance_manager_ta/anggaran/home_page.dart';
+import 'package:finance_manager_ta/transaksi/transaksi_page.dart';
+import 'package:finance_manager_ta/investasi/pages/investasi_dashboard_page.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -22,7 +22,7 @@ class AppDrawer extends StatelessWidget {
                 Container(
                   width: 65,
                   height: 65,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Colors.white,
                     shape: BoxShape.circle,
                   ),
@@ -76,7 +76,7 @@ class AppDrawer extends StatelessWidget {
               Navigator.pop(context);
               Navigator.pushReplacement(
                 context,
-                MaterialPageRoute(builder: (_) => AnggaranPage()),
+                MaterialPageRoute(builder: (_) => const BudgetHomePage()),
               );
             },
           ),
