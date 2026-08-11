@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:genzfin/halaman_pendukung/dashboard.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import 'package:genzfin/anggaran/providers/anggaran_provider.dart';
 
 const Color kPrimaryGreen = Color(0xFF0A6847);
 const Color kPrimaryGreenLight = Color(0xFF12A66E);
@@ -81,9 +83,48 @@ class _AlokasiCustomPageState extends State<AlokasiCustomPage> {
       final supabase = Supabase.instance.client;
       final String userId = supabase.auth.currentUser!.id;
 
+      final anggaranProv = Provider.of<AnggaranProvider>(context, listen: false);
+      final int selectedMonth = anggaranProv.selectedMonthIndex;
+      final int selectedYear = anggaranProv.selectedYear;
+      
+      final now = DateTime.now();
+      final selected = DateTime(selectedYear, selectedMonth, 1);
+      final current = DateTime(now.year, now.month, 1);
+      
+      final isPastPeriod = selected.isBefore(current);
+      
+      debugPrint('NOW=$current');
+      debugPrint('SELECTED=$selected');
+      debugPrint('IS_PAST=$isPastPeriod');
+
+      // Tolak hanya jika periode lebih lama dari bulan berjalan.
+      if (isPastPeriod) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("Periode ini telah berlalu. Silakan alokasikan untuk bulan berjalan atau mendatang."),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+        setState(() {
+          _isLoading = false;
+        });
+        return;
+      }
+      
+      final periodeTerpilih = DateTime(selectedYear, selectedMonth, 1);
+      final periodeAkhir = DateTime(selectedYear, selectedMonth + 1, 0, 23, 59, 59);
+
+      final startOfMonth = periodeTerpilih.toIso8601String();
+      final endOfMonth = periodeAkhir.toIso8601String();
+
       // =========================
       // SIMPAN KE ALOKASI_KEUANGAN
       // =========================
+      debugPrint('CREATE ALOKASI selectedMonth=$selectedMonth selectedYear=$selectedYear');
+      debugPrint('PERIODE INSERT = $periodeTerpilih');
+      
       final alokasi = await supabase
           .from('alokasi_keuangan')
           .insert({
@@ -125,18 +166,12 @@ class _AlokasiCustomPageState extends State<AlokasiCustomPage> {
       // =========================
       // ANGGARAN (Time-bound GenZFin)
       // =========================
-      final now = DateTime.now();
-      final periodeAwal = DateTime(now.year, now.month, 1).toIso8601String();
-      final periodeAkhir = DateTime(now.year, now.month + 1, 0, 23, 59, 59).toIso8601String();
-
       final primer = await supabase
           .from('anggaran')
           .insert({
         'user_id': userId,
-        'alokasi_id': alokasiId,
+        'alokasiid': alokasiId,
         'nama_anggaran': 'Primer',
-        'periode_awal': periodeAwal,
-        'periode_akhir': periodeAkhir,
         'total_anggaran': kebutuhan,
         'sisa_total_anggaran': kebutuhan,
       })
@@ -147,35 +182,14 @@ class _AlokasiCustomPageState extends State<AlokasiCustomPage> {
           .from('anggaran')
           .insert({
         'user_id': userId,
-        'alokasi_id': alokasiId,
+        'alokasiid': alokasiId,
         'nama_anggaran': 'Sekunder',
-        'periode_awal': periodeAwal,
-        'periode_akhir': periodeAkhir,
         'total_anggaran': keinginan,
         'sisa_total_anggaran': keinginan,
       })
       .select()
       .single();
 
-      // Detail anggaran
-      await supabase
-          .from('detail_anggaran')
-          .insert([
-        {
-          'anggaran_id': primer['id'],
-          'jenis_kategori': 'primer',
-          'nama_kategori': 'Primer',
-          'nominal_dialokasikan': kebutuhan,
-          'nominal_terpakai': 0,
-        },
-        {
-          'anggaran_id': sekunder['id'],
-          'jenis_kategori': 'sekunder',
-          'nama_kategori': 'Sekunder',
-          'nominal_dialokasikan': keinginan,
-          'nominal_terpakai': 0,
-        }
-      ]);
 
       // =========================
       // TABUNGAN WAJIB (Aman dari duplikasi)
@@ -232,6 +246,12 @@ class _AlokasiCustomPageState extends State<AlokasiCustomPage> {
           ),
         );
 
+        await Provider.of<AnggaranProvider>(context, listen: false)
+            .loadAnggaranByPeriode(
+              selectedMonth,
+              selectedYear,
+            );
+
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(
@@ -240,8 +260,16 @@ class _AlokasiCustomPageState extends State<AlokasiCustomPage> {
           (route) => false,
         );
       }
-    } catch (e) {
-      debugPrint("ERROR ALOKASI: $e");
+    } catch (e, stackTrace) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+      debugPrint("======================");
+      debugPrint("ERROR CREATE ALOKASI CUSTOM:");
+      debugPrint(e.toString());
+      debugPrint(stackTrace.toString());
+      debugPrint("======================");
+      
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

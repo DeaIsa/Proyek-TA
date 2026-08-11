@@ -27,6 +27,22 @@ class SubKategoriItem extends StatelessWidget {
       progressColor = const Color(0xFFEF4444);
     }
 
+    final String? periodeAwalStr = data["periode_awal"];
+    final String? periodeBerakhirStr = data["periode_akhir"];
+    bool isExpired = false;
+    String periodeText = "";
+
+    if (periodeAwalStr != null && periodeBerakhirStr != null) {
+      final awal = DateTime.tryParse(periodeAwalStr);
+      final akhir = DateTime.tryParse(periodeBerakhirStr);
+      if (awal != null && akhir != null) {
+        periodeText = "${awal.day.toString().padLeft(2, '0')}/${awal.month.toString().padLeft(2, '0')}/${awal.year} - ${akhir.day.toString().padLeft(2, '0')}/${akhir.month.toString().padLeft(2, '0')}/${akhir.year}";
+        if (DateTime.now().isAfter(akhir)) {
+          isExpired = true;
+        }
+      }
+    }
+
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
@@ -61,13 +77,54 @@ class SubKategoriItem extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                      child: Text(
-                        data["nama_kategori"] ?? "-",
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E293B),
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  data["nama_kategori"] ?? "-",
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF1E293B),
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              if (isExpired) ...[
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: Colors.red.shade50,
+                                    borderRadius: BorderRadius.circular(4),
+                                    border: Border.all(color: Colors.red.shade200),
+                                  ),
+                                  child: const Text(
+                                    "Expired",
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.red,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                          if (periodeText.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              "Periode: $periodeText",
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
                     Container(
@@ -197,4 +254,4 @@ class SubKategoriItem extends StatelessWidget {
       ),
     );
   }
-}
+}

@@ -8,19 +8,90 @@ class TransaksiProvider extends ChangeNotifier {
   List<TransaksiModel> transaksiList = [];
 
   // ─────────────────────────────────────────────────────────────────────────
-  // GET TRANSAKSI
+  // STATE PERIODE (Bulan & Tahun)
   // ─────────────────────────────────────────────────────────────────────────
-  Future<void> getTransaksi() async {
+  final List<String> monthList = [
+    'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember',
+  ];
+
+  final List<int> yearList = [
+    2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030
+  ];
+
+  late String selectedMonth;
+  late int selectedYear;
+
+  // Helper Periode
+  int get selectedMonthIndex => monthList.indexOf(selectedMonth) + 1;
+
+  bool get isCurrentPeriode {
+    final now = DateTime.now();
+    return selectedMonthIndex == now.month && selectedYear == now.year;
+  }
+
+  String get statusPeriode => isCurrentPeriode ? 'Periode Aktif' : 'Riwayat Periode';
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // SUMMARY PERIODE AKTIF
+  // ─────────────────────────────────────────────────────────────────────────
+  int totalPemasukan = 0;
+  int totalPengeluaran = 0;
+  int get saldoBersih => totalPemasukan - totalPengeluaran;
+
+  int get jumlahPemasukan =>
+      transaksiList.where((t) => t.jenisTransaksi == 'pemasukan').length;
+
+  int get jumlahPengeluaran =>
+      transaksiList.where((t) => t.jenisTransaksi == 'pengeluaran').length;
+
+  TransaksiProvider() {
+    final now = DateTime.now();
+    selectedMonth = monthList[now.month - 1];
+    selectedYear = now.year;
+    loadTransaksiByPeriode(selectedMonthIndex, selectedYear);
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // LOAD TRANSAKSI BERDASARKAN PERIODE
+  // ─────────────────────────────────────────────────────────────────────────
+  Future<void> loadTransaksiByPeriode(int month, int year) async {
     isLoading = true;
     notifyListeners();
 
     try {
-      final response = await _service.getTransaksi();
-      transaksiList = response
-          .map((e) => TransaksiModel.fromJson(e))
-          .toList();
+      final response = await _service.getTransaksiByPeriode(month, year);
+      transaksiList = response;
+
+      // Hitung ringkasan periode
+      int pemasukan = 0;
+      int pengeluaran = 0;
+
+      for (final trx in transaksiList) {
+        if (trx.jenisTransaksi == 'pemasukan') {
+          pemasukan += trx.nominal;
+        } else if (trx.jenisTransaksi == 'pengeluaran') {
+          pengeluaran += trx.nominal;
+        }
+      }
+
+      totalPemasukan = pemasukan;
+      totalPengeluaran = pengeluaran;
     } catch (e) {
-      debugPrint('getTransaksi error: $e');
+      debugPrint('loadTransaksiByPeriode error: $e');
+      transaksiList = [];
+      totalPemasukan = 0;
+      totalPengeluaran = 0;
     }
 
     isLoading = false;
@@ -28,11 +99,27 @@ class TransaksiProvider extends ChangeNotifier {
   }
 
   // ─────────────────────────────────────────────────────────────────────────
+  // GANTI PERIODE BULAN & TAHUN
+  // ─────────────────────────────────────────────────────────────────────────
+  Future<void> changeMonth(String month) async {
+    selectedMonth = month;
+    await loadTransaksiByPeriode(selectedMonthIndex, selectedYear);
+  }
+
+  Future<void> changeYear(int year) async {
+    selectedYear = year;
+    await loadTransaksiByPeriode(selectedMonthIndex, selectedYear);
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // GET TRANSAKSI (Backward Compatibility)
+  // ─────────────────────────────────────────────────────────────────────────
+  Future<void> getTransaksi() async {
+    await loadTransaksiByPeriode(selectedMonthIndex, selectedYear);
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
   // TAMBAH TRANSAKSI
-  //
-  // jenisTransaksi : "pemasukan" | "pengeluaran"
-  // detailAnggaranId : wajib jika pengeluaran atau pemasukan ke anggaran
-  // tabunganId       : wajib jika pemasukan ke tabungan
   // ─────────────────────────────────────────────────────────────────────────
   Future<void> tambahTransaksi({
     required String jenisTransaksi,
@@ -58,26 +145,18 @@ class TransaksiProvider extends ChangeNotifier {
         keterangan: keterangan,
         sumberInput: sumberInput,
       );
-      final response = await _service.getTransaksi();
-transaksiList = response
-    .map((e) => TransaksiModel.fromJson(e))
-    .toList();
 
-notifyListeners();
+      // Muat ulang transaksi periode yang sedang aktif
+      await loadTransaksiByPeriode(selectedMonthIndex, selectedYear);
     } catch (e) {
       debugPrint('tambahTransaksi error: $e');
+      isLoading = false;
+      notifyListeners();
     }
-
-    isLoading = false;
-    notifyListeners();
   }
 
   // ─────────────────────────────────────────────────────────────────────────
   // UPDATE TRANSAKSI
-  //
-  // Rollback data lama ditangani sepenuhnya oleh service (fetch → rollback →
-  // update row → terapkan baru), sehingga provider hanya perlu meneruskan
-  // data BARU yang diinginkan.
   // ─────────────────────────────────────────────────────────────────────────
   Future<void> updateTransaksi({
     required String id,
@@ -103,20 +182,16 @@ notifyListeners();
         tabunganIdBaru: tabunganIdBaru,
         keterangan: keterangan,
       );
-      await getTransaksi();
+      await loadTransaksiByPeriode(selectedMonthIndex, selectedYear);
     } catch (e) {
       debugPrint('updateTransaksi error: $e');
+      isLoading = false;
+      notifyListeners();
     }
-
-    isLoading = false;
-    notifyListeners();
   }
 
   // ─────────────────────────────────────────────────────────────────────────
   // HAPUS TRANSAKSI
-  //
-  // Rollback seluruh efek ke anggaran/tabungan ditangani oleh service
-  // sebelum delete dilakukan.
   // ─────────────────────────────────────────────────────────────────────────
   Future<void> hapusTransaksi(String transaksiId) async {
     isLoading = true;
@@ -124,12 +199,11 @@ notifyListeners();
 
     try {
       await _service.hapusTransaksi(transaksiId);
-      await getTransaksi();
+      await loadTransaksiByPeriode(selectedMonthIndex, selectedYear);
     } catch (e) {
       debugPrint('hapusTransaksi error: $e');
+      isLoading = false;
+      notifyListeners();
     }
-
-    isLoading = false;
-    notifyListeners();
   }
 }

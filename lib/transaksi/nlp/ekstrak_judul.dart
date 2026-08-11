@@ -2,6 +2,7 @@ import 'package:genzfin/transaksi/nlp/ekstrak_nominal.dart';
 import 'package:genzfin/transaksi/nlp/ekstrak_tanggal.dart';
 import 'package:genzfin/transaksi/nlp/slang_normalizer.dart';
 import 'package:genzfin/transaksi/services/stopwords_service.dart';
+import 'package:genzfin/transaksi/nlp/ekstrak_kategori.dart';
 
 class EkstrakJudul {
   static const int _maksKata = 4;
@@ -10,7 +11,6 @@ class EkstrakJudul {
     "beli",
     "membeli",
     "beliin",
-    "belanja",
     "bayar",
     "membayar",
     "bayarin",
@@ -19,26 +19,23 @@ class EkstrakJudul {
     "topup",
     "top",
     "keluar",
-    "makan",
-    "minum",
-    "naik",
-    "kirim",
-    "transfer",
-    "tf",
-    "service",
-    "servis",
+    "dapat",
+    "mendapat",
+    "menerima",
+    "terima",
+    "dapet",
   };
 
-   static const Set<String> _kataPengisi = {
+  static const Set<String> _kataPengisi = {
     "aduh",
     "habis",
-    "gara", 
+    "gara",
     "akibat",
     "karena",
     "sebab",
     "soalnya",
-    "uang",
     "buat",
+    "rupiah",
     // --- tambahan ---
     "adik",
     "kakak",
@@ -77,49 +74,39 @@ class EkstrakJudul {
   };
 
   static String proses(String text) {
+    // [BARU] Coba cari di kamus NLP terlebih dahulu
+    final kategoriMatch = EkstrakKategori.ekstrak(text);
+    if (kategoriMatch.objek != null && kategoriMatch.objek!.isNotEmpty) {
+      return kategoriMatch.objek!
+          .split(' ')
+          .map((w) => w.substring(0, 1).toUpperCase() + w.substring(1))
+          .join(' ');
+    }
+
     var lower = SlangNormalizer.normalize(
       text.toLowerCase(),
     );
 
     lower = StopwordService.remove(lower);
 
-    final nominalMentah =
-        EkstrakNominal.cariFrasaMentah(lower);
-
-    if (nominalMentah != null &&
-        nominalMentah.isNotEmpty) {
-      lower = lower.replaceFirst(
-        nominalMentah,
-        ' ',
-      );
+    final nominalMentah = EkstrakNominal.cariFrasaMentah(lower);
+    if (nominalMentah != null && nominalMentah.isNotEmpty) {
+      lower = lower.replaceFirst(nominalMentah, ' ');
     }
 
-    final tanggalMentah =
-        EkstrakTanggal.cariFrasaMentah(lower);
-
-    if (tanggalMentah != null &&
-        tanggalMentah.isNotEmpty) {
-      lower = lower.replaceFirst(
-        tanggalMentah,
-        ' ',
-      );
+    final tanggalMentah = EkstrakTanggal.cariFrasaMentah(lower);
+    if (tanggalMentah != null && tanggalMentah.isNotEmpty) {
+      lower = lower.replaceFirst(tanggalMentah, ' ');
     }
 
-    final dibersihkan = lower
-        .replaceAll('-', ' ')
-        .replaceAll(
+    final dibersihkan = lower.replaceAll('-', ' ').replaceAll(
           RegExp(r'[^a-z\s]'),
           ' ',
-        )
-        .replaceAll(
-          RegExp(r'\s+'),
-          ' ',
-        )
-        .trim();
+        );
 
     final tokens = dibersihkan
-        .split(' ')
-        .where((t) => t.isNotEmpty)
+        .split(RegExp(r'\s+'))
+        .where((t) => t.trim().isNotEmpty)
         .toList();
 
     final tersisa = tokens
@@ -130,16 +117,13 @@ class EkstrakJudul {
         )
         .toList();
 
-      if (tersisa.isEmpty) {
+    if (tersisa.isEmpty) {
       return "Transaksi";
     }
 
-    final dipilih =
-        tersisa.take(_maksKata).toList();
+    final dipilih = tersisa.length > 4 ? tersisa.sublist(0, 4) : tersisa;
 
-    return dipilih
-        .map(_kapital)
-        .join(' ');
+    return dipilih.map(_kapital).join(' ');
   }
 
   static String _kapital(String kata) {

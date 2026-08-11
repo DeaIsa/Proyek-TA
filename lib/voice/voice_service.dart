@@ -15,6 +15,10 @@ class VoiceService {
     isListening = true;
     _speech.listen(
       localeId: 'id_ID',
+      listenFor: const Duration(seconds: 30),
+      pauseFor: const Duration(seconds: 5),
+      partialResults: true,
+      cancelOnError: false,
       onResult: (val) {
         onResult(val.recognizedWords);
       },

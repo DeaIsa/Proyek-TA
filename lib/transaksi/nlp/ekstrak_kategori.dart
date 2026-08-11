@@ -92,7 +92,7 @@ static Future<void> load() async {
 
     for (final item in _data) {
       /// exact phrase
-      if (text.contains(item.objek)) {
+      if (RegExp(r'\b' + RegExp.escape(item.objek) + r'\b', caseSensitive: false).hasMatch(text)) {
         return HasilKategori(
           objek: item.objek,
           kategoriDefault: item.kategori,
@@ -103,7 +103,7 @@ static Future<void> load() async {
 
       /// sinonim
       for (final sinonim in item.sinonim) {
-        if (text.contains(sinonim)) {
+        if (RegExp(r'\b' + RegExp.escape(sinonim) + r'\b', caseSensitive: false).hasMatch(text)) {
           return HasilKategori(
             objek: item.objek,
             kategoriDefault: item.kategori,

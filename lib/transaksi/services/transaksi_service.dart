@@ -1,21 +1,52 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/foundation.dart';
+import '../models/transaksi_model.dart';
 
 class TransaksiService {
   final supabase = Supabase.instance.client;
 
   // ─────────────────────────────────────────────────────────────────────────
-  // GET transaksi milik user yang sedang login
+  // GET transaksi milik user yang sedang login (Legacy)
   // ─────────────────────────────────────────────────────────────────────────
   Future<List<dynamic>> getTransaksi() async {
     final user = supabase.auth.currentUser;
+    if (user == null) return [];
     final response = await supabase
         .from('transaksi')
         .select()
-        .eq('user_id', user!.id)
+        .eq('user_id', user.id)
         .order('created_at', ascending: false)
         .order('tanggal_transaksi', ascending: false);
     return response;
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // GET transaksi berdasarkan periode bulan dan tahun
+  // ─────────────────────────────────────────────────────────────────────────
+  Future<List<TransaksiModel>> getTransaksiByPeriode(
+    int month,
+    int year,
+  ) async {
+    final user = supabase.auth.currentUser;
+    if (user == null) return [];
+
+    final start = DateTime(year, month, 1);
+    final end = month == 12
+        ? DateTime(year + 1, 1, 1)
+        : DateTime(year, month + 1, 1);
+
+    final response = await supabase
+        .from('transaksi')
+        .select()
+        .eq('user_id', user.id)
+        .gte('tanggal_transaksi', start.toIso8601String())
+        .lt('tanggal_transaksi', end.toIso8601String())
+        .order('tanggal_transaksi', ascending: false)
+        .order('created_at', ascending: false);
+
+    return (response as List)
+        .map((item) => TransaksiModel.fromJson(item))
+        .toList();
   }
 
   // ─────────────────────────────────────────────────────────────────────────

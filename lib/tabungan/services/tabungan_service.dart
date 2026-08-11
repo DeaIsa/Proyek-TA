@@ -50,4 +50,19 @@ class TabunganService {
       'status': 'aktif',
     });
   }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // UPDATE Saldo Tabungan
+  // ─────────────────────────────────────────────────────────────────────────
+  Future<void> updateSaldoTabungan(String tabunganId, int tambahanNominal) async {
+    final response = await supabase
+        .from('tabungan')
+        .select('saldo')
+        .eq('id', tabunganId)
+        .single();
+    final saldoLama = (response['saldo'] as num?)?.toInt() ?? 0;
+    await supabase.from('tabungan').update({
+      'saldo': saldoLama + tambahanNominal,
+    }).eq('id', tabunganId);
+  }
 }

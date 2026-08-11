@@ -29,18 +29,29 @@ class KategoriService {
 
     final anggaranList = await supabase
         .from('anggaran')
-        .select('id')
-        .eq('user_id', user.id);
+        .select('id, nama_anggaran')
+        .eq('user_id', user.id)
+        .order('created_at', ascending: false);
 
     if (anggaranList.isEmpty) return [];
 
-    final List<dynamic> anggaranIds =
-        anggaranList.map((e) => e['id']).toList();
+    // Filter hanya ambil anggaran yang aktif (terbaru) per kategori
+    Map<String, String> activeAnggaranMap = {};
+    for (var a in anggaranList) {
+      String nama = a['nama_anggaran'].toString().toLowerCase();
+      if (!activeAnggaranMap.containsKey(nama)) {
+        activeAnggaranMap[nama] = a['id'];
+      }
+    }
+
+    final List<String> activeAnggaranIds = activeAnggaranMap.values.toList();
+
+    if (activeAnggaranIds.isEmpty) return [];
 
     final response = await supabase
         .from('detail_anggaran')
         .select()
-        .filter('anggaran_id', 'in', anggaranIds)
+        .filter('anggaran_id', 'in', activeAnggaranIds)
         .order('nama_kategori');
     return List<Map<String, dynamic>>.from(response);
   }

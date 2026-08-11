@@ -1091,3 +1091,76 @@ Umroh,Wisata,Pengeluaran,,0.95,Wisata religi
 Villa,Wisata,Pengeluaran,,1.0,Biaya wisata
 Visa,Wisata,Pengeluaran,pengurusan visa,1.0,Biaya perjalanan
 Ziarah,Wisata,Pengeluaran,,0.95,Wisata religi
+mixue,makan,pengeluaran
+fore,makan,pengeluaran
+starbucks,makan,pengeluaran
+kopi kenangan,makan,pengeluaran
+janji jiwa,makan,pengeluaran
+chatime,makan,pengeluaran
+haus,makan,pengeluaran
+tomoro,makan,pengeluaran
+point coffee,makan,pengeluaran
+excelso,makan,pengeluaran
+jco,makan,pengeluaran
+dunkin,makan,pengeluaran
+roti o,makan,pengeluaran
+mcd,makan,pengeluaran
+mcdonald,makan,pengeluaran
+mcdonalds,makan,pengeluaran
+kfc,makan,pengeluaran
+burger king,makan,pengeluaran
+hokben,makan,pengeluaran
+solaria,makan,pengeluaran
+pizza hut,makan,pengeluaran
+dominos,makan,pengeluaran
+sushi tei,makan,pengeluaran
+ichiraku,makan,pengeluaran
+gojek,transportasi,pengeluaran
+grab,transportasi,pengeluaran
+maxim,transportasi,pengeluaran
+indrive,transportasi,pengeluaran
+pertamina,transportasi,pengeluaran
+pertalite,transportasi,pengeluaran
+pertamax,transportasi,pengeluaran
+shell,transportasi,pengeluaran
+indomaret,belanja,pengeluaran
+alfamart,belanja,pengeluaran
+superindo,belanja,pengeluaran
+hypermart,belanja,pengeluaran
+lotte,belanja,pengeluaran
+ikea,belanja,pengeluaran
+ace hardware,belanja,pengeluaran
+matahari,belanja,pengeluaran
+sociolla,belanja,pengeluaran
+watson,belanja,pengeluaran
+shopee,belanja,pengeluaran
+tokopedia,belanja,pengeluaran
+lazada,belanja,pengeluaran
+blibli,belanja,pengeluaran
+tiktok shop,belanja,pengeluaran
+xxi,hiburan,pengeluaran
+cgv,hiburan,pengeluaran
+cinepolis,hiburan,pengeluaran
+timezone,hiburan,pengeluaran
+playtopia,hiburan,pengeluaran
+liburan,hiburan,pengeluaran
+spotify,langganan_aplikasi,pengeluaran
+youtube premium,langganan_aplikasi,pengeluaran
+netflix,langganan_aplikasi,pengeluaran
+chatgpt,langganan_aplikasi,pengeluaran
+gemini,langganan_aplikasi,pengeluaran
+canva,langganan_aplikasi,pengeluaran
+capcut,langganan_aplikasi,pengeluaran
+paylater,hutang,hutang
+Makan Siang,Makanan,Pengeluaran,,1.0,Makan siang
+Internet,Tagihan,Pengeluaran,wifi,1.0,Tagihan internet
+Obat,Kesehatan,Pengeluaran,apotek,1.0,Kesehatan
+Parkir,Transportasi,Pengeluaran,karcis,1.0,Biaya parkir
+Sayur,Belanja,Pengeluaran,sayuran,1.0,Belanja harian
+Kuliah,Pendidikan,Pengeluaran,spp,1.0,Biaya pendidikan
+Penjualan Online,Pemasukan,Pemasukan,olshop,1.0,Hasil jualan
+Refund Belanja,Pemasukan,Pemasukan,refund,1.0,Pengembalian dana
+Honor Freelance,Pemasukan,Pemasukan,freelance,1.0,Pendapatan tambahan
+Uang Lembur,Pemasukan,Pemasukan,lembur,1.0,Pendapatan kerja
+Bunga Tabungan,Pemasukan,Pemasukan,bunga bank,1.0,Pendapatan pasif
+Transfer Ayah,Pemasukan,Pemasukan,ayah,1.0,Pemberian uang

@@ -1,3 +1,3 @@
 class GeminiConfig {
-  static const String apiKey ="";
+  static const String apiKey ="YOUR_GEMINI_API_KEY";
 }

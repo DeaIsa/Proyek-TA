@@ -1,31 +1,55 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:genzfin/transaksi/nlp/ekstrak_tanggal.dart';
-import 'package:genzfin/transaksi/nlp/normalizer.dart';
+import 'package:genzfin/transaksi/nlp/transaksi_nlp_service.dart';
+import 'package:genzfin/transaksi/nlp/slang_normalizer.dart';
 import 'package:genzfin/transaksi/services/stopwords_service.dart';
+import 'package:genzfin/transaksi/nlp/ekstrak_kategori.dart';
+import 'package:flutter/widgets.dart';
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-
-  test('Test Normalizer and EkstrakTanggal', () async {
+  setUpAll(() async {
+    WidgetsFlutterBinding.ensureInitialized();
+    await SlangNormalizer.loadKamus();
     await StopwordService.loadStopwords();
-    
-    final cases = [
-      "kemarin beli kopi",
-      "tadi beli matcha",
-      "tanggal 15 beli matcha",
-      "bayar spotify bulan ini",
-      "isi bensin 100 ribu tadi pagi",
-      "transfer 2 juta ke tabungan",
-      "gaji bulan juli",
-      "tabung 500 ribu",
-      "beli ayam geprek tanggal 15",
-      "kemarin tanggal 15 beli ayam geprek"
+    await EkstrakKategori.load();
+  });
+
+  test('NLP Auto Test', () {
+    final pengeluaran = [
+      "tadi membeli nasi goreng dua puluh ribu",
+      "hari ini membayar listrik seratus lima puluh ribu",
+      "tadi mengisi bensin lima puluh ribu",
+      "pagi ini membeli kopi tiga puluh ribu",
+      "siang tadi membeli makan siang dua puluh lima ribu",
+      "hari ini membayar internet tiga ratus ribu",
+      "tadi membeli obat tujuh puluh ribu",
+      "tadi membayar parkir lima ribu",
+      "sore tadi membeli sayur lima belas ribu",
+      "bulan ini membayar kuliah satu juta rupiah",
     ];
-    
-    for (final c in cases) {
-      final normal = Normalizer.normalize(c);
-      final tanggal = EkstrakTanggal.ekstrak(normal);
-      print("'$c' -> normal: '$normal' -> tanggal: $tanggal");
+
+    final pemasukan = [
+      "hari ini menerima gaji dua juta lima ratus ribu",
+      "tadi menerima bonus lima ratus ribu",
+      "kemarin menerima uang lembur dua ratus ribu",
+      "tadi menerima transfer ayah satu juta rupiah",
+      "hari ini menerima penjualan online tiga ratus ribu",
+      "tadi menerima refund belanja seratus ribu",
+      "minggu ini menerima honor freelance tujuh ratus ribu",
+      "bulan ini menerima beasiswa satu juta lima ratus ribu",
+      "tadi menerima hadiah dua ratus lima puluh ribu",
+      "hari ini menerima bunga tabungan lima puluh ribu",
+    ];
+
+    print("=== PENGELUARAN ===");
+    for (var t in pengeluaran) {
+      final res = TransaksiNlpService.proses(t);
+      print("${res.kategori.jenisTransaksi}|${res.nominal}|${res.judul}");
+    }
+
+    print("=== PEMASUKAN ===");
+    for (var t in pemasukan) {
+      final res = TransaksiNlpService.proses(t);
+      print("${res.kategori.jenisTransaksi}|${res.nominal}|${res.judul}");
     }
   });
 }

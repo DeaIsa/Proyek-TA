@@ -21,6 +21,9 @@ class _TambahSubKategoriModalState
 
   String kategori = 'primer';
 
+  DateTime? periodeAwal;
+  DateTime? periodeBerakhir;
+
   bool isLoading = false;
 
   // =======================
@@ -40,6 +43,48 @@ class _TambahSubKategoriModalState
     namaC.dispose();
     nominalC.dispose();
     super.dispose();
+  }
+
+  Future<void> _selectDate(BuildContext context, bool isAwal) async {
+    final initialDate = isAwal
+        ? (periodeAwal ?? DateTime.now())
+        : (periodeBerakhir ?? periodeAwal ?? DateTime.now());
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initialDate,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: const ColorScheme.light(
+              primary: _primaryGreen,
+              onPrimary: Colors.white,
+              onSurface: _textDark,
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (picked != null) {
+      setState(() {
+        if (isAwal) {
+          periodeAwal = picked;
+          if (periodeBerakhir != null && periodeBerakhir!.isBefore(periodeAwal!)) {
+            periodeBerakhir = null;
+          }
+        } else {
+          periodeBerakhir = picked;
+        }
+      });
+    }
+  }
+
+  String _formatDate(DateTime? date) {
+    if (date == null) return "Pilih Tanggal";
+    return "${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}";
   }
 
   InputDecoration _fieldDecoration({
@@ -254,6 +299,72 @@ class _TambahSubKategoriModalState
 
               const SizedBox(height: 14),
 
+              Row(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () => _selectDate(context, true),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                        decoration: BoxDecoration(
+                          color: _fieldFill,
+                          border: Border.all(color: _borderColor),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.calendar_today, color: _primaryGreen, size: 18),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text("Periode Mulai", style: TextStyle(fontSize: 10, color: _textGray)),
+                                  const SizedBox(height: 2),
+                                  Text(_formatDate(periodeAwal), style: TextStyle(fontSize: 13, color: periodeAwal == null ? Colors.grey : _textDark)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () => _selectDate(context, false),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                        decoration: BoxDecoration(
+                          color: _fieldFill,
+                          border: Border.all(color: _borderColor),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.event_busy, color: _primaryGreen, size: 18),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text("Periode Berakhir", style: TextStyle(fontSize: 10, color: _textGray)),
+                                  const SizedBox(height: 2),
+                                  Text(_formatDate(periodeBerakhir), style: TextStyle(fontSize: 13, color: periodeBerakhir == null ? Colors.grey : _textDark)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 14),
+
               DropdownButtonFormField<String>(
                 value: kategori,
                 isExpanded: true,
@@ -293,7 +404,7 @@ class _TambahSubKategoriModalState
               Padding(
                 padding: const EdgeInsets.only(left: 4, top: 8),
                 child: Text(
-                  "Sisa alokasi ${kategori == 'primer' ? 'Primer' : 'Sekunder'}: ${formatRupiah(kategori == 'primer' ? provider.sisaLimitPrimer : provider.sisaLimitSekunder)}",
+                  "Sisa alokasi ${kategori == 'primer' ? 'Primer' : 'Sekunder'}: ${formatRupiah(kategori == 'primer' ? (provider.totalAnggaranPrimer - provider.terisiPrimer) : (provider.totalAnggaranSekunder - provider.terisiSekunder))}",
                   style: const TextStyle(
                     fontSize: 12,
                     color: _textGray,
@@ -320,11 +431,36 @@ class _TambahSubKategoriModalState
                             );
                             return;
                           }
+
+                          if (periodeAwal == null || periodeBerakhir == null) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text("Periode mulai dan berakhir wajib diisi"),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                            return;
+                          }
+
+                          if (periodeBerakhir!.isBefore(periodeAwal!)) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text("Periode berakhir tidak boleh lebih kecil dari periode mulai"),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                            return;
+                          }
                           
                           final sisaLimit = kategori == 'primer' 
-                              ? provider.sisaLimitPrimer 
-                              : provider.sisaLimitSekunder;
+                              ? (provider.totalAnggaranPrimer - provider.terisiPrimer)
+                              : (provider.totalAnggaranSekunder - provider.terisiSekunder);
                               
+                          debugPrint("totalAnggaranPrimer = ${provider.totalAnggaranPrimer}");
+                          debugPrint("terpakaiPrimer = ${provider.terpakaiPrimer}");
+                          debugPrint("sisaAnggaranPrimer = ${provider.sisaAnggaranPrimer}");
+                          debugPrint("filteredAnggaran.length = ${provider.filteredAnggaran.length}");
+
                           if (nominal > sisaLimit) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
@@ -339,6 +475,9 @@ class _TambahSubKategoriModalState
                           try {
                             final targetAnggaran = provider.filteredAnggaran.firstWhere(
                               (a) => a.namaAnggaran.toLowerCase() == kategori.toLowerCase(),
+                              orElse: () => provider.anggaranList.firstWhere(
+                                (a) => a.namaAnggaran.toLowerCase() == kategori.toLowerCase(),
+                              ),
                             );
                             targetAnggaranId = targetAnggaran.id;
                           } catch (e) {
@@ -358,6 +497,8 @@ class _TambahSubKategoriModalState
                             kategori: kategori,
                             namaKategori: nama,
                             nominalDialokasikan: nominal,
+                            periodeAwal: periodeAwal!.toIso8601String(),
+                            periodeBerakhir: periodeBerakhir!.toIso8601String(),
                           );
 
                           setState(() => isLoading = false);

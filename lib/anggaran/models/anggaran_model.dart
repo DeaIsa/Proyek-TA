@@ -23,15 +23,23 @@ class AnggaranModel {
 
   factory AnggaranModel.fromJson(Map<String, dynamic> json) {
     return AnggaranModel(
-      id: json['id'],
-      userid: json['user_id'],
-      alokasiId: json['alokasi_id'],
-      namaAnggaran: json['nama_anggaran'],
-      periodeAwal: json['periode_awal'] != null ? DateTime.parse(json['periode_awal']) : null,
-      periodeAkhir: json['periode_akhir'] != null ? DateTime.parse(json['periode_akhir']) : null,
-      totalAnggaran: json['total_anggaran'],
-      sisaTotalAnggaran: json['sisa_total_anggaran'],
-      createdAt: DateTime.parse(json['created_at']),
+      id: json['id']?.toString() ?? '',
+      userid: json['user_id']?.toString() ?? json['userid']?.toString() ?? '',
+      alokasiId: json['alokasi_id']?.toString() ?? json['alokasiid']?.toString(),
+      namaAnggaran: json['nama_anggaran']?.toString() ?? json['namaanggaran']?.toString() ?? '',
+      periodeAwal: json['periode_awal'] != null
+          ? DateTime.tryParse(json['periode_awal'].toString())
+          : null,
+      periodeAkhir: json['periode_berakhir'] != null
+          ? DateTime.tryParse(json['periode_berakhir'].toString())
+          : (json['periode_akhir'] != null
+              ? DateTime.tryParse(json['periode_akhir'].toString())
+              : null),
+      totalAnggaran: (json['total_anggaran'] as num?)?.toInt() ?? (json['totalanggaran'] as num?)?.toInt() ?? 0,
+      sisaTotalAnggaran: (json['sisa_total_anggaran'] as num?)?.toInt() ?? (json['sisatotalanggaran'] as num?)?.toInt() ?? 0,
+      createdAt: json['created_at'] != null
+          ? (DateTime.tryParse(json['created_at'].toString()) ?? DateTime.now())
+          : (json['createdat'] != null ? (DateTime.tryParse(json['createdat'].toString()) ?? DateTime.now()) : DateTime.now()),
     );
   }
 

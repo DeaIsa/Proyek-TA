@@ -67,4 +67,13 @@ class TabunganProvider extends ChangeNotifier {
     isLoading = false;
     notifyListeners();
   }
+
+  Future<void> tambahSaldoTabungan(String tabunganId, int nominal) async {
+    try {
+      await _service.updateSaldoTabungan(tabunganId, nominal);
+      await fetchTabungan();
+    } catch (e) {
+      debugPrint("[TabunganProvider] ERROR tambahSaldoTabungan: $e");
+    }
+  }
 }

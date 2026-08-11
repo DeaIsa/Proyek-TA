@@ -371,6 +371,7 @@ class _DashboardPageState extends State<DashboardPage> {
           final String kategori = tx['kategoridetail'] ?? 'Umum';
           final int nominal = tx['nominal'] ?? 0;
           final String jenis = tx['jenisanggaran'] ?? '';
+          final String jenisTransaksi = tx['jenis_transaksi'] ?? tx['jenistransaksi'] ?? tx['jenisTransaksi'] ?? 'pengeluaran';
           final String tanggal = _formatTanggal(tx['tanggaltransaksi']);
           final bool isPrimer = jenis == 'Primer';
 
@@ -410,8 +411,14 @@ class _DashboardPageState extends State<DashboardPage> {
                   ),
                 ),
                 Text(
-                  "-${_formatRupiah(nominal)}",
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.red),
+                  jenisTransaksi == 'pemasukan' 
+                      ? "+${_formatRupiah(nominal)}" 
+                      : "-${_formatRupiah(nominal)}",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold, 
+                    fontSize: 13, 
+                    color: jenisTransaksi == 'pemasukan' ? Colors.green : Colors.red,
+                  ),
                 ),
               ],
             ),
